@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-app: #F5F7F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #F8FAF9;
+    --border-subtle: rgba(15, 74, 56, 0.08);
+    --border-card: rgba(0, 0, 0, 0.06);
+    --text-primary: #121A16;
+    --text-secondary: #5D6B64;
+    --text-muted: #8F9D96;
+    --emerald-brand: #0F4A38;
+    --emerald-hover: #135E47;
+    --emerald-light: #E8F5EE;
+    --emerald-mint: #34D399;
+  }
+
+  .dark {
+    --bg-app: #0B110E;
+    --bg-surface: #121A16;
+    --bg-surface-elevated: #18241F;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-card: rgba(255, 255, 255, 0.06);
+    --text-primary: #F0F5F2;
+    --text-secondary: #97A69F;
+    --text-muted: #64756D;
+    --emerald-brand: #10B981;
+    --emerald-hover: #059669;
+    --emerald-light: #064E3B;
+    --emerald-mint: #34D399;
+  }
+
+  * {
+    border-color: var(--border-card);
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Striped Patterns for Charts & Progress */
+.bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(15, 74, 56, 0.12),
+    rgba(15, 74, 56, 0.12) 6px,
+    rgba(15, 74, 56, 0.02) 6px,
+    rgba(15, 74, 56, 0.02) 12px
+  );
+}
+
+.dark .bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(52, 211, 153, 0.18),
+    rgba(52, 211, 153, 0.18) 6px,
+    rgba(52, 211, 153, 0.03) 6px,
+    rgba(52, 211, 153, 0.03) 12px
+  );
+}
+
+.bg-diagonal-stripes-light {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.25) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Modern clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 74, 56, 0.15);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 74, 56, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Flowing wave background for Time Tracker & App Download cards */
+.wave-pattern-bg {
+  background-color: #08291F;
+  background-image: 
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.25) 0%, transparent 60%),
+    radial-gradient(circle at 0% 0%, rgba(52, 211, 153, 0.15) 0%, transparent 50%);
+}
+
+.wave-pattern-subtle {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-pattern-subtle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 120%, rgba(52, 211, 153, 0.15), transparent 70%);
+  pointer-events: none;
+}

@@ -1,0 +1,27 @@
+# ASTRO SaaS Admin Dashboard — Environment & System Requirements
+
+# Runtime Environment
+node >= 18.18.0
+npm >= 9.0.0
+
+# Core Framework & Runtime
+next==14.2.24
+react==18.3.1
+react-dom==18.3.1
+
+# Styling & UI Design System
+tailwindcss==3.4.17
+postcss==8.5.2
+autoprefixer==10.4.20
+clsx==2.1.1
+tailwind-merge==2.6.0
+
+# Icons & Data Visualization
+lucide-react==0.475.0
+recharts==2.15.1
+
+# TypeScript & Type Definitions
+typescript==5.7.3
+@types/node==20.17.19
+@types/react==18.3.18
+@types/react-dom==18.3.5
