@@ -166,6 +166,14 @@ astro-dashboard/
 4. **Open in browser**:
    Navigate to [http://localhost:3000](http://localhost:3000).
 
+### Supabase setup
+
+1. Copy `.env.example` to `.env.local` (or use the provided `.env.local`).
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to your Supabase project URL and publishable/anon key.
+3. Restart the development server after changing environment variables.
+
+Use `getSupabaseBrowserClient` from `src/lib/supabase/client.ts` when adding browser-side Supabase features. Never put a `service_role` key in a `NEXT_PUBLIC_` variable or expose it in client-side code.
+
 ---
 
 ## ⌨️ Useful Scripts
