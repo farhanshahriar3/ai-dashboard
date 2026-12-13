@@ -172,7 +172,7 @@ astro-dashboard/
 2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to your Supabase project URL and publishable/anon key.
 3. Restart the development server after changing environment variables.
 
-Use `getSupabaseBrowserClient` from `src/lib/supabase/client.ts` when adding browser-side Supabase features. Never put a `service_role` key in a `NEXT_PUBLIC_` variable or expose it in client-side code.
+Use `getSupabaseBrowserClient` from `src/lib/supabase/client.ts` in Client Components and `createSupabaseServerClient` from `src/lib/supabase/server.ts` for server-side reads. Root `middleware.ts` refreshes Supabase cookies; it does not protect routes or replace the current demo authentication. Never put a `service_role` key in a `NEXT_PUBLIC_` variable or expose it in client-side code.
 
 ---
 
