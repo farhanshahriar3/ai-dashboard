@@ -1,0 +1,732 @@
+{
+  "runId": "astro_rls_test_5255d1e4942741dda453a5f5e2109261",
+  "staticChecks": [
+    {
+      "name": "Local database target",
+      "passed": true,
+      "detail": "127.0.0.1:54322"
+    },
+    {
+      "name": "Three migration records",
+      "passed": true,
+      "detail": "20261213230000, 20261213231000, 20261213232000"
+    },
+    {
+      "name": "RLS enabled on seven tables",
+      "passed": true,
+      "detail": "companies:true, company_members:true, location_members:true, locations:true, profiles:true, project_members:true, projects:true"
+    },
+    {
+      "name": "authenticated and service_role role attributes",
+      "passed": true,
+      "detail": "anon:bypassrls=false, authenticated:bypassrls=false, postgres:bypassrls=true, service_role:bypassrls=true"
+    },
+    {
+      "name": "Local Auth database reachable",
+      "passed": true,
+      "detail": "0 pre-run auth.users rows"
+    }
+  ],
+  "results": [
+    {
+      "stage": "Stage 1",
+      "name": "Owner reads own profile",
+      "expected": "Own row",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"5f80ea0d-dfe0-4f4e-807e-817aaadb2a15\",\"full_name\":null}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Owner cannot read another profile",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Owner cannot update another profile",
+      "expected": "0 rows / denial",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Active member reads own company",
+      "expected": "Own company row",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Company A\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_suspended cannot read company",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_pending cannot read company",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Company A owner cannot read Company B",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_owner company settings update",
+      "expected": "Success",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_admin company settings update",
+      "expected": "0 rows",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_manager company settings update",
+      "expected": "0 rows",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_accountant company settings update",
+      "expected": "0 rows",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_employee company settings update",
+      "expected": "0 rows",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Employee direct company INSERT denied",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.companies TO authenticated;\",\"message\":\"permission denied for table companies\"}"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Employee direct company DELETE denied",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT DELETE ON public.companies TO authenticated;\",\"message\":\"permission denied for table companies\"}"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Denied company DELETE leaves Company A intact",
+      "expected": "Count remains 1",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "remaining=1"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_owner reads all Company A locations",
+      "expected": "A1 and A2",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"0d7d9999-92f3-452d-8605-ce04d945e01e\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A1\"}, \n {\"id\":\"162ca91c-a9c3-4718-9c31-410e4d8a81ec\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A2\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_admin reads all Company A locations",
+      "expected": "A1 and A2",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"0d7d9999-92f3-452d-8605-ce04d945e01e\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A1\"}, \n {\"id\":\"162ca91c-a9c3-4718-9c31-410e4d8a81ec\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A2\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_accountant reads all Company A locations",
+      "expected": "A1 and A2",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"0d7d9999-92f3-452d-8605-ce04d945e01e\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A1\"}, \n {\"id\":\"162ca91c-a9c3-4718-9c31-410e4d8a81ec\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A2\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_manager reads only explicitly assigned location",
+      "expected": "A1 only",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"0d7d9999-92f3-452d-8605-ce04d945e01e\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A1\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_employee reads only explicitly assigned location",
+      "expected": "A1 only",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"0d7d9999-92f3-452d-8605-ce04d945e01e\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Location A1\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Company A owner cannot read Company B locations",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Suspended member cannot read locations",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_owner reads all Company A projects",
+      "expected": "All A projects",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Located Project\"}, \n {\"id\":\"8245fad5-a5e1-48bd-a8d9-5fce96e167cb\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Unlocated Project\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_admin reads all Company A projects",
+      "expected": "All A projects",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Located Project\"}, \n {\"id\":\"8245fad5-a5e1-48bd-a8d9-5fce96e167cb\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Unlocated Project\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_accountant reads all Company A projects",
+      "expected": "All A projects",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Located Project\"}, \n {\"id\":\"8245fad5-a5e1-48bd-a8d9-5fce96e167cb\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Unlocated Project\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_manager sees only actual project access",
+      "expected": "Located project only",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Located Project\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "a_employee sees only actual project access",
+      "expected": "Located and unlocated projects",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Located Project\"}, \n {\"id\":\"8245fad5-a5e1-48bd-a8d9-5fce96e167cb\",\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 Unlocated Project\"}]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Company A employee cannot read Company B projects",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 1",
+      "name": "Manager project-member visibility follows policy",
+      "expected": "Visible assigned rows",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"project_id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"user_id\":\"5f80ea0d-dfe0-4f4e-807e-817aaadb2a15\"}, \n {\"project_id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"user_id\":\"ed53b9ae-4ac6-4199-a3da-163ac5cf0da6\"}, \n {\"project_id\":\"eb67354b-4c4d-4c70-8906-cd6c8d00412f\",\"user_id\":\"fbc094b9-8c79-489e-b969-e229829f0f48\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Admin cannot transfer ownership",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an active company owner can transfer ownership\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner cannot transfer to a_pending",
+      "expected": "Explicit denial",
+      "actual": "HTTP 400, code=22023",
+      "result": "PASS",
+      "detail": "{\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"The new owner must be an active member of this company\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner cannot transfer to a_suspended",
+      "expected": "Explicit denial",
+      "actual": "HTTP 400, code=22023",
+      "result": "PASS",
+      "detail": "{\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"The new owner must be an active member of this company\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner cannot transfer to b_member",
+      "expected": "Explicit denial",
+      "actual": "HTTP 400, code=22023",
+      "result": "PASS",
+      "detail": "{\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"The new owner must be an active member of this company\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner transfers to active admin",
+      "expected": "Success",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "New owner transfers ownership back",
+      "expected": "Success",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Employee creates company through RPC",
+      "expected": "Authenticated but allowed by RPC design",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "\"724dde78-afec-48b8-93b4-5fab9b57546b\""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_owner creates location",
+      "expected": "Success",
+      "actual": "HTTP 201",
+      "result": "PASS",
+      "detail": "[{\"id\":\"6692784b-e0c3-4e24-b1ec-753c2ba93412\",\"company_id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"parent_location_id\":null,\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 a_owner location\",\"location_type\":\"other\",\"address\":null,\"city\":null,\"country\":null,\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"5f80ea0d-dfe0-4f4e-807e-817aaadb2a15\",\"created_at\":\"2026-12-14T19:46:22.916462+00:00\",\"updated_at\":\"2026-12-14T19:46:22.916462+00:00\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_admin creates location",
+      "expected": "Success",
+      "actual": "HTTP 201",
+      "result": "PASS",
+      "detail": "[{\"id\":\"d03c3876-5a40-4956-8d79-5532145c4f38\",\"company_id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"parent_location_id\":null,\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 a_admin location\",\"location_type\":\"other\",\"address\":null,\"city\":null,\"country\":null,\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"8ab37c8b-a066-46d7-9e6c-e7eda4356e9d\",\"created_at\":\"2026-12-14T19:46:22.929067+00:00\",\"updated_at\":\"2026-12-14T19:46:22.929067+00:00\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_manager cannot create location",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active owner or admin membership is required\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_accountant cannot create location",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active owner or admin membership is required\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_employee cannot create location",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active owner or admin membership is required\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Cross-company parent location denied",
+      "expected": "Foreign-key denial",
+      "actual": "HTTP 409, code=23503",
+      "result": "PASS",
+      "detail": "{\"code\":\"23503\",\"details\":null,\"hint\":null,\"message\":\"Parent location must exist in the same company\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Self-parent location denied",
+      "expected": "Trigger/check denial",
+      "actual": "HTTP 400, code=23514",
+      "result": "PASS",
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"A location cannot be its own parent\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager updates permitted field on assigned location",
+      "expected": "Success",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[{\"id\":\"0d7d9999-92f3-452d-8605-ce04d945e01e\",\"company_id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"parent_location_id\":null,\"name\":\"astro_rls_test_5255d1e4942741dda453a5f5e2109261 manager permitted update\",\"location_type\":\"retail_store\",\"address\":\"1 Test Avenue\",\"city\":\"Test City\",\"country\":\"US\",\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"5f80ea0d-dfe0-4f4e-807e-817aaadb2a15\",\"created_at\":\"2026-12-14T19:46:20.285986+00:00\",\"updated_at\":\"2026-12-14T19:46:22.949112+00:00\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot change assigned location structure",
+      "expected": "Trigger denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Managers may only update assigned location details\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot update unassigned location",
+      "expected": "0 rows / RLS denial",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_manager cannot manage location memberships",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"location_members\\\"\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_accountant cannot manage location memberships",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"location_members\\\"\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_employee cannot manage location memberships",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"location_members\\\"\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner cannot assign a_pending to location",
+      "expected": "Trigger denial",
+      "actual": "HTTP 400, code=23514",
+      "result": "PASS",
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Location access requires an active company membership\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner cannot assign a_suspended to location",
+      "expected": "Trigger denial",
+      "actual": "HTTP 400, code=23514",
+      "result": "PASS",
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Location access requires an active company membership\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner creates project through RPC",
+      "expected": "Success",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "\"97e3f0ff-bcb4-4960-9ef2-09d1e8ec2e6a\""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Admin creates project through RPC",
+      "expected": "Success",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "\"686f64bc-eacc-4af6-ab43-0c821851d4cd\""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager creates project at assigned location",
+      "expected": "Success",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "\"b682d81a-1782-435f-80c5-0b95c2bad723\""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot create unlocated project",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Managers may create projects only at assigned locations\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_accountant cannot create project",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"This company role cannot create projects\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_employee cannot create project",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"This company role cannot create projects\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Direct project INSERT denied",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.projects TO authenticated;\",\"message\":\"permission denied for table projects\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_employee cannot modify project",
+      "expected": "0 rows / denial",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "a_accountant cannot modify project",
+      "expected": "0 rows / denial",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot change project location scope",
+      "expected": "Trigger denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Managers cannot change project scope or identity\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot delete Company B project",
+      "expected": "0 rows / denial",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Denied Company B project DELETE leaves row intact",
+      "expected": "Count remains 1",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "remaining=1"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot delete unassigned project",
+      "expected": "0 rows / denial",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Denied unassigned project DELETE leaves row intact",
+      "expected": "Count remains 1",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "remaining=1"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot delete assigned location",
+      "expected": "0 rows / denial",
+      "actual": "HTTP 204",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Denied location DELETE leaves location intact",
+      "expected": "Count remains 1",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "remaining=1"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner assigns active manager project membership",
+      "expected": "Success",
+      "actual": "HTTP 201",
+      "result": "PASS",
+      "detail": "[{\"id\":\"3486f86a-6b1b-4e9c-ab1c-7486ffd572dc\",\"company_id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"project_id\":\"97e3f0ff-bcb4-4960-9ef2-09d1e8ec2e6a\",\"user_id\":\"fbc094b9-8c79-489e-b969-e229829f0f48\",\"created_at\":\"2026-12-14T19:46:25.427023+00:00\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner assigns active employee",
+      "expected": "Success",
+      "actual": "HTTP 201",
+      "result": "PASS",
+      "detail": "[{\"id\":\"58514653-e2c5-4170-b356-9402d746d13a\",\"company_id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"project_id\":\"97e3f0ff-bcb4-4960-9ef2-09d1e8ec2e6a\",\"user_id\":\"7e6bfe8b-b173-4e11-b677-782457bfcd5e\",\"created_at\":\"2026-12-14T19:46:25.432346+00:00\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager assigns active employee with location grant",
+      "expected": "Success",
+      "actual": "HTTP 201",
+      "result": "PASS",
+      "detail": "[{\"id\":\"7f242120-79b4-46b4-b2dd-fd2c45d0e33e\",\"company_id\":\"aa0794b9-c440-4228-94bb-5fc41ff46439\",\"project_id\":\"97e3f0ff-bcb4-4960-9ef2-09d1e8ec2e6a\",\"user_id\":\"ed53b9ae-4ac6-4199-a3da-163ac5cf0da6\",\"created_at\":\"2026-12-14T19:46:25.436136+00:00\"}]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot assign active employee without location grant",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"project_members\\\"\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot assign a_pending",
+      "expected": "Explicit denial",
+      "actual": "HTTP 400, code=23514",
+      "result": "PASS",
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Project assignment requires an active company membership\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot assign a_suspended",
+      "expected": "Explicit denial",
+      "actual": "HTTP 400, code=23514",
+      "result": "PASS",
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Project assignment requires an active company membership\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot assign b_member",
+      "expected": "Explicit denial",
+      "actual": "HTTP 400, code=23514",
+      "result": "PASS",
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Project assignment requires an active company membership\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Manager cannot assign themselves",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"project_members\\\"\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Suspending employee removes project memberships",
+      "expected": "0 rows",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "remaining=0"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Suspension leaves location memberships intact",
+      "expected": "Count remains 1",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "count=1"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Suspended employee loses location access",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Suspended employee loses project access",
+      "expected": "Empty result",
+      "actual": "HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Reactivation does not restore project memberships",
+      "expected": "0 rows",
+      "actual": "Administrative count",
+      "result": "PASS",
+      "detail": "remaining=0"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Authenticated direct owner-membership PATCH has no privilege path",
+      "expected": "Explicit denial",
+      "actual": "HTTP 403, code=42501",
+      "result": "PASS",
+      "detail": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.company_members TO authenticated;\",\"message\":\"permission denied for table company_members\"}"
+    },
+    {
+      "stage": "Stage 2",
+      "name": "Owner role remains unchanged after denied direct PATCH",
+      "expected": "owner/active",
+      "actual": "Administrative row",
+      "result": "PASS",
+      "detail": "[{\"role\":\"owner\",\"status\":\"active\"}]"
+    },
+    {
+      "stage": "Administrative Trigger Test",
+      "name": "Demoting sole active owner is rejected",
+      "expected": "SQLSTATE 23514",
+      "actual": "Local Supabase CLI failed: Target: local stack (127.0.0.1:54322)\nfailed to execute query: error: A company must retain at least one active owner\nTry rerunning the command with --debug to troubleshoot the error.\n",
+      "result": "PASS",
+      "detail": "Local Supabase CLI failed: Target: local stack (127.0.0.1:54322)\nfailed to execute query: error: A company must retain at least one active owner\nTry rerunning the command with --debug to troubleshoot the error.\n"
+    },
+    {
+      "stage": "Administrative Trigger Test",
+      "name": "Failed sole-owner demotion leaves owner unchanged",
+      "expected": "owner/active",
+      "actual": "Administrative row",
+      "result": "PASS",
+      "detail": "[{\"role\":\"owner\",\"status\":\"active\"}]"
+    },
+    {
+      "stage": "Administrative Trigger Test",
+      "name": "Deleting sole active owner is rejected",
+      "expected": "SQLSTATE 23514",
+      "actual": "Local Supabase CLI failed: Target: local stack (127.0.0.1:54322)\nfailed to execute query: error: A company must retain at least one active owner\nTry rerunning the command with --debug to troubleshoot the error.\n",
+      "result": "PASS",
+      "detail": "Local Supabase CLI failed: Target: local stack (127.0.0.1:54322)\nfailed to execute query: error: A company must retain at least one active owner\nTry rerunning the command with --debug to troubleshoot the error.\n"
+    },
+    {
+      "stage": "Administrative Trigger Test",
+      "name": "Failed sole-owner delete leaves membership intact",
+      "expected": "Count 1 owner/active",
+      "actual": "Administrative row",
+      "result": "PASS",
+      "detail": "[{\"role\":\"owner\",\"status\":\"active\"}]"
+    }
+  ],
+  "totals": {
+    "pass": 86,
+    "fail": 0,
+    "blocked": 0,
+    "staticPass": 5,
+    "staticFail": 0
+  },
+  "setupError": null,
+  "cleanup": {
+    "success": true,
+    "remaining": []
+  }
+}

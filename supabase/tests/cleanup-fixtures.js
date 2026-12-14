@@ -1,0 +1,97 @@
+const { dbAdmin, dbQuery } = require("./lib");
+
+async function cleanupFixtures(state) {
+  if (!state || !state.runId) {
+    return { success: false, remaining: ["No fixture state"] };
+  }
+
+  const s = state.runId.replace(/'/g, "''");
+  const slugPrefix = s.replace(/_/g, "-");
+  const emailPrefix = s.replace(/_/g, "\\_");
+  dbAdmin(`
+    DO $cleanup$
+    BEGIN
+      ALTER TABLE public.company_members
+        DISABLE TRIGGER company_members_protect_last_owner;
+
+      DELETE FROM public.project_members
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.projects
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.location_members
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.locations
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.company_members
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.companies
+      WHERE slug LIKE '${slugPrefix}-%';
+
+      DELETE FROM auth.users
+      WHERE email LIKE '${emailPrefix}\\_%@local.test' ESCAPE '\\';
+
+      ALTER TABLE public.company_members
+        ENABLE TRIGGER company_members_protect_last_owner;
+    EXCEPTION WHEN OTHERS THEN
+      ALTER TABLE public.company_members
+        ENABLE TRIGGER company_members_protect_last_owner;
+      RAISE;
+    END
+    $cleanup$;
+  `);
+
+  const remaining = dbQuery(`
+    SELECT
+      (SELECT count(*) FROM public.companies WHERE slug LIKE '${slugPrefix}-%') AS companies,
+      (SELECT count(*) FROM auth.users WHERE email LIKE '${emailPrefix}\\_%@local.test' ESCAPE '\\') AS auth_users,
+      (SELECT count(*) FROM public.locations WHERE name LIKE '${s}%') AS locations,
+      (SELECT count(*) FROM public.projects WHERE name LIKE '${s}%') AS projects,
+      (SELECT count(*) FROM public.company_members WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS company_members,
+      (SELECT count(*) FROM public.location_members WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS location_members,
+      (SELECT count(*) FROM public.project_members WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS project_members,
+      (SELECT count(*) FROM pg_trigger
+       WHERE tgname = 'company_members_protect_last_owner'
+         AND tgenabled = 'O') AS owner_trigger_enabled;
+  `);
+
+  const row = remaining[0] || {};
+  const success =
+    Number(row.companies || 0) === 0 &&
+    Number(row.auth_users || 0) === 0 &&
+    Number(row.locations || 0) === 0 &&
+    Number(row.projects || 0) === 0 &&
+    Number(row.company_members || 0) === 0 &&
+    Number(row.location_members || 0) === 0 &&
+    Number(row.project_members || 0) === 0 &&
+    Number(row.owner_trigger_enabled || 0) === 1;
+
+  return { success, remaining: success ? [] : row };
+}
+
+module.exports = { cleanupFixtures };

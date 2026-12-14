@@ -1,0 +1,561 @@
+{
+  "runId": "astro_rls_test_97f3d7430da44716935c2cfd4e6df834",
+  "generatedAt": "2026-12-14T19:46:05.041Z",
+  "counts": {
+    "PASS": 15,
+    "FAIL": 0
+  },
+  "cleanup": {
+    "success": true,
+    "remaining": []
+  },
+  "tests": [
+    {
+      "name": "Manager assignment overlaps target suspension",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11706; suspension denies assignment and leaves no project membership",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11706],\"requestPattern\":\"project_members\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"project_members\\\"(\\\"company_id\\\", \\\"project_id\\\", \\\"user_id\\\") SELECT \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_body\\\".\\\"project_id\\\", \\\"pgrst_body\\\".\\\"user_\"}]; HTTP 400; membership_count=0",
+      "detail": {
+        "httpStatus": 400,
+        "sqlstate": "23514",
+        "message": "Project assignment requires an active company membership",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11706
+            ],
+            "requestPattern": "project_members",
+            "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"project_members\"(\"company_id\", \"project_id\", \"user_id\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"project_id\", \"pgrst_body\".\"user_"
+          }
+        ],
+        "holderPid": 11706,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11706"
+      },
+      "sqlstate": "23514",
+      "holderPid": 11706,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11706
+          ],
+          "requestPattern": "project_members",
+          "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"project_members\"(\"company_id\", \"project_id\", \"user_id\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"project_id\", \"pgrst_body\".\"user_"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11706"
+    },
+    {
+      "name": "Manager assignment overlaps target location-grant removal",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11729; grant removal denies assignment and leaves no project membership",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11729],\"requestPattern\":\"project_members\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"project_members\\\"(\\\"company_id\\\", \\\"project_id\\\", \\\"user_id\\\") SELECT \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_body\\\".\\\"project_id\\\", \\\"pgrst_body\\\".\\\"user_\"}]; HTTP 403; membership_count=0",
+      "detail": {
+        "httpStatus": 403,
+        "sqlstate": "42501",
+        "message": "new row violates row-level security policy for table \"project_members\"",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11729
+            ],
+            "requestPattern": "project_members",
+            "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"project_members\"(\"company_id\", \"project_id\", \"user_id\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"project_id\", \"pgrst_body\".\"user_"
+          }
+        ],
+        "holderPid": 11729,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11729"
+      },
+      "sqlstate": "42501",
+      "holderPid": 11729,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11729
+          ],
+          "requestPattern": "project_members",
+          "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"project_members\"(\"company_id\", \"project_id\", \"user_id\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"project_id\", \"pgrst_body\".\"user_"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11729"
+    },
+    {
+      "name": "Project update overlaps manager project-membership removal",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11744; membership removal denies update and preserves description",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11744],\"requestPattern\":\"public\\\".\\\"projects\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"projects\\\" SET \\\"description\\\" = \\\"pgrst_body\\\".\\\"description\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"description\\\" FROM json\"}]; HTTP 200; description_unchanged=true",
+      "detail": {
+        "httpStatus": 200,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11744
+            ],
+            "requestPattern": "public\".\"projects",
+            "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+          }
+        ],
+        "holderPid": 11744,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11744"
+      },
+      "sqlstate": null,
+      "holderPid": 11744,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11744
+          ],
+          "requestPattern": "public\".\"projects",
+          "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11744"
+    },
+    {
+      "name": "Project write overlaps manager-to-employee role change",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11766; role change denies project write and preserves project description",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11766],\"requestPattern\":\"public\\\".\\\"projects\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"projects\\\" SET \\\"description\\\" = \\\"pgrst_body\\\".\\\"description\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"description\\\" FROM json\"}]; HTTP 200; role=employee; description_unchanged=true",
+      "detail": {
+        "httpStatus": 200,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11766
+            ],
+            "requestPattern": "public\".\"projects",
+            "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+          }
+        ],
+        "holderPid": 11766,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11766"
+      },
+      "sqlstate": null,
+      "holderPid": 11766,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11766
+          ],
+          "requestPattern": "public\".\"projects",
+          "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11766"
+    },
+    {
+      "name": "Project DELETE overlaps manager-to-employee role change",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11781; role change denies project DELETE and leaves the project intact",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11781],\"requestPattern\":\"public\\\".\\\"projects\",\"query\":\"WITH pgrst_source AS (DELETE FROM \\\"public\\\".\\\"projects\\\" WHERE \\\"public\\\".\\\"projects\\\".\\\"id\\\" = $1 RETURNING \\\"public\\\".\\\"projects\\\".*) SELECT '' AS total_result_set, pg_catalog.count(_postgres\"}]; HTTP 200; role=employee; project_count=1; HTTP 200; intact=true",
+      "detail": {
+        "httpStatus": 200,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11781
+            ],
+            "requestPattern": "public\".\"projects",
+            "query": "WITH pgrst_source AS (DELETE FROM \"public\".\"projects\" WHERE \"public\".\"projects\".\"id\" = $1 RETURNING \"public\".\"projects\".*) SELECT '' AS total_result_set, pg_catalog.count(_postgres"
+          }
+        ],
+        "holderPid": 11781,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11781"
+      },
+      "sqlstate": null,
+      "holderPid": 11781,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11781
+          ],
+          "requestPattern": "public\".\"projects",
+          "query": "WITH pgrst_source AS (DELETE FROM \"public\".\"projects\" WHERE \"public\".\"projects\".\"id\" = $1 RETURNING \"public\".\"projects\".*) SELECT '' AS total_result_set, pg_catalog.count(_postgres"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11781"
+    },
+    {
+      "name": "Location write overlaps manager-to-employee role change",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11796; role change denies location write and preserves location name",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11796],\"requestPattern\":\"public\\\".\\\"locations\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"locations\\\" SET \\\"name\\\" = \\\"pgrst_body\\\".\\\"name\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"name\\\" FROM json_to_record(pgrst_pay\"}]; HTTP 200; role=employee; name_unchanged=true",
+      "detail": {
+        "httpStatus": 200,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11796
+            ],
+            "requestPattern": "public\".\"locations",
+            "query": "WITH pgrst_source AS (UPDATE \"public\".\"locations\" SET \"name\" = \"pgrst_body\".\"name\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"name\" FROM json_to_record(pgrst_pay"
+          }
+        ],
+        "holderPid": 11796,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11796"
+      },
+      "sqlstate": null,
+      "holderPid": 11796,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11796
+          ],
+          "requestPattern": "public\".\"locations",
+          "query": "WITH pgrst_source AS (UPDATE \"public\".\"locations\" SET \"name\" = \"pgrst_body\".\"name\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"name\" FROM json_to_record(pgrst_pay"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11796"
+    },
+    {
+      "name": "Project update overlaps location deactivation",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11819; deactivation denies project update and preserves description",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11819],\"requestPattern\":\"public\\\".\\\"projects\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"projects\\\" SET \\\"description\\\" = \\\"pgrst_body\\\".\\\"description\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"description\\\" FROM json\"}]; HTTP 200; description_unchanged=true",
+      "detail": {
+        "httpStatus": 200,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11819
+            ],
+            "requestPattern": "public\".\"projects",
+            "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+          }
+        ],
+        "holderPid": 11819,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11819"
+      },
+      "sqlstate": null,
+      "holderPid": 11819,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11819
+          ],
+          "requestPattern": "public\".\"projects",
+          "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11819"
+    },
+    {
+      "name": "Project creation overlaps manager location-grant removal",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11834; grant removal rejects project creation with no project persisted",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11834],\"requestPattern\":\"create_project_with_membership\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_company_id\\\", \\\"p_name\\\", \\\"p_status\\\", \\\"p_priority\\\", \\\"p_description\"}]; HTTP 403; HTTP 403; project_count=0",
+      "detail": {
+        "httpStatus": 403,
+        "sqlstate": "42501",
+        "message": "Managers may create projects only at assigned locations",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11834
+            ],
+            "requestPattern": "create_project_with_membership",
+            "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_company_id\", \"p_name\", \"p_status\", \"p_priority\", \"p_description"
+          }
+        ],
+        "holderPid": 11834,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11834"
+      },
+      "sqlstate": "42501",
+      "holderPid": 11834,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11834
+          ],
+          "requestPattern": "create_project_with_membership",
+          "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_company_id\", \"p_name\", \"p_status\", \"p_priority\", \"p_description"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11834"
+    },
+    {
+      "name": "Project-member removal overlaps employee suspension",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11856; suspension cleanup and explicit removal leave no project membership",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11856],\"requestPattern\":\"project_members\",\"query\":\"WITH pgrst_source AS (DELETE FROM \\\"public\\\".\\\"project_members\\\" WHERE \\\"public\\\".\\\"project_members\\\".\\\"company_id\\\" = $1 AND \\\"public\\\".\\\"project_members\\\".\\\"project_id\\\" = $2 AND \\\"public\\\".\\\"proje\"}]; HTTP 204; status=suspended; memberships=0; HTTP 204",
+      "detail": {
+        "httpStatus": 204,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11856
+            ],
+            "requestPattern": "project_members",
+            "query": "WITH pgrst_source AS (DELETE FROM \"public\".\"project_members\" WHERE \"public\".\"project_members\".\"company_id\" = $1 AND \"public\".\"project_members\".\"project_id\" = $2 AND \"public\".\"proje"
+          }
+        ],
+        "holderPid": 11856,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11856"
+      },
+      "sqlstate": null,
+      "holderPid": 11856,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11856
+          ],
+          "requestPattern": "project_members",
+          "query": "WITH pgrst_source AS (DELETE FROM \"public\".\"project_members\" WHERE \"public\".\"project_members\".\"company_id\" = $1 AND \"public\".\"project_members\".\"project_id\" = $2 AND \"public\".\"proje"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11856"
+    },
+    {
+      "name": "Owner/admin location write overlaps actor suspension",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11871; suspension denies owner/admin write and no location is persisted",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11871],\"requestPattern\":\"public\\\".\\\"locations\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"locations\\\"(\\\"company_id\\\", \\\"location_type\\\", \\\"name\\\") SELECT \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_body\\\".\\\"location_type\\\", \\\"pgrst_body\\\".\\\"name\\\" FR\"}]; HTTP 403; location_count=0",
+      "detail": {
+        "httpStatus": 403,
+        "sqlstate": "42501",
+        "message": "Active owner or admin membership is required",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11871
+            ],
+            "requestPattern": "public\".\"locations",
+            "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"locations\"(\"company_id\", \"location_type\", \"name\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"location_type\", \"pgrst_body\".\"name\" FR"
+          }
+        ],
+        "holderPid": 11871,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11871"
+      },
+      "sqlstate": "42501",
+      "holderPid": 11871,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11871
+          ],
+          "requestPattern": "public\".\"locations",
+          "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"locations\"(\"company_id\", \"location_type\", \"name\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"location_type\", \"pgrst_body\".\"name\" FR"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11871"
+    },
+    {
+      "name": "Location access overlaps location deactivation",
+      "result": "PASS",
+      "expected": "uncommitted deactivation remains invisible; committed deactivation removes access",
+      "actual": "during HTTP 200 rows=1; after HTTP 200 rows=0; read overlapped holder_pid=11886",
+      "detail": {
+        "holderPid": 11886,
+        "waitEvidence": [],
+        "lockRelationship": "GET completed while holder PID 11886 retained its uncommitted location UPDATE; no wait expected"
+      },
+      "sqlstate": null,
+      "holderPid": 11886,
+      "waitEvidence": [],
+      "lockRelationship": "GET completed while holder PID 11886 retained its uncommitted location UPDATE; no wait expected"
+    },
+    {
+      "name": "Parent-row NO KEY UPDATE conflicts with hierarchy FOR SHARE NOWAIT",
+      "result": "PASS",
+      "expected": "KEY SHARE probe remains compatible; API parent change returns retryable 55P03 without waiting or changing hierarchy",
+      "actual": "holder_pid=11909; key_share_probe=true; HTTP 500; SQLSTATE=55P03; retry_message=true; unexpected_api_waiters=[]; acyclic_unchanged=true",
+      "detail": {
+        "httpStatus": 500,
+        "sqlstate": "55P03",
+        "message": "Concurrent location hierarchy change; retry the operation",
+        "waitEvidence": [],
+        "holderPid": 11909,
+        "lockRelationship": "Holder PID 11909 retains a NO KEY UPDATE row lock; KEY SHARE probe was compatible; API NOWAIT rejection is immediate"
+      },
+      "sqlstate": "55P03",
+      "holderPid": 11909,
+      "waitEvidence": [],
+      "lockRelationship": "Holder PID 11909 retains a NO KEY UPDATE row lock; KEY SHARE probe was compatible; API NOWAIT rejection is immediate"
+    },
+    {
+      "name": "Concurrent hierarchy changes do not create a cycle",
+      "result": "PASS",
+      "expected": "request-specific wait on company-lock holder 11923; one succeeds, one rejects; no cycle",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11923],\"requestPattern\":\"parent_location_id\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"locations\\\" SET \\\"parent_location_id\\\" = \\\"pgrst_body\\\".\\\"parent_location_id\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"parent_\"}]; HTTP 200/500; SQLSTATE=- / 55P03; cycle=false",
+      "detail": {
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11923
+            ],
+            "requestPattern": "parent_location_id",
+            "query": "WITH pgrst_source AS (UPDATE \"public\".\"locations\" SET \"parent_location_id\" = \"pgrst_body\".\"parent_location_id\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"parent_"
+          }
+        ],
+        "holderPid": 11923,
+        "lockRelationship": "PostgREST PIDs 11695 blocked by company-lock holder PID 11923"
+      },
+      "sqlstate": null,
+      "holderPid": 11923,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11923
+          ],
+          "requestPattern": "parent_location_id",
+          "query": "WITH pgrst_source AS (UPDATE \"public\".\"locations\" SET \"parent_location_id\" = \"pgrst_body\".\"parent_location_id\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"parent_"
+        }
+      ],
+      "lockRelationship": "PostgREST PIDs 11695 blocked by company-lock holder PID 11923"
+    },
+    {
+      "name": "Project update overlaps location deletion and FK scope change",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 11948; location deletion nulls project scope; manager update is denied without deadlock",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11948],\"requestPattern\":\"public\\\".\\\"projects\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"projects\\\" SET \\\"description\\\" = \\\"pgrst_body\\\".\\\"description\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"description\\\" FROM json\"}]; HTTP 200; description_unchanged=true; location_id=null",
+      "detail": {
+        "httpStatus": 200,
+        "sqlstate": null,
+        "message": "",
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11948
+            ],
+            "requestPattern": "public\".\"projects",
+            "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+          }
+        ],
+        "holderPid": 11948,
+        "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11948"
+      },
+      "sqlstate": null,
+      "holderPid": 11948,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11948
+          ],
+          "requestPattern": "public\".\"projects",
+          "query": "WITH pgrst_source AS (UPDATE \"public\".\"projects\" SET \"description\" = \"pgrst_body\".\"description\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"description\" FROM json"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 11695; holder PID 11948"
+    },
+    {
+      "name": "Concurrent ownership transfers preserve one active owner",
+      "result": "PASS",
+      "expected": "request-specific wait on holder 11961; exactly one transfer succeeds and one active owner remains",
+      "actual": "waiters=[{\"pid\":11695,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[11961],\"requestPattern\":\"transfer_company_ownership\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_company_id\\\", \\\"p_new_owner_user_id\\\" FROM json_to_record(pgrst_pa\"}]; HTTP 403/204; active_owners=1",
+      "detail": {
+        "waitEvidence": [
+          {
+            "pid": 11695,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              11961
+            ],
+            "requestPattern": "transfer_company_ownership",
+            "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_company_id\", \"p_new_owner_user_id\" FROM json_to_record(pgrst_pa"
+          }
+        ],
+        "holderPid": 11961,
+        "lockRelationship": "PostgREST PIDs 11695 blocked by holder PID 11961"
+      },
+      "sqlstate": null,
+      "holderPid": 11961,
+      "waitEvidence": [
+        {
+          "pid": 11695,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            11961
+          ],
+          "requestPattern": "transfer_company_ownership",
+          "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_company_id\", \"p_new_owner_user_id\" FROM json_to_record(pgrst_pa"
+        }
+      ],
+      "lockRelationship": "PostgREST PIDs 11695 blocked by holder PID 11961"
+    }
+  ]
+}
