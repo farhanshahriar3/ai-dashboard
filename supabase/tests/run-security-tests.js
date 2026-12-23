@@ -1443,6 +1443,65 @@ async function main() {
       describeHttp(ungrantedReadsExpenses), isEmptyRows(ungrantedReadsExpenses),
       ungrantedReadsExpenses.text);
 
+    // Stage 6: Phase 5 Unified BI & Reporting
+    // Insert an imported external order to verify BI aggregates native + imported data.
+    dbAdmin(`
+      INSERT INTO public.orders (
+        company_id, order_number, status, payment_status, payment_method,
+        subtotal, total_amount, currency, data_origin, external_id, sync_status
+      )
+      VALUES (
+        ${escapeSql(state.company.a)},
+        ${escapeSql(`${runId}-IMP-ORD-1`)},
+        'delivered',
+        'paid',
+        'card',
+        100,
+        100,
+        'USD',
+        'imported',
+        ${escapeSql(`${runId}-ext-ord-1`)},
+        'synced'
+      );
+    `);
+
+    const ownerBiSummary = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/rpc/get_company_bi_summary",
+      { p_company_id: state.company.a, p_days: 30 }
+    );
+    const biRow = Array.isArray(ownerBiSummary.json) && ownerBiSummary.json[0];
+    // Native order: 2 * 25 + 5 delivery = 55; Imported order: 100 -> total 155
+    add("Stage 6", "Owner BI summary aggregates native and imported orders", "gross_revenue=155",
+      describeHttp(ownerBiSummary),
+      isSuccess(ownerBiSummary) && biRow && Number(biRow.gross_revenue) === 155,
+      ownerBiSummary.text);
+
+    const accountantBiSummary = await restRequest(
+      status, apiKey, state.users.a_accountant.token, "POST",
+      "/rest/v1/rpc/get_company_bi_summary",
+      { p_company_id: state.company.a, p_days: 30 }
+    );
+    add("Stage 6", "Accountant can read company BI summary", "Success",
+      describeHttp(accountantBiSummary), isSuccess(accountantBiSummary),
+      accountantBiSummary.text);
+
+    const ungrantedBiDenied = await restRequest(
+      status, apiKey, state.users.a_employee_ungranted.token, "POST",
+      "/rest/v1/rpc/get_company_bi_summary",
+      { p_company_id: state.company.a, p_days: 30 }
+    );
+    add("Stage 6", "Employee without analytics permission is denied BI summary", "Explicit denial",
+      describeHttp(ungrantedBiDenied), isDenied(ungrantedBiDenied), ungrantedBiDenied.text);
+
+    const crossTenantBiDenied = await restRequest(
+      status, apiKey, state.users.b_owner.token, "POST",
+      "/rest/v1/rpc/get_company_bi_summary",
+      { p_company_id: state.company.a, p_days: 30 }
+    );
+    add("Stage 6", "Company B owner cannot read Company A BI summary", "Explicit denial",
+      describeHttp(crossTenantBiDenied), isDenied(crossTenantBiDenied), crossTenantBiDenied.text);
+
   } catch (error) {
     setupError = error instanceof Error ? error.message : String(error);
   } finally {

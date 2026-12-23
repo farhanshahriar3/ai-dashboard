@@ -107,6 +107,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -127,6 +158,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -168,6 +230,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface CompanyRow {
@@ -199,6 +292,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -219,6 +343,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -260,6 +415,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface CompanyMemberRow {
@@ -288,6 +474,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -308,6 +525,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -349,6 +597,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface CompanyMemberPermissionRow {
@@ -378,6 +657,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -398,6 +708,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -439,6 +780,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface LocationRow {
@@ -474,6 +846,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -494,6 +897,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -535,6 +969,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface LocationMemberRow {
@@ -577,6 +1042,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -597,6 +1093,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -638,6 +1165,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface ProjectMemberRow {
@@ -679,6 +1237,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -699,6 +1288,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -740,6 +1360,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface CategoryRow {
@@ -771,6 +1422,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -791,6 +1473,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -832,6 +1545,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface ProductRow {
@@ -866,6 +1610,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -886,6 +1661,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -927,6 +1733,37 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface ProductVariantRow {
@@ -962,6 +1799,37 @@ export interface CustomerRow {
   updated_at: string;
 }
 
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
+}
+
 export interface OrderRow {
   id: string;
   company_id: string;
@@ -982,6 +1850,37 @@ export interface OrderRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
 
 export interface InventoryBalanceRow {
@@ -1023,4 +1922,35 @@ export interface ExpenseRow {
   data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
+}
+
+export interface BiSummary {
+  total_orders: number;
+  delivered_orders: number;
+  returned_orders: number;
+  gross_revenue: number;
+  total_cogs: number;
+  gross_profit: number;
+  total_expenses: number;
+  net_profit: number;
+  outstanding_cod: number;
+  delivery_success_rate: number;
+  return_rate: number;
+}
+
+export interface BiChannelMetric {
+  channel_id: string | null;
+  channel_name: string;
+  channel_type: string;
+  order_count: number;
+  revenue: number;
+}
+
+export interface BiProductMetric {
+  variant_id: string | null;
+  item_title: string;
+  sku: string | null;
+  units_sold: number;
+  revenue: number;
+  gross_profit: number;
 }
