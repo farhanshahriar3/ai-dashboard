@@ -1,7 +1,7 @@
 # ASTRO commerce integrity test report
 
-- Generated: 2026-12-23T18:10:55.204Z
-- Results: 310 PASS, 0 FAIL
+- Generated: 2026-12-23T19:21:19.032Z
+- Results: 318 PASS, 0 FAIL
 - Stopped early: no
 - Cleanup: PASS
 
@@ -37,6 +37,7 @@
 | Projects | Company-wide manager still needs project membership | PASS |
 | Projects | Company-wide manager assigns a company-wide employee | PASS |
 | Projects | Scoped employee without the location still cannot be assigned | PASS |
+| Tenant isolation | Company B owner reads no company data from calendar_events | PASS |
 | Tenant isolation | Company B owner reads no company data from categories | PASS |
 | Tenant isolation | Company B owner reads no company data from company_member_permissions | PASS |
 | Tenant isolation | Company B owner reads no company data from company_members | PASS |
@@ -60,6 +61,7 @@
 | Tenant isolation | Company B owner reads no company data from sales_channels | PASS |
 | Tenant isolation | Company B owner reads no company data from shipments | PASS |
 | Tenant isolation | Company B owner reads no company data from sync_conflicts | PASS |
+| Tenant isolation | Company B owner reads no company data from tasks | PASS |
 | Tenant isolation | Company B owner is refused by adjust_inventory_stock | PASS |
 | Tenant isolation | Company B owner is refused by create_order_with_items | PASS |
 | Tenant isolation | Company B owner is refused by import_external_orders | PASS |
@@ -69,6 +71,7 @@
 | Tenant isolation | Company B owner is refused by get_company_settings | PASS |
 | Tenant isolation | Company B owner is refused by create_project_with_membership | PASS |
 | Tenant isolation | Company B owner is refused by transfer_company_ownership | PASS |
+| Tenant isolation | Suspended member reads no company data from calendar_events | PASS |
 | Tenant isolation | Suspended member reads no company data from categories | PASS |
 | Tenant isolation | Suspended member reads no company data from company_member_permissions | PASS |
 | Tenant isolation | Suspended member reads no company data from company_members | PASS |
@@ -92,6 +95,7 @@
 | Tenant isolation | Suspended member reads no company data from sales_channels | PASS |
 | Tenant isolation | Suspended member reads no company data from shipments | PASS |
 | Tenant isolation | Suspended member reads no company data from sync_conflicts | PASS |
+| Tenant isolation | Suspended member reads no company data from tasks | PASS |
 | Tenant isolation | Suspended member is refused by adjust_inventory_stock | PASS |
 | Tenant isolation | Suspended member is refused by create_order_with_items | PASS |
 | Tenant isolation | Suspended member is refused by import_external_orders | PASS |
@@ -101,6 +105,7 @@
 | Tenant isolation | Suspended member is refused by get_company_settings | PASS |
 | Tenant isolation | Suspended member is refused by create_project_with_membership | PASS |
 | Tenant isolation | Suspended member is refused by transfer_company_ownership | PASS |
+| Tenant isolation | Pending member reads no company data from calendar_events | PASS |
 | Tenant isolation | Pending member reads no company data from categories | PASS |
 | Tenant isolation | Pending member reads no company data from company_member_permissions | PASS |
 | Tenant isolation | Pending member reads no company data from company_members | PASS |
@@ -124,6 +129,7 @@
 | Tenant isolation | Pending member reads no company data from sales_channels | PASS |
 | Tenant isolation | Pending member reads no company data from shipments | PASS |
 | Tenant isolation | Pending member reads no company data from sync_conflicts | PASS |
+| Tenant isolation | Pending member reads no company data from tasks | PASS |
 | Tenant isolation | Pending member is refused by adjust_inventory_stock | PASS |
 | Tenant isolation | Pending member is refused by create_order_with_items | PASS |
 | Tenant isolation | Pending member is refused by import_external_orders | PASS |
@@ -135,6 +141,7 @@
 | Tenant isolation | Pending member is refused by transfer_company_ownership | PASS |
 | Tenant isolation | Signed-out visitor cannot read profiles | PASS |
 | Tenant isolation | Signed-out visitor cannot read companies | PASS |
+| Tenant isolation | Signed-out visitor cannot read calendar_events | PASS |
 | Tenant isolation | Signed-out visitor cannot read categories | PASS |
 | Tenant isolation | Signed-out visitor cannot read company_member_permissions | PASS |
 | Tenant isolation | Signed-out visitor cannot read company_members | PASS |
@@ -158,6 +165,7 @@
 | Tenant isolation | Signed-out visitor cannot read sales_channels | PASS |
 | Tenant isolation | Signed-out visitor cannot read shipments | PASS |
 | Tenant isolation | Signed-out visitor cannot read sync_conflicts | PASS |
+| Tenant isolation | Signed-out visitor cannot read tasks | PASS |
 | Tenant isolation | Rejects a product in another company's category | PASS |
 | Tenant isolation | Rejects a variant of another company's product | PASS |
 | Tenant isolation | Rejects a channel at another company's location | PASS |

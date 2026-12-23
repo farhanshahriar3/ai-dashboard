@@ -1,73 +1,88 @@
+import type { CalendarEventType } from "@/types/database";
+
 export type ProjectStatus = "Completed" | "In Progress" | "In Review" | "Planning" | "Overdue";
 export type PriorityLevel = "Low" | "Medium" | "High" | "Urgent";
-export type ActivityType = "project" | "task" | "file" | "comment" | "meeting";
+export type TaskStatus = "Todo" | "In Progress" | "Done";
+export type ActivityType = "project" | "task" | "event" | "order";
 export type UserStatus = "online" | "offline" | "busy" | "away";
 
 export interface TeamMember {
   id: string;
   name: string;
-  role: string;
-  email: string;
-  avatarBg: string;
+  title: string;
   initials: string;
-  avatarUrl?: string;
-  status: UserStatus;
-  currentActivity: string;
-  lastActive: string;
-  completedTasks?: number;
+  avatarBg: string;
+}
+
+/** Work belongs to one project, one location, or the whole company (both null). */
+export interface WorkScope {
+  projectId: string | null;
+  locationId: string | null;
 }
 
 export interface Project {
   id: string;
   name: string;
-  category: string;
+  description: string;
+  /** What the badge shows. "Overdue" comes from the due date and is never stored. */
   status: ProjectStatus;
+  storedStatus: Exclude<ProjectStatus, "Overdue">;
   progress: number;
-  dueDate: string;
-  iconBg: string;
-  iconType: "code" | "mobile" | "layout" | "zap" | "layers" | "shield" | "sparkles";
-  team: TeamMember[];
-  description?: string;
+  dueDate: string | null;
+  locationId: string | null;
+  locationName: string | null;
   priority: PriorityLevel;
-  budget?: string;
-  createdAt?: string;
+  budgetAmount: number | null;
+  budgetCurrency: string | null;
+  team: TeamMember[];
+  createdBy: string | null;
+  createdAt: string;
 }
 
-export interface Task {
+export interface Task extends WorkScope {
   id: string;
   title: string;
-  projectId: string;
-  projectName: string;
-  assignee: TeamMember;
-  status: "Todo" | "In Progress" | "Done";
+  description: string;
+  /** Project name, location name, or "Whole company". */
+  scopeName: string;
+  assigneeId: string | null;
+  assignee: TeamMember | null;
+  status: TaskStatus;
   priority: PriorityLevel;
-  dueDate: string;
+  dueDate: string | null;
   completed: boolean;
+  completedAt: string | null;
+  createdBy: string | null;
+  createdAt: string;
+}
+
+export interface CalendarEvent extends WorkScope {
+  id: string;
+  title: string;
+  description: string;
+  scopeName: string;
+  type: CalendarEventType;
+  startsAt: string;
+  endsAt: string;
+  meetingUrl: string | null;
+  createdBy: string | null;
+  createdAt: string;
+}
+
+export interface WorkspaceLocation {
+  id: string;
+  name: string;
+  isActive: boolean;
 }
 
 export interface Activity {
   id: string;
-  userId: string;
-  userName: string;
-  userAvatarBg: string;
-  userInitials: string;
+  type: ActivityType;
+  /** Null when the record does not say who did it. */
+  actor: TeamMember | null;
   action: string;
   target: string;
   timestamp: string;
-  timeAgo: string;
-  type: ActivityType;
-}
-
-export interface Reminder {
-  id: string;
-  title: string;
-  time: string;
-  date: string;
-  type: "meeting" | "review" | "deadline" | "client";
-  meetUrl?: string;
-  isPrimary?: boolean;
-  attendees?: TeamMember[];
-  description?: string;
 }
 
 export interface NotificationItem {
@@ -76,27 +91,7 @@ export interface NotificationItem {
   description: string;
   timeAgo: string;
   read: boolean;
-  type: "task" | "comment" | "project" | "team" | "system";
-  link?: string;
-}
-
-export interface KPIStat {
-  id: string;
-  label: string;
-  value: string | number;
-  change: string;
-  changeText: string;
-  trend: "up" | "down" | "neutral";
-  isPrimary?: boolean;
-  comparisonText?: string;
-}
-
-export interface TimeTrackerState {
-  isRunning: boolean;
-  seconds: number;
-  activeProject: string;
-  todayTrackedSeconds: number;
-  weeklyGoalSeconds: number;
+  type: "task" | "event";
 }
 
 export interface UserProfile {
@@ -115,30 +110,4 @@ export interface UserProfile {
   timezone: string;
   joinDate: string;
   status: UserStatus;
-  projectsCount: number;
-  tasksCompleted: number;
 }
-
-export interface CalendarEvent {
-  id: string;
-  title: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  type: "meeting" | "deadline" | "review" | "milestone";
-  color: string;
-  projectId?: string;
-  attendees?: TeamMember[];
-}
-
-export interface AnalyticsDataPoint {
-  day: string;
-  completed: number;
-  inProgress: number;
-  pending: number;
-  total: number;
-  heightPercent?: number;
-  isCurrent?: boolean;
-}
-
-

@@ -11,32 +11,16 @@ import type {
   CompanyRow,
   OperatingModel,
 } from "@/types/database";
-import {
-  Project,
-  Task,
-  TeamMember,
-  Activity,
-  Reminder,
-  NotificationItem,
-  KPIStat,
-  AnalyticsDataPoint,
-  UserProfile,
-  CalendarEvent,
-} from "@/types/dashboard";
-import {
-  INITIAL_PROJECTS,
-  INITIAL_TASKS,
-  INITIAL_TEAM,
-  INITIAL_KPIS,
-  INITIAL_REMINDERS,
-  INITIAL_ACTIVITIES,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_CALENDAR_EVENTS,
-  ANALYTICS_DATA_7D,
-  ANALYTICS_DATA_30D,
-  ANALYTICS_DATA_90D,
-} from "@/data/mock-data";
-import { getRealDateOffset } from "@/lib/utils";
+import type { UserProfile } from "@/types/dashboard";
+import { useWorkspace, type Workspace } from "@/hooks/use-workspace";
+import { initialsOf } from "@/lib/utils";
+
+/** What the project or task form is open for: a new record, or the one with this id. */
+export interface FormTarget {
+  id?: string;
+  /** Preselects the project of a new task. */
+  projectId?: string;
+}
 
 export interface AuthActionResult {
   ok: boolean;
@@ -68,15 +52,9 @@ const EMPTY_USER_PROFILE: UserProfile = {
   timezone: "",
   joinDate: "",
   status: "online",
-  projectsCount: 0,
-  tasksCompleted: 0,
 };
 
-function initialsOf(name: string): string {
-  return name.split(" ").filter(Boolean).map((part) => part[0]).join("").toUpperCase().slice(0, 2) || "AU";
-}
-
-interface DashboardContextType {
+interface DashboardContextType extends Workspace {
   // User Profile & Authentication
   currentUser: UserProfile;
   isAuthenticated: boolean;
@@ -114,65 +92,28 @@ interface DashboardContextType {
   mobileNavOpen: boolean;
   setMobileNavOpen: (open: boolean) => void;
 
-  // Search & Filters
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
-  activeTimeframe: "7d" | "30d" | "90d";
-  setActiveTimeframe: (tf: "7d" | "30d" | "90d") => void;
-
-  // Data & Collections
-  projects: Project[];
-  tasks: Task[];
-  team: TeamMember[];
-  reminders: Reminder[];
-  activities: Activity[];
-  notifications: NotificationItem[];
-  kpis: KPIStat[];
-  analyticsData: AnalyticsDataPoint[];
-  calendarEvents: CalendarEvent[];
-
-  // Data Mutation Handlers
-  addProject: (newProj: Omit<Project, "id" | "progress" | "team"> & { teamMembers?: string[] }) => void;
-  addTask: (newTask: Omit<Task, "id" | "completed">) => void;
-  toggleTask: (taskId: string) => void;
-  addTeamMember: (newMember: Omit<TeamMember, "id" | "lastActive" | "status" | "initials">) => void;
-  markNotificationAsRead: (notifId: string) => void;
-  markAllNotificationsAsRead: () => void;
-  deleteProject: (id: string) => void;
-  addCalendarEvent: (event: Omit<CalendarEvent, "id">) => void;
-
   // Modals & Palettes
   commandPaletteOpen: boolean;
   setCommandPaletteOpen: (open: boolean) => void;
-  isNewProjectOpen: boolean;
-  setIsNewProjectOpen: (open: boolean) => void;
-  isNewTaskOpen: boolean;
-  setIsNewTaskOpen: (open: boolean) => void;
-  isImportOpen: boolean;
-  setIsImportOpen: (open: boolean) => void;
-  isAddMemberOpen: boolean;
-  setIsAddMemberOpen: (open: boolean) => void;
+  projectForm: FormTarget | null;
+  setProjectForm: (target: FormTarget | null) => void;
+  openProjectId: string | null;
+  setOpenProjectId: (id: string | null) => void;
+  taskForm: FormTarget | null;
+  setTaskForm: (target: FormTarget | null) => void;
   isDownloadAppOpen: boolean;
   setIsDownloadAppOpen: (open: boolean) => void;
 
-  // Live Time Tracker
+  // Stopwatch, kept in this browser tab only
   timerState: {
     isRunning: boolean;
     seconds: number;
     activeProject: string;
     todayTrackedSeconds: number;
-    weeklyGoalSeconds: number;
   };
   toggleTimer: () => void;
   resetTimer: () => void;
   setTimerProject: (projectName: string) => void;
-
-  // Computed Metrics
-  overallProgress: number;
-  completedProjectsCount: number;
-  runningProjectsCount: number;
-  pendingProjectsCount: number;
-  unreadNotificationsCount: number;
 }
 
 const DashboardContext = createContext<DashboardContextType | undefined>(undefined);
@@ -198,34 +139,19 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
 
-  // Search & Filter
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [activeTimeframe, setActiveTimeframe] = useState<"7d" | "30d" | "90d">("7d");
-
-  // Core Data State
-  const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
-  const [tasks, setTasks] = useState<Task[]>(INITIAL_TASKS);
-  const [team, setTeam] = useState<TeamMember[]>(INITIAL_TEAM);
-  const [reminders, setReminders] = useState<Reminder[]>(INITIAL_REMINDERS);
-  const [activities, setActivities] = useState<Activity[]>(INITIAL_ACTIVITIES);
-  const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
-  const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>(INITIAL_CALENDAR_EVENTS);
-
   // Modals
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
-  const [isNewProjectOpen, setIsNewProjectOpen] = useState<boolean>(false);
-  const [isNewTaskOpen, setIsNewTaskOpen] = useState<boolean>(false);
-  const [isImportOpen, setIsImportOpen] = useState<boolean>(false);
-  const [isAddMemberOpen, setIsAddMemberOpen] = useState<boolean>(false);
+  const [projectForm, setProjectForm] = useState<FormTarget | null>(null);
+  const [openProjectId, setOpenProjectId] = useState<string | null>(null);
+  const [taskForm, setTaskForm] = useState<FormTarget | null>(null);
   const [isDownloadAppOpen, setIsDownloadAppOpen] = useState<boolean>(false);
 
   // Time Tracker State
   const [timerState, setTimerState] = useState({
-    isRunning: true,
-    seconds: 5048,
-    activeProject: "Website redesign",
-    todayTrackedSeconds: 20520, // 5h 42m
-    weeklyGoalSeconds: 115200, // 32h of 40h
+    isRunning: false,
+    seconds: 0,
+    activeProject: "",
+    todayTrackedSeconds: 0,
   });
 
   // Ticking Timer Effect
@@ -369,6 +295,9 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const setActiveCompanyId = useCallback(
     (companyId: string) => {
       setActiveCompanyIdState(companyId);
+      setProjectForm(null);
+      setOpenProjectId(null);
+      setTaskForm(null);
       if (typeof window !== "undefined") {
         window.localStorage.setItem("astro_active_company_id", companyId);
       }
@@ -594,203 +523,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Handlers
-  const addProject = useCallback(
-    (newProj: Omit<Project, "id" | "progress" | "team"> & { teamMembers?: string[] }) => {
-      const assignedTeam = (newProj.teamMembers || [])
-        .map((id) => team.find((t) => t.id === id))
-        .filter(Boolean) as TeamMember[];
-
-      const project: Project = {
-        id: `p-${Date.now()}`,
-        name: newProj.name,
-        category: newProj.category || "General",
-        status: newProj.status || "Planning",
-        progress: 0,
-        dueDate: newProj.dueDate || getRealDateOffset(10),
-        iconBg: newProj.iconBg || "bg-emerald-500",
-        iconType: newProj.iconType || "sparkles",
-        team: assignedTeam.length > 0 ? assignedTeam : [team[0]],
-        priority: newProj.priority || "Medium",
-        budget: newProj.budget || "$10,000",
-        description: newProj.description || "",
-      };
-
-      setProjects((prev) => [project, ...prev]);
-
-      const newActivity: Activity = {
-        id: `act-${Date.now()}`,
-        userId: currentUser.id,
-        userName: currentUser.name,
-        userAvatarBg: "bg-emerald-600 text-white",
-        userInitials: currentUser.initials,
-        action: "created project",
-        target: project.name,
-        timestamp: new Date().toISOString(),
-        timeAgo: "Just now",
-        type: "project",
-      };
-      setActivities((prev) => [newActivity, ...prev]);
-    },
-    [team, currentUser]
-  );
-
-  const addTask = useCallback(
-    (newTask: Omit<Task, "id" | "completed">) => {
-      const task: Task = {
-        id: `tsk-${Date.now()}`,
-        title: newTask.title,
-        projectId: newTask.projectId,
-        projectName: newTask.projectName,
-        assignee: newTask.assignee,
-        status: newTask.status,
-        priority: newTask.priority,
-        dueDate: newTask.dueDate,
-        completed: false,
-      };
-
-      setTasks((prev) => [task, ...prev]);
-
-      const newActivity: Activity = {
-        id: `act-${Date.now()}`,
-        userId: task.assignee.id,
-        userName: task.assignee.name,
-        userAvatarBg: task.assignee.avatarBg,
-        userInitials: task.assignee.initials,
-        action: "created new task",
-        target: task.title,
-        timestamp: new Date().toISOString(),
-        timeAgo: "Just now",
-        type: "task",
-      };
-      setActivities((prev) => [newActivity, ...prev]);
-    },
-    []
-  );
-
-  const toggleTask = useCallback((taskId: string) => {
-    setTasks((prev) =>
-      prev.map((t) => {
-        if (t.id === taskId) {
-          const nextCompleted = !t.completed;
-          return {
-            ...t,
-            completed: nextCompleted,
-            status: nextCompleted ? "Done" : "In Progress",
-          };
-        }
-        return t;
-      })
-    );
-  }, []);
-
-  const addTeamMember = useCallback(
-    (newMember: Omit<TeamMember, "id" | "lastActive" | "status" | "initials">) => {
-      const initials = newMember.name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2);
-
-      const member: TeamMember = {
-        id: `tm-${Date.now()}`,
-        name: newMember.name,
-        role: newMember.role,
-        email: newMember.email,
-        avatarBg: newMember.avatarBg || "bg-emerald-100 text-emerald-800",
-        initials: initials || "TM",
-        status: "online",
-        currentActivity: newMember.currentActivity || "Joined the workspace",
-        lastActive: "Just now",
-        completedTasks: 0,
-      };
-
-      setTeam((prev) => [...prev, member]);
-    },
-    []
-  );
-
-  const markNotificationAsRead = useCallback((notifId: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === notifId ? { ...n, read: true } : n))
-    );
-  }, []);
-
-  const markAllNotificationsAsRead = useCallback(() => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  }, []);
-
-  const deleteProject = useCallback((id: string) => {
-    setProjects((prev) => prev.filter((p) => p.id !== id));
-  }, []);
-
-  const addCalendarEvent = useCallback((event: Omit<CalendarEvent, "id">) => {
-    const newEvent: CalendarEvent = {
-      id: `ev-${Date.now()}`,
-      ...event,
-    };
-    setCalendarEvents((prev) => [newEvent, ...prev]);
-  }, []);
-
-  // Computed Metrics
-  const completedProjectsCount = projects.filter((p) => p.status === "Completed").length;
-  const runningProjectsCount = projects.filter((p) => p.status === "In Progress" || p.status === "In Review").length;
-  const pendingProjectsCount = projects.filter((p) => p.status === "Planning" || p.status === "Overdue").length;
-
-  const totalProgressSum = projects.reduce((acc, p) => acc + p.progress, 0);
-  const overallProgress = projects.length > 0 ? Math.round(totalProgressSum / projects.length) : 41;
-
-  const unreadNotificationsCount = notifications.filter((n) => !n.read).length;
-
-  const kpis: KPIStat[] = [
-    {
-      id: "kpi-1",
-      label: "Total Projects",
-      value: projects.length,
-      change: `+${projects.length > 20 ? 5 : 2}`,
-      changeText: "Increased from last month",
-      trend: "up",
-      isPrimary: true,
-    },
-    {
-      id: "kpi-2",
-      label: "Ended Projects",
-      value: completedProjectsCount,
-      change: `+${completedProjectsCount > 5 ? 6 : 1}`,
-      changeText: "Increased from last month",
-      trend: "up",
-    },
-    {
-      id: "kpi-3",
-      label: "Running Projects",
-      value: runningProjectsCount,
-      change: `+${runningProjectsCount > 5 ? 2 : 0}`,
-      changeText: "Increased from last month",
-      trend: "up",
-    },
-    {
-      id: "kpi-4",
-      label: "Pending Project",
-      value: pendingProjectsCount,
-      change: "On Discuss",
-      changeText: "Requires review",
-      trend: "neutral",
-    },
-  ];
-
-  const analyticsData =
-    activeTimeframe === "7d"
-      ? ANALYTICS_DATA_7D
-      : activeTimeframe === "30d"
-      ? ANALYTICS_DATA_30D
-      : ANALYTICS_DATA_90D;
-
   const activeCompany =
     companies.find((c) => c.company.id === activeCompanyId) || companies[0] || null;
-
-  const activeOperatingModel: OperatingModel | null =
-    activeCompany?.company.settings?.operating_model || null;
 
   const hasModulePermission = useCallback(
     (module: AppModule, action: "read" | "write" | "delete" | "approve" = "read"): boolean => {
@@ -811,6 +545,9 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     [activeCompany]
   );
 
+  const workspace = useWorkspace(activeCompany, supabaseUserId, hasModulePermission);
+  const activeOperatingModel = workspace.summary?.operating_model || null;
+
   const activeRole = activeCompany?.membership.role || "";
   const currentUserWithRole = useMemo(
     () => ({ ...currentUser, role: activeRole }),
@@ -820,6 +557,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   return (
     <DashboardContext.Provider
       value={{
+        ...workspace,
         currentUser: currentUserWithRole,
         isAuthenticated,
         isAuthLoading,
@@ -851,48 +589,20 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         toggleSidebar,
         mobileNavOpen,
         setMobileNavOpen,
-        searchQuery,
-        setSearchQuery,
-        activeTimeframe,
-        setActiveTimeframe,
-        projects,
-        tasks,
-        team,
-        reminders,
-        activities,
-        notifications,
-        kpis,
-        analyticsData,
-        calendarEvents,
-        addProject,
-        addTask,
-        toggleTask,
-        addTeamMember,
-        markNotificationAsRead,
-        markAllNotificationsAsRead,
-        deleteProject,
-        addCalendarEvent,
         commandPaletteOpen,
         setCommandPaletteOpen,
-        isNewProjectOpen,
-        setIsNewProjectOpen,
-        isNewTaskOpen,
-        setIsNewTaskOpen,
-        isImportOpen,
-        setIsImportOpen,
-        isAddMemberOpen,
-        setIsAddMemberOpen,
+        projectForm,
+        setProjectForm,
+        openProjectId,
+        setOpenProjectId,
+        taskForm,
+        setTaskForm,
         isDownloadAppOpen,
         setIsDownloadAppOpen,
         timerState,
         toggleTimer,
         resetTimer,
         setTimerProject,
-        overallProgress,
-        completedProjectsCount,
-        runningProjectsCount,
-        pendingProjectsCount,
-        unreadNotificationsCount,
       }}
     >
       {children}

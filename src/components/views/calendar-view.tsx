@@ -1,34 +1,40 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Plus,
-  Calendar as CalendarIcon,
-  Clock,
-  Video,
-  Users,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Plus, Clock, Video, MapPin } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/context/toast-context";
-import { Avatar } from "@/components/ui/avatar";
+import { WorkspaceGate } from "@/components/ui/workspace-state";
+import { EventFormModal } from "@/components/modals/event-form-modal";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { loadEvents } from "@/lib/workspace";
+import { formatClock, localDate } from "@/lib/utils";
+import type { CalendarEvent } from "@/types/dashboard";
+
+const TYPE_COLOR: Record<CalendarEvent["type"], string> = {
+  meeting: "bg-[#0F4A38] dark:bg-emerald-700",
+  deadline: "bg-rose-600",
+  review: "bg-blue-600",
+  milestone: "bg-purple-600",
+  general: "bg-neutral-600",
+};
+
+/** True when the event touches this day, in the viewer's time zone. */
+function isOnDay(event: CalendarEvent, day: string): boolean {
+  return localDate(new Date(event.startsAt)) <= day && localDate(new Date(event.endsAt)) >= day;
+}
 
 export function CalendarView() {
-  const { calendarEvents, addCalendarEvent, projects, reminders } = useDashboard();
-  const { showToast } = useToast();
+  const { activeCompany, workspaceStatus, projects, locations, canCreateWork, canManageWork } = useDashboard();
+  const companyId = activeCompany?.company.id;
 
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDay, setSelectedDay] = useState<number>(new Date().getDate());
-  const [isAddEventOpen, setIsAddEventOpen] = useState(false);
-
-  // New Event form state
-  const [eventTitle, setEventTitle] = useState("");
-  const [eventTime, setEventTime] = useState("02:00 PM - 03:00 PM");
-  const [eventType, setEventType] = useState<"meeting" | "deadline" | "review" | "milestone">("meeting");
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [editing, setEditing] = useState<CalendarEvent | "new" | null>(null);
+  const latestRequest = useRef(0);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -43,18 +49,41 @@ export function CalendarView() {
   // Days calculations
   const firstDayIndex = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const daysInPrevMonth = new Date(year, month, 0).getDate();
 
-  const today = new Date();
-  const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
-  const currentDayNumber = today.getDate();
+  const today = localDate();
+  const isCurrentMonth = today.startsWith(localDate(new Date(year, month, 1)).slice(0, 7));
 
-  const handlePrevMonth = () => {
-    setCurrentDate(new Date(year, month - 1, 1));
-  };
+  // The workspace is a dependency because it changes after every save.
+  const reloadEvents = useCallback(async () => {
+    latestRequest.current += 1;
+    const request = latestRequest.current;
+    if (!companyId || workspaceStatus !== "ready") return;
+    setIsLoading(true);
+    try {
+      const firstCell = new Date(year, month, 1 - new Date(year, month, 1).getDay());
+      const afterLastCell = new Date(firstCell.getFullYear(), firstCell.getMonth(), firstCell.getDate() + 42);
+      const data = await loadEvents(getSupabaseBrowserClient(), companyId, firstCell, afterLastCell, {
+        projects,
+        locations,
+      });
+      if (request !== latestRequest.current) return;
+      setEvents(data);
+      setLoadError(null);
+    } catch (error) {
+      if (request !== latestRequest.current) return;
+      setEvents([]);
+      setLoadError(error instanceof Error ? error.message : "Could not load events.");
+    }
+    setIsLoading(false);
+  }, [companyId, workspaceStatus, year, month, projects, locations]);
 
-  const handleNextMonth = () => {
-    setCurrentDate(new Date(year, month + 1, 1));
+  useEffect(() => {
+    void reloadEvents();
+  }, [reloadEvents]);
+
+  const showMonth = (offset: number) => {
+    setCurrentDate(new Date(year, month + offset, 1));
+    setSelectedDay(1);
   };
 
   const handleToday = () => {
@@ -63,62 +92,23 @@ export function CalendarView() {
     setSelectedDay(now.getDate());
   };
 
-  // Calendar cells
-  const days = [];
+  // 42 cells: six full weeks, including days of the months around this one.
+  const days = Array.from({ length: 42 }, (_, index) => {
+    const date = new Date(year, month, index - firstDayIndex + 1);
+    const dateString = localDate(date);
+    const inMonth = index >= firstDayIndex && index < firstDayIndex + daysInMonth;
+    return {
+      dayNumber: date.getDate(),
+      isCurrentMonth: inMonth,
+      isToday: dateString === today,
+      isSelected: inMonth && date.getDate() === selectedDay,
+      dateString,
+      events: events.filter((ev) => isOnDay(ev, dateString)),
+    };
+  });
 
-  // Previous month trailing days
-  for (let i = firstDayIndex - 1; i >= 0; i--) {
-    days.push({
-      dayNumber: daysInPrevMonth - i,
-      isCurrentMonth: false,
-      dateString: `${year}-${String(month).padStart(2, "0")}-${String(daysInPrevMonth - i).padStart(2, "0")}`,
-    });
-  }
-
-  // Current month days
-  for (let i = 1; i <= daysInMonth; i++) {
-    days.push({
-      dayNumber: i,
-      isCurrentMonth: true,
-      isToday: isCurrentMonth && i === currentDayNumber,
-      isSelected: i === selectedDay,
-      dateString: `${year}-${String(month + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`,
-    });
-  }
-
-  // Next month leading days to complete grid (42 cells)
-  const remainingCells = 42 - days.length;
-  for (let i = 1; i <= remainingCells; i++) {
-    days.push({
-      dayNumber: i,
-      isCurrentMonth: false,
-      dateString: `${year}-${String(month + 2).padStart(2, "0")}-${String(i).padStart(2, "0")}`,
-    });
-  }
-
-  const handleAddEvent = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!eventTitle.trim()) return;
-
-    const formattedDate = `${year}-${String(month + 1).padStart(2, "0")}-${String(selectedDay).padStart(2, "0")}`;
-
-    addCalendarEvent({
-      title: eventTitle.trim(),
-      date: formattedDate,
-      startTime: eventTime.split("-")[0]?.trim() || "02:00 PM",
-      endTime: eventTime.split("-")[1]?.trim() || "03:00 PM",
-      type: eventType,
-      color: eventType === "meeting" ? "bg-emerald-600" : eventType === "deadline" ? "bg-rose-500" : "bg-blue-500",
-    });
-
-    showToast("Event Scheduled", `"${eventTitle}" scheduled for ${monthNames[month]} ${selectedDay}, ${year}.`);
-    setEventTitle("");
-    setIsAddEventOpen(false);
-  };
-
-  // Events for selected day
-  const selectedDateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(selectedDay).padStart(2, "0")}`;
-  const dayEvents = calendarEvents.filter((ev) => ev.date === selectedDateStr);
+  const selectedDate = localDate(new Date(year, month, selectedDay));
+  const dayEvents = events.filter((ev) => isOnDay(ev, selectedDate));
 
   return (
     <div className="space-y-6 animate-fade-in pb-10">
@@ -127,14 +117,11 @@ export function CalendarView() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-neutral-50 tracking-tight">
-              Real-Time Calendar
+              Calendar
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-              Live {year}
-            </span>
           </div>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            Manage sprint milestones, sprint reviews, and client presentations on real time schedule.
+            Meetings, deadlines, reviews and milestones, shown in your own time zone.
           </p>
         </div>
 
@@ -142,13 +129,24 @@ export function CalendarView() {
           <Button variant="secondary" size="sm" onClick={handleToday}>
             Today
           </Button>
-          <Button variant="primary" size="sm" onClick={() => setIsAddEventOpen(true)}>
-            <Plus className="w-4 h-4 mr-1.5" />
-            New Event
-          </Button>
+          {canCreateWork && workspaceStatus === "ready" && (
+            <Button variant="primary" size="sm" onClick={() => setEditing("new")}>
+              <Plus className="w-4 h-4 mr-1.5" />
+              New Event
+            </Button>
+          )}
         </div>
       </div>
 
+      <WorkspaceGate>
+      {loadError && (
+        <p role="alert" className="mb-4 text-xs font-medium text-rose-600 dark:text-rose-400">
+          {loadError}{" "}
+          <button className="underline" onClick={() => void reloadEvents()}>
+            Try again
+          </button>
+        </p>
+      )}
       {/* Main Grid: Calendar on Left (8 cols) & Day Schedule on Right (4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Calendar Body */}
@@ -168,14 +166,14 @@ export function CalendarView() {
 
             <div className="flex items-center gap-1.5 bg-neutral-100 dark:bg-[#192620] p-1 rounded-full border border-neutral-200/60 dark:border-neutral-800">
               <button
-                onClick={handlePrevMonth}
+                onClick={() => showMonth(-1)}
                 className="p-1.5 rounded-full hover:bg-white dark:hover:bg-[#121D17] text-neutral-600 dark:text-neutral-300 transition-colors"
                 aria-label="Previous month"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
-                onClick={handleNextMonth}
+                onClick={() => showMonth(1)}
                 className="p-1.5 rounded-full hover:bg-white dark:hover:bg-[#121D17] text-neutral-600 dark:text-neutral-300 transition-colors"
                 aria-label="Next month"
               >
@@ -195,16 +193,15 @@ export function CalendarView() {
 
           {/* 42-cell Month Grid */}
           <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
-            {days.map((item, index) => {
-              const hasEvents = calendarEvents.some((ev) => ev.date === item.dateString);
-
+            {days.map((item) => {
               return (
-                <div
-                  key={index}
-                  onClick={() => {
-                    if (item.isCurrentMonth) setSelectedDay(item.dayNumber);
-                  }}
-                  className={`min-h-[70px] sm:min-h-[85px] p-2 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer ${
+                <button
+                  type="button"
+                  key={item.dateString}
+                  disabled={!item.isCurrentMonth}
+                  aria-pressed={item.isSelected}
+                  onClick={() => setSelectedDay(item.dayNumber)}
+                  className={`min-h-[70px] sm:min-h-[85px] min-w-0 p-2 rounded-2xl border transition-all flex flex-col justify-between text-left ${
                     !item.isCurrentMonth
                       ? "opacity-30 border-transparent bg-neutral-50/50 dark:bg-neutral-900/20"
                       : item.isSelected
@@ -212,41 +209,35 @@ export function CalendarView() {
                       : "bg-white dark:bg-[#15221C] border-black/[0.04] dark:border-white/[0.06] hover:border-emerald-300 dark:hover:border-emerald-700"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                        item.isToday
-                          ? "bg-[#0F4A38] text-white dark:bg-emerald-500 dark:text-neutral-950 shadow-xs"
-                          : item.isSelected
-                          ? "text-emerald-950 dark:text-emerald-300"
-                          : "text-neutral-700 dark:text-neutral-300"
-                      }`}
-                    >
-                      {item.dayNumber}
-                    </span>
-
-                    {item.isToday && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping hidden sm:block" />
-                    )}
-                  </div>
+                  <span
+                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                      item.isToday
+                        ? "bg-[#0F4A38] text-white dark:bg-emerald-500 dark:text-neutral-950 shadow-xs"
+                        : item.isSelected
+                        ? "text-emerald-950 dark:text-emerald-300"
+                        : "text-neutral-700 dark:text-neutral-300"
+                    }`}
+                  >
+                    {item.dayNumber}
+                  </span>
 
                   {/* Event indicator dots / chips */}
-                  {hasEvents && (
-                    <div className="space-y-1 mt-1">
-                      {calendarEvents
-                        .filter((ev) => ev.date === item.dateString)
-                        .slice(0, 2)
-                        .map((ev) => (
-                          <div
-                            key={ev.id}
-                            className="px-1.5 py-0.5 rounded-md text-[10px] font-bold truncate text-white bg-[#0F4A38] dark:bg-emerald-700 leading-tight"
-                          >
-                            {ev.title}
-                          </div>
-                        ))}
-                    </div>
+                  {item.events.length > 0 && (
+                    <span className="block w-full space-y-1 mt-1">
+                      {item.events.slice(0, 2).map((ev) => (
+                        <span
+                          key={ev.id}
+                          className={`block px-1.5 py-0.5 rounded-md text-[10px] font-bold truncate text-white leading-tight ${TYPE_COLOR[ev.type]}`}
+                        >
+                          {ev.title}
+                        </span>
+                      ))}
+                      {item.events.length > 2 && (
+                        <span className="block text-[10px] text-neutral-400">+{item.events.length - 2} more</span>
+                      )}
+                    </span>
                   )}
-                </div>
+                </button>
               );
             })}
           </div>
@@ -261,24 +252,26 @@ export function CalendarView() {
                   {monthNames[month]} {selectedDay}, {year}
                 </h3>
                 <p className="text-xs text-neutral-400 mt-0.5">
-                  {dayEvents.length} scheduled item{dayEvents.length === 1 ? "" : "s"}
+                  {isLoading ? "Loading…" : `${dayEvents.length} scheduled item${dayEvents.length === 1 ? "" : "s"}`}
                 </p>
               </div>
 
-              <button
-                onClick={() => setIsAddEventOpen(true)}
-                className="p-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-                title="Schedule on this day"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
+              {canCreateWork && (
+                <button
+                  onClick={() => setEditing("new")}
+                  className="p-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                  aria-label="Schedule on this day"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
             {/* List of day events */}
             <div className="space-y-3 max-h-96 overflow-y-auto">
               {dayEvents.length === 0 ? (
                 <div className="p-8 text-center text-neutral-400 text-xs border border-dashed rounded-2xl">
-                  No events scheduled for this day. Click &ldquo;+&rdquo; or &ldquo;New Event&rdquo; to add one.
+                  No events on this day.
                 </div>
               ) : (
                 dayEvents.map((ev) => (
@@ -288,115 +281,58 @@ export function CalendarView() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h4 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">{ev.title}</h4>
-                      <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                      <span
+                        className={`px-2 py-0.5 text-[10px] font-bold uppercase rounded-md text-white ${TYPE_COLOR[ev.type]}`}
+                      >
                         {ev.type}
                       </span>
                     </div>
-
-                    <div className="flex items-center gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
+                    {ev.description && (
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400 whitespace-pre-wrap">{ev.description}</p>
+                    )}
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3 text-neutral-400" />
-                        {ev.startTime} - {ev.endTime}
+                        {formatClock(ev.startsAt)} to {formatClock(ev.endsAt)}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-neutral-400" />
+                        {ev.scopeName}
                       </span>
                     </div>
-
-                    {ev.attendees && (
-                      <div className="flex -space-x-1.5 pt-1">
-                        {ev.attendees.map((att) => (
-                          <Avatar key={att.id} initials={att.initials} avatarBg={att.avatarBg} size="xs" />
-                        ))}
-                      </div>
-                    )}
+                    <div className="flex items-center gap-4 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                      {ev.meetingUrl && (
+                        <a
+                          href={ev.meetingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 hover:underline"
+                        >
+                          <Video className="w-3.5 h-3.5" />
+                          Join meeting
+                        </a>
+                      )}
+                      {canManageWork(ev) && (
+                        <button onClick={() => setEditing(ev)} className="hover:underline">
+                          Edit
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))
               )}
             </div>
           </div>
-
-          {/* Quick Start Video Reminder */}
-          <div className="p-4 rounded-2xl bg-[#08291F] text-white space-y-2 border border-emerald-900/50">
-            <div className="flex items-center gap-2">
-              <Video className="w-4 h-4 text-emerald-300" />
-              <span className="text-xs font-bold text-emerald-300">ASTRO Video Rooms</span>
-            </div>
-            <p className="text-xs text-emerald-100/70">
-              Host instant workspace syncs with real-time screen sharing and AI note taking.
-            </p>
-            <button
-              onClick={() => showToast("Starting Video Call", "Connecting to secure ASTRO room...")}
-              className="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors"
-            >
-              Start Instant Meeting
-            </button>
-          </div>
         </div>
       </div>
+      </WorkspaceGate>
 
-      {/* Add Event Modal Form */}
-      {isAddEventOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-[#15201B] rounded-3xl p-6 shadow-2xl border border-black/[0.08] dark:border-white/[0.1] space-y-4 animate-scale-in">
-            <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-50">
-              Schedule Event for {monthNames[month]} {selectedDay}, {year}
-            </h3>
-
-            <form onSubmit={handleAddEvent} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold uppercase text-neutral-500 mb-1.5">
-                  Event Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={eventTitle}
-                  onChange={(e) => setEventTitle(e.target.value)}
-                  placeholder="e.g. Q4 Executive Strategy Sync"
-                  className="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase text-neutral-500 mb-1.5">
-                    Time Window
-                  </label>
-                  <input
-                    type="text"
-                    value={eventTime}
-                    onChange={(e) => setEventTime(e.target.value)}
-                    placeholder="02:00 PM - 03:00 PM"
-                    className="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-900 dark:text-neutral-100"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase text-neutral-500 mb-1.5">
-                    Event Type
-                  </label>
-                  <select
-                    value={eventType}
-                    onChange={(e) => setEventType(e.target.value as any)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-900 dark:text-neutral-100"
-                  >
-                    <option value="meeting">Meeting</option>
-                    <option value="deadline">Deadline</option>
-                    <option value="review">Review</option>
-                    <option value="milestone">Milestone</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
-                <Button type="button" variant="ghost" onClick={() => setIsAddEventOpen(false)}>
-                  Cancel
-                </Button>
-                <Button type="submit" variant="primary">
-                  Save Event
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {editing && (
+        <EventFormModal
+          existing={editing === "new" ? null : editing}
+          day={selectedDate}
+          onClose={() => setEditing(null)}
+        />
       )}
     </div>
   );

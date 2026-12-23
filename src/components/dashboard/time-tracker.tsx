@@ -1,31 +1,12 @@
 "use client";
 
 import React from "react";
-import { Play, Pause, Square, Clock, Sparkles } from "lucide-react";
+import { Play, Pause, Square } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { formatTime, formatHoursMins } from "@/lib/utils";
-import { useToast } from "@/context/toast-context";
 
 export function TimeTracker() {
   const { timerState, toggleTimer, resetTimer, setTimerProject, projects } = useDashboard();
-  const { showToast } = useToast();
-
-  const handleToggle = () => {
-    toggleTimer();
-    showToast(
-      timerState.isRunning ? "Timer Paused" : "Timer Resumed",
-      `Active on: "${timerState.activeProject}"`
-    );
-  };
-
-  const handleStop = () => {
-    resetTimer();
-    showToast("Session Saved", `Logged ${formatHoursMins(timerState.seconds)} to workspace.`);
-  };
-
-  // Weekly progress calculation (32h / 40h = 80%)
-  const weeklyPercent = Math.min(100, Math.round((timerState.weeklyGoalSeconds / 144000) * 100));
-
   return (
     <div className="p-5 sm:p-6 rounded-3xl bg-[#08291F] text-white shadow-orbit-hover relative overflow-hidden select-none border border-emerald-900/50 flex flex-col justify-between">
       {/* Dynamic 3D Organic Wave Curves SVG matching the reference aesthetic */}
@@ -87,11 +68,21 @@ export function TimeTracker() {
       <div className="relative z-10 flex items-center justify-between gap-2">
         <div>
           <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
-            Time Tracker
+            Stopwatch
           </span>
-          <p className="text-[11px] text-emerald-100/70 mt-0.5 font-medium">
-            {timerState.activeProject}
-          </p>
+          <select
+            aria-label="What you are timing"
+            value={timerState.activeProject}
+            onChange={(e) => setTimerProject(e.target.value)}
+            className="block mt-1 max-w-[180px] bg-transparent text-[11px] text-emerald-100/80 font-medium focus:outline-none"
+          >
+            <option value="" className="text-neutral-900">No project</option>
+            {projects.map((p) => (
+              <option key={p.id} value={p.name} className="text-neutral-900">
+                {p.name}
+              </option>
+            ))}
+          </select>
         </div>
 
         {timerState.isRunning && (
@@ -113,7 +104,7 @@ export function TimeTracker() {
       <div className="relative z-10 flex items-center justify-center gap-3">
         {/* Pause / Play Button */}
         <button
-          onClick={handleToggle}
+          onClick={toggleTimer}
           className="w-11 h-11 rounded-full bg-white text-[#08291F] flex items-center justify-center hover:bg-emerald-100 transition-all transform active:scale-95 shadow-md font-bold"
           aria-label={timerState.isRunning ? "Pause timer" : "Start timer"}
         >
@@ -126,7 +117,7 @@ export function TimeTracker() {
 
         {/* Stop / Reset Button */}
         <button
-          onClick={handleStop}
+          onClick={resetTimer}
           className="w-11 h-11 rounded-full bg-rose-500/90 text-white flex items-center justify-center hover:bg-rose-600 transition-all transform active:scale-95 shadow-md"
           aria-label="Stop and reset timer"
         >
@@ -134,18 +125,9 @@ export function TimeTracker() {
         </button>
       </div>
 
-      {/* Bottom Sub-stats: Today's tracked time & Weekly progress */}
-      <div className="relative z-10 pt-4 mt-4 border-t border-white/10 text-xs">
-        <div className="flex items-center justify-between text-emerald-100/80 mb-1.5">
-          <span>Today: {formatHoursMins(timerState.todayTrackedSeconds)}</span>
-          <span className="font-semibold text-emerald-300">Weekly 32h / 40h</span>
-        </div>
-        <div className="w-full h-1.5 bg-emerald-950 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-emerald-400 to-mint-400 rounded-full transition-all duration-300"
-            style={{ width: `${weeklyPercent}%` }}
-          />
-        </div>
+      <div className="relative z-10 pt-4 mt-4 border-t border-white/10 text-xs text-emerald-100/80">
+        <p>This visit: {formatHoursMins(timerState.todayTrackedSeconds)}</p>
+        <p className="text-[11px] text-emerald-100/60 mt-1">For your own use. Times are not saved.</p>
       </div>
     </div>
   );

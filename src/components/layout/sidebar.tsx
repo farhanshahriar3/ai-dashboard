@@ -58,7 +58,7 @@ export function Sidebar() {
     { id: "Orders", label: "Orders", icon: ShoppingBag, category: "menu" },
     { id: "Finance", label: "Finance", icon: Wallet, category: "menu" },
     { id: "Integrations", label: "Integrations", icon: Plug, category: "menu" },
-    { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: `${activeTaskCount > 0 ? activeTaskCount : "12"}+`, category: "menu" },
+    { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: activeTaskCount > 0 ? String(activeTaskCount) : undefined, category: "menu" },
     { id: "Calendar", label: "Calendar", icon: Calendar, category: "menu" },
     { id: "Projects", label: "Projects", icon: FolderClosed, category: "menu" },
     { id: "Profile", label: "Profile", icon: User, category: "menu" },

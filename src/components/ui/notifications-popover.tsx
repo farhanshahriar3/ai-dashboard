@@ -1,17 +1,15 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Bell, Check, MessageSquare, CheckSquare, FolderGit2, Users, Shield } from "lucide-react";
+import { Bell, Calendar, CheckSquare } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
-import { useToast } from "@/context/toast-context";
 
 export function NotificationsPopover() {
   const [isOpen, setIsOpen] = useState(false);
   const [filter, setFilter] = useState<"all" | "unread">("all");
   const popoverRef = useRef<HTMLDivElement>(null);
-  const { notifications, unreadNotificationsCount, markNotificationAsRead, markAllNotificationsAsRead } =
-    useDashboard();
-  const { showToast } = useToast();
+  const { notifications, markNotificationsAsRead } = useDashboard();
+  const unreadNotificationsCount = notifications.filter((n) => !n.read).length;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -27,21 +25,6 @@ export function NotificationsPopover() {
     if (filter === "unread") return !n.read;
     return true;
   });
-
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "comment":
-        return <MessageSquare className="w-3.5 h-3.5 text-blue-500" />;
-      case "task":
-        return <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />;
-      case "project":
-        return <FolderGit2 className="w-3.5 h-3.5 text-amber-500" />;
-      case "team":
-        return <Users className="w-3.5 h-3.5 text-purple-500" />;
-      default:
-        return <Shield className="w-3.5 h-3.5 text-rose-500" />;
-    }
-  };
 
   return (
     <div className="relative" ref={popoverRef}>
@@ -70,10 +53,7 @@ export function NotificationsPopover() {
 
             <div className="flex items-center gap-1.5">
               <button
-                onClick={() => {
-                  markAllNotificationsAsRead();
-                  showToast("Marked as read", "All notifications have been cleared.");
-                }}
+                onClick={() => markNotificationsAsRead(notifications.map((n) => n.id))}
                 className="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline px-2 py-1 rounded-lg"
               >
                 Mark all read
@@ -107,19 +87,23 @@ export function NotificationsPopover() {
           <div className="max-h-80 overflow-y-auto divide-y divide-neutral-100 dark:divide-neutral-800/40">
             {filteredNotifications.length === 0 ? (
               <div className="p-8 text-center text-xs text-neutral-400">
-                No {filter === "unread" ? "unread" : ""} notifications.
+                {filter === "unread" ? "Nothing unread." : "None of your tasks are due and nothing is coming up."}
               </div>
             ) : (
               filteredNotifications.map((n) => (
                 <div
                   key={n.id}
-                  onClick={() => markNotificationAsRead(n.id)}
+                  onClick={() => markNotificationsAsRead([n.id])}
                   className={`p-3.5 flex items-start gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-800/40 cursor-pointer transition-colors ${
                     !n.read ? "bg-emerald-50/40 dark:bg-emerald-950/20" : ""
                   }`}
                 >
                   <div className="p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 shrink-0 mt-0.5">
-                    {getIcon(n.type)}
+                    {n.type === "task" ? (
+                      <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Calendar className="w-3.5 h-3.5 text-blue-500" />
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">

@@ -58,7 +58,7 @@ export function CompanySwitcher() {
         aria-label="Switch active business"
       >
         <Building2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-        <span className="max-w-[130px] truncate">{activeCompany.company.name}</span>
+        <span className="max-w-[84px] sm:max-w-[130px] truncate">{activeCompany.company.name}</span>
         <ChevronDown className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
       </button>
 

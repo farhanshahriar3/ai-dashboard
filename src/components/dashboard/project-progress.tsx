@@ -4,14 +4,15 @@ import React from "react";
 import { useDashboard } from "@/context/dashboard-context";
 
 export function ProjectProgress() {
-  const { overallProgress, completedProjectsCount, runningProjectsCount, pendingProjectsCount, projects } =
-    useDashboard();
+  const { projects } = useDashboard();
+  const completed = projects.filter((p) => p.storedStatus === "Completed").length;
+  const running = projects.filter((p) => p.storedStatus === "In Progress" || p.storedStatus === "In Review").length;
+  const planned = projects.length - completed - running;
 
-  // Dynamic percentage calculations
-  const total = projects.length || 1;
-  const completedPercent = Math.round((completedProjectsCount / total) * 100);
-  const runningPercent = Math.round((runningProjectsCount / total) * 100);
-  const pendingPercent = 100 - completedPercent - runningPercent;
+  const share = (count: number) => (projects.length === 0 ? 0 : (count / projects.length) * 100);
+  const completedPercent = share(completed);
+  const runningPercent = share(running);
+  const pendingPercent = share(planned);
 
   // Arc gauge calculation parameters (radius 80, stroke 20, center 100, 95)
   // Total arc angle = 180 degrees (from 180deg to 0deg, semi-circle)
@@ -29,7 +30,7 @@ export function ProjectProgress() {
         <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-50 tracking-tight">
           Project Progress
         </h3>
-        <span className="text-xs text-neutral-400 font-medium">Workspace health</span>
+        <span className="text-xs text-neutral-400 font-medium">{projects.length} project{projects.length === 1 ? "" : "s"}</span>
       </div>
 
       {/* Semi-circular gauge container */}
@@ -59,7 +60,7 @@ export function ProjectProgress() {
             fill="none"
             stroke="#10B981"
             strokeWidth="22"
-            strokeLinecap="round"
+            strokeLinecap={completed > 0 ? "round" : "butt"}
             strokeDasharray={`${completedStroke} ${arcLength}`}
             strokeDashoffset="0"
             className="transition-all duration-700 ease-out"
@@ -91,10 +92,10 @@ export function ProjectProgress() {
         {/* Center Numbers Readout matching the reference screenshot */}
         <div className="absolute top-12 flex flex-col items-center justify-center text-center">
           <span className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-50 tracking-tight font-sans">
-            {completedPercent || overallProgress}%
+            {Math.round(completedPercent)}%
           </span>
           <span className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">
-            Project Ended
+            Completed
           </span>
         </div>
       </div>
@@ -103,17 +104,17 @@ export function ProjectProgress() {
       <div className="flex items-center justify-center gap-4 sm:gap-5 pt-3 border-t border-black/[0.04] dark:border-white/[0.05] text-xs">
         <div className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
           <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" />
-          <span className="text-[11px] sm:text-xs">Completed</span>
+          <span className="text-[11px] sm:text-xs">Completed ({completed})</span>
         </div>
 
         <div className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
           <span className="w-2.5 h-2.5 rounded-full bg-[#0F4A38] dark:bg-[#125D46] shrink-0" />
-          <span className="text-[11px] sm:text-xs">In Progress</span>
+          <span className="text-[11px] sm:text-xs">Active ({running})</span>
         </div>
 
         <div className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
           <span className="w-2.5 h-2.5 rounded-full bg-diagonal-stripes border border-neutral-400 shrink-0" />
-          <span className="text-[11px] sm:text-xs">Pending</span>
+          <span className="text-[11px] sm:text-xs">Planned ({planned})</span>
         </div>
       </div>
     </div>

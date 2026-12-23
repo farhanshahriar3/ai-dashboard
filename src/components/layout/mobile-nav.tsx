@@ -13,7 +13,6 @@ import {
   HelpCircle,
   LogOut,
   Plus,
-  FileUp,
   Smartphone,
   User,
   LogIn,
@@ -31,8 +30,10 @@ export function MobileNav() {
     setMobileNavOpen,
     activeTab,
     setActiveTab,
-    setIsNewProjectOpen,
-    setIsImportOpen,
+    setProjectForm,
+    setTaskForm,
+    canManageProjects,
+    canCreateWork,
     setIsDownloadAppOpen,
     setIsAuthModalOpen,
     isAuthenticated,
@@ -61,7 +62,7 @@ export function MobileNav() {
     { id: "Orders", label: "Orders", icon: ShoppingBag },
     { id: "Finance", label: "Finance", icon: Wallet },
     { id: "Integrations", label: "Integrations", icon: Plug },
-    { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: `${activeTaskCount}+` },
+    { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: activeTaskCount > 0 ? String(activeTaskCount) : undefined },
     { id: "Calendar", label: "Calendar", icon: Calendar },
     { id: "Projects", label: "Projects", icon: FolderClosed },
     { id: "Profile", label: "Profile", icon: User },
@@ -112,26 +113,30 @@ export function MobileNav() {
 
           {/* Quick Action buttons */}
           <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => {
-                setMobileNavOpen(false);
-                setIsNewProjectOpen(true);
-              }}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#0F4A38] text-white text-xs font-semibold shadow-sm"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Project
-            </button>
-            <button
-              onClick={() => {
-                setMobileNavOpen(false);
-                setIsImportOpen(true);
-              }}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs font-semibold"
-            >
-              <FileUp className="w-3.5 h-3.5" />
-              Import
-            </button>
+            {canManageProjects && (
+              <button
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  setProjectForm({});
+                }}
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#0F4A38] text-white text-xs font-semibold shadow-sm"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Project
+              </button>
+            )}
+            {canCreateWork && (
+              <button
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  setTaskForm({});
+                }}
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs font-semibold"
+              >
+                <CheckSquare className="w-3.5 h-3.5" />
+                Task
+              </button>
+            )}
           </div>
 
           {/* Nav items */}

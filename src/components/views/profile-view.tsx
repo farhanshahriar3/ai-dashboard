@@ -26,10 +26,9 @@ import { passwordProblem } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { useToast } from "@/context/toast-context";
-import { formatHoursMins } from "@/lib/utils";
 
 export function ProfileView() {
-  const { currentUser, updateProfile, changePassword, timerState, completedProjectsCount } = useDashboard();
+  const { currentUser, updateProfile, changePassword, projects, tasks, supabaseUserId, activeCompany } = useDashboard();
   const { showToast } = useToast();
 
   const [activeTab, setActiveTab] = useState<"general" | "security" | "notifications">("general");
@@ -140,35 +139,35 @@ export function ProfileView() {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card text-center sm:text-left">
-          <span className="text-xs text-neutral-400 font-medium">Managed Projects</span>
+          <span className="text-xs text-neutral-400 font-medium">My Projects</span>
           <p className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-50 mt-1">
-            {currentUser.projectsCount}
+            {projects.filter((p) => p.team.some((m) => m.id === supabaseUserId)).length}
           </p>
-          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Active & Live</span>
+          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">In this business</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card text-center sm:text-left">
-          <span className="text-xs text-neutral-400 font-medium">Tasks Delivered</span>
+          <span className="text-xs text-neutral-400 font-medium">My Open Tasks</span>
           <p className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-50 mt-1">
-            {currentUser.tasksCompleted}
+            {tasks.filter((t) => !t.completed && t.assigneeId === supabaseUserId).length}
           </p>
-          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">98.4% On-time</span>
+          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Assigned to me</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card text-center sm:text-left">
-          <span className="text-xs text-neutral-400 font-medium">Today&apos;s Focus</span>
+          <span className="text-xs text-neutral-400 font-medium">Tasks Completed</span>
           <p className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-50 mt-1">
-            {formatHoursMins(timerState.todayTrackedSeconds)}
+            {tasks.filter((t) => t.completed && t.assigneeId === supabaseUserId).length}
           </p>
-          <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">Stopwatch Synced</span>
+          <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">Last 90 days</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card text-center sm:text-left">
           <span className="text-xs text-neutral-400 font-medium">Workspace Role</span>
-          <p className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-50 mt-1">
-            Admin
+          <p className="text-2xl font-extrabold text-neutral-900 dark:text-neutral-50 mt-1 capitalize">
+            {currentUser.role || "None"}
           </p>
-          <span className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold">Full Permissions</span>
+          <span className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold">{activeCompany?.company.name || "No business"}</span>
         </div>
       </div>
 

@@ -207,6 +207,69 @@ export interface ProjectMemberRow {
   created_at: string;
 }
 
+export type TaskStatusValue = "todo" | "in_progress" | "done";
+
+export type TaskPriorityValue = "low" | "medium" | "high" | "urgent";
+
+export interface TaskRow {
+  id: string;
+  company_id: string;
+  project_id: string | null;
+  location_id: string | null;
+  title: string;
+  description: string | null;
+  status: TaskStatusValue;
+  priority: TaskPriorityValue;
+  assignee_id: string | null;
+  due_date: string | null;
+  completed_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type CalendarEventType = "meeting" | "deadline" | "review" | "milestone" | "general";
+
+export interface CalendarEventRow {
+  id: string;
+  company_id: string;
+  project_id: string | null;
+  location_id: string | null;
+  title: string;
+  description: string | null;
+  event_type: CalendarEventType;
+  starts_at: string;
+  ends_at: string;
+  meeting_url: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+/** Result of get_company_directory. */
+export interface DirectoryRow {
+  user_id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  job_title: string | null;
+}
+
+/** Result of get_dashboard_summary. A section is null without its permission. */
+export interface DashboardSummary {
+  operating_model: OperatingModel | null;
+  orders: {
+    ever: boolean;
+    count: number;
+    delivered: number;
+    value: number;
+    outstanding_cod: number;
+  } | null;
+  expenses: { ever: boolean; total: number } | null;
+  inventory: { tracked: number; low: number } | null;
+  locations: { id: string; name: string; orders: number; value: number }[] | null;
+  integrations: { total: number; failing: number } | null;
+}
+
 export interface SalesChannelRow {
   id: string;
   company_id: string;

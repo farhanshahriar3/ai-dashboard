@@ -64,7 +64,7 @@ export function ModalWrapper({
       <div
         ref={modalRef}
         className={cn(
-          "w-full bg-white dark:bg-[#15201B] rounded-3xl border border-black/[0.08] dark:border-white/[0.1] shadow-orbit-elevated p-6 md:p-7 animate-scale-in relative overflow-hidden",
+          "w-full bg-white dark:bg-[#15201B] rounded-3xl border border-black/[0.08] dark:border-white/[0.1] shadow-orbit-elevated p-6 md:p-7 animate-scale-in relative max-h-[90vh] overflow-y-auto",
           maxWidthClasses[maxWidth],
           className
         )}

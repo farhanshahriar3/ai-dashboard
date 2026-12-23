@@ -1,54 +1,50 @@
 "use client";
 
 import React from "react";
-import { Plus, CheckSquare, Users, FileUp, Video, Sparkles } from "lucide-react";
+import { Plus, CheckSquare, Calendar, Package, ShoppingBag } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
-import { useToast } from "@/context/toast-context";
 
 export function QuickActions() {
-  const {
-    setIsNewProjectOpen,
-    setIsNewTaskOpen,
-    setIsAddMemberOpen,
-    setIsImportOpen,
-    reminders,
-  } = useDashboard();
-  const { showToast } = useToast();
+  const { setProjectForm, setTaskForm, setActiveTab, canManageProjects, canCreateWork, hasModulePermission } =
+    useDashboard();
 
   const actions = [
     {
       label: "New Project",
       icon: Plus,
       color: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-      action: () => setIsNewProjectOpen(true),
+      action: () => setProjectForm({}),
+      allowed: canManageProjects,
     },
     {
       label: "Create Task",
       icon: CheckSquare,
       color: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
-      action: () => setIsNewTaskOpen(true),
+      action: () => setTaskForm({}),
+      allowed: canCreateWork,
     },
     {
-      label: "Invite Member",
-      icon: Users,
-      color: "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300",
-      action: () => setIsAddMemberOpen(true),
-    },
-    {
-      label: "Import Data",
-      icon: FileUp,
+      label: "Open Orders",
+      icon: ShoppingBag,
       color: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-      action: () => setIsImportOpen(true),
+      action: () => setActiveTab("Orders"),
+      allowed: hasModulePermission("orders"),
     },
     {
-      label: "Join Standup",
-      icon: Video,
-      color: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
-      action: () => {
-        showToast("Starting Standup", "Connecting to team audio room...");
-      },
+      label: "Open Catalog",
+      icon: Package,
+      color: "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300",
+      action: () => setActiveTab("Catalog"),
+      allowed: hasModulePermission("inventory"),
     },
-  ];
+    {
+      label: "Calendar",
+      icon: Calendar,
+      color: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
+      action: () => setActiveTab("Calendar"),
+      allowed: true,
+    },
+  ].filter((action) => action.allowed);
 
   return (
     <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card select-none">
@@ -59,7 +55,7 @@ export function QuickActions() {
         <span className="text-xs text-neutral-400">Shortcuts</span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {actions.map((act) => {
           const Icon = act.icon;
           return (

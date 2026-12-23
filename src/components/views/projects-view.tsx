@@ -1,22 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Search, Filter, FolderGit2, Calendar, Users, DollarSign, CheckCircle2, Clock } from "lucide-react";
+import { Plus, Search, Calendar } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
-import { useToast } from "@/context/toast-context";
+import { WorkspaceGate } from "@/components/ui/workspace-state";
+import { formatDate } from "@/lib/utils";
 
 export function ProjectsView() {
-  const { projects, setIsNewProjectOpen, deleteProject } = useDashboard();
-  const { showToast } = useToast();
+  const { projects, setProjectForm, setOpenProjectId, canManageProjects, workspaceStatus } = useDashboard();
   const [filterStatus, setFilterStatus] = useState<string>("All");
   const [search, setSearch] = useState<string>("");
 
   const filteredProjects = projects.filter((p) => {
     const matchesStatus = filterStatus === "All" || p.status === filterStatus;
-    const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) || p.category.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = `${p.name} ${p.locationName || ""}`.toLowerCase().includes(search.toLowerCase());
     return matchesStatus && matchesSearch;
   });
 
@@ -29,18 +29,21 @@ export function ProjectsView() {
             Projects Workspace
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            Manage, track and deliver cross-functional workspace initiatives.
+            Plan larger pieces of work, and see who is on them and how far they are.
           </p>
         </div>
 
-        <Button variant="primary" onClick={() => setIsNewProjectOpen(true)}>
-          <Plus className="w-4 h-4 mr-1.5" />
-          Create Project
-        </Button>
+        {canManageProjects && workspaceStatus === "ready" && (
+          <Button variant="primary" onClick={() => setProjectForm({})}>
+            <Plus className="w-4 h-4 mr-1.5" />
+            Create Project
+          </Button>
+        )}
       </div>
 
+      <WorkspaceGate>
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-sm">
+      <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-sm">
         <div className="flex items-center gap-2 w-full sm:w-72 px-3.5 py-2 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700">
           <Search className="w-4 h-4 text-neutral-400" />
           <input
@@ -53,7 +56,7 @@ export function ProjectsView() {
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
-          {["All", "In Progress", "In Review", "Completed", "Planning"].map((status) => (
+          {["All", "Planning", "In Progress", "In Review", "Overdue", "Completed"].map((status) => (
             <button
               key={status}
               onClick={() => setFilterStatus(status)}
@@ -69,33 +72,32 @@ export function ProjectsView() {
         </div>
       </div>
 
+      {filteredProjects.length === 0 && (
+        <div className="p-12 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] text-center text-sm text-neutral-400">
+          {projects.length > 0
+            ? "No projects match this search."
+            : canManageProjects
+            ? "No projects yet. Create the first one."
+            : "You are not on any project yet."}
+        </div>
+      )}
+
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredProjects.map((project) => (
-          <div
+          <button
             key={project.id}
-            className="p-5 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card hover:shadow-orbit-hover transition-all flex flex-col justify-between"
+            type="button"
+            onClick={() => setOpenProjectId(project.id)}
+            className="text-left p-5 rounded-3xl bg-white dark:bg-[#121D17] border border-black/[0.05] dark:border-white/[0.07] shadow-orbit-card hover:shadow-orbit-hover transition-all flex flex-col justify-between"
           >
             <div>
               <div className="flex items-start justify-between gap-2 mb-3">
                 <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
-                  {project.category}
+                  {project.locationName || "Whole company"}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <Badge status={project.status} size="sm" />
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      deleteProject(project.id);
-                      showToast("Project Deleted", `"${project.name}" was removed from workspace.`);
-                    }}
-                    className="p-1 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
-                    title="Delete project"
-                  >
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                  </button>
                 </div>
               </div>
 
@@ -128,11 +130,11 @@ export function ProjectsView() {
               <div className="flex items-center justify-between pt-1 text-xs text-neutral-400">
                 <div className="flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>{project.dueDate}</span>
+                  <span>{formatDate(project.dueDate)}</span>
                 </div>
 
                 <div className="flex -space-x-1.5">
-                  {project.team.map((m) => (
+                  {project.team.slice(0, 5).map((m) => (
                     <Avatar
                       key={m.id}
                       initials={m.initials}
@@ -143,9 +145,10 @@ export function ProjectsView() {
                 </div>
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
+      </WorkspaceGate>
     </div>
   );
 }

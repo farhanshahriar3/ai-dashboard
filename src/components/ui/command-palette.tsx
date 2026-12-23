@@ -4,14 +4,11 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   Search,
   Plus,
-  FileUp,
   Moon,
   Sun,
-  Video,
   CheckSquare,
   BarChart3,
   Users,
-  Settings,
   FolderGit2,
   ArrowRight,
   Sparkles,
@@ -29,10 +26,12 @@ export function CommandPalette() {
     setCommandPaletteOpen,
     projects,
     tasks,
-    setIsNewProjectOpen,
-    setIsNewTaskOpen,
-    setIsImportOpen,
-    setIsAddMemberOpen,
+    team,
+    setProjectForm,
+    setTaskForm,
+    setOpenProjectId,
+    canManageProjects,
+    canCreateWork,
     setIsAuthModalOpen,
     setActiveTab,
   } = useDashboard();
@@ -54,7 +53,7 @@ export function CommandPalette() {
   interface CommandItem {
     id: string;
     title: string;
-    category: "Actions" | "Projects" | "Tasks" | "Navigation";
+    category: "Actions" | "Projects" | "Tasks" | "People" | "Navigation";
     icon: React.ComponentType<{ className?: string }>;
     action: () => void;
   }
@@ -72,7 +71,7 @@ export function CommandPalette() {
     },
     {
       id: "nav-calendar",
-      title: "Open Real-Time Calendar (Schedule Sync)",
+      title: "Open Calendar",
       category: "Navigation",
       icon: Calendar,
       action: () => {
@@ -87,7 +86,7 @@ export function CommandPalette() {
       icon: Plus,
       action: () => {
         setCommandPaletteOpen(false);
-        setIsNewProjectOpen(true);
+        setProjectForm({});
       },
     },
     {
@@ -97,17 +96,7 @@ export function CommandPalette() {
       icon: CheckSquare,
       action: () => {
         setCommandPaletteOpen(false);
-        setIsNewTaskOpen(true);
-      },
-    },
-    {
-      id: "act-import",
-      title: "Import Project Data (CSV/JSON)",
-      category: "Actions",
-      icon: FileUp,
-      action: () => {
-        setCommandPaletteOpen(false);
-        setIsImportOpen(true);
+        setTaskForm({});
       },
     },
     {
@@ -161,7 +150,10 @@ export function CommandPalette() {
         setCommandPaletteOpen(false);
       },
     },
-  ];
+  ].filter(
+    (item) =>
+      (item.id !== "act-new-proj" || canManageProjects) && (item.id !== "act-new-task" || canCreateWork)
+  ) as CommandItem[];
 
   const projectItems: CommandItem[] = projects.map((p) => ({
     id: `p-${p.id}`,
@@ -170,7 +162,7 @@ export function CommandPalette() {
     icon: FolderGit2,
     action: () => {
       setCommandPaletteOpen(false);
-      showToast(`Selected "${p.name}"`, `${p.progress}% completed · Due ${p.dueDate}`);
+      setOpenProjectId(p.id);
     },
   }));
 
@@ -181,11 +173,22 @@ export function CommandPalette() {
     icon: CheckSquare,
     action: () => {
       setCommandPaletteOpen(false);
-      showToast(`Task: "${t.title}"`, `Assigned to ${t.assignee.name}`);
+      setTaskForm({ id: t.id });
     },
   }));
 
-  const allItems: CommandItem[] = [...staticActions, ...projectItems, ...taskItems];
+  const peopleItems: CommandItem[] = team.map((m) => ({
+    id: `m-${m.id}`,
+    title: m.title ? `${m.name} (${m.title})` : m.name,
+    category: "People",
+    icon: Users,
+    action: () => {
+      setCommandPaletteOpen(false);
+      setActiveTab("Team");
+    },
+  }));
+
+  const allItems: CommandItem[] = [...staticActions, ...projectItems, ...taskItems, ...peopleItems];
 
   const filteredItems = query.trim()
     ? allItems.filter(

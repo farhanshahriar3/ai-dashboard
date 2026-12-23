@@ -31,9 +31,10 @@ local stack, or uses a running one if `APP_URL` is set:
 
 ```powershell
 node supabase/tests/run-auth-tests.js
+node supabase/tests/run-workspace-tests.js
 ```
 
-The five suites use separate fixtures and can run at the same time. Each writes
+The six suites use separate fixtures and can run at the same time. Each writes
 its own `*-test-report.md` and `*-test-report.json`. Set `SUPABASE_CLI` to the CLI
 path if it is not found automatically.
 

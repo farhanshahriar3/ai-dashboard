@@ -14,6 +14,8 @@ import { TeamCollaboration } from "@/components/dashboard/team-collaboration";
 import { TimeTracker } from "@/components/dashboard/time-tracker";
 import { ActivityFeed } from "@/components/dashboard/activity-feed";
 import { QuickActions } from "@/components/dashboard/quick-actions";
+import { BranchPerformance } from "@/components/dashboard/branch-performance";
+import { WorkspaceGate } from "@/components/ui/workspace-state";
 
 import { ProjectsView } from "@/components/views/projects-view";
 import { TasksView } from "@/components/views/tasks-view";
@@ -26,10 +28,9 @@ import { OrdersView } from "@/components/views/orders-view";
 import { FinanceView } from "@/components/views/finance-view";
 import { IntegrationsView } from "@/components/views/integrations-view";
 
-import { NewProjectModal } from "@/components/modals/new-project-modal";
-import { NewTaskModal } from "@/components/modals/new-task-modal";
-import { ImportDataModal } from "@/components/modals/import-data-modal";
-import { AddMemberModal } from "@/components/modals/add-member-modal";
+import { ProjectFormModal } from "@/components/modals/project-form-modal";
+import { ProjectDetailsModal } from "@/components/modals/project-details-modal";
+import { TaskFormModal } from "@/components/modals/task-form-modal";
 import { DownloadAppModal } from "@/components/modals/download-app-modal";
 import { AuthModal } from "@/components/modals/auth-modal";
 import { OnboardingModal } from "@/components/modals/onboarding-modal";
@@ -72,7 +73,9 @@ export default function DashboardPage() {
               {/* Dashboard Greeting Header with CTA Buttons */}
               <DashboardHeader />
 
-              {/* 4 KPI Metric Cards (Total Projects, Ended, Running, Pending) */}
+              <WorkspaceGate>
+              <div className="space-y-6">
+              {/* Key numbers, chosen for the type of business */}
               <KPIStatCards />
 
               {/* Main Grid: 3-column / 2-row layout matching reference */}
@@ -101,10 +104,13 @@ export default function DashboardPage() {
                 <div className="lg:col-span-7">
                   <ActivityFeed />
                 </div>
-                <div className="lg:col-span-5">
+                <div className="lg:col-span-5 space-y-5">
+                  <BranchPerformance />
                   <QuickActions />
                 </div>
               </div>
+              </div>
+              </WorkspaceGate>
             </div>
           )}
 
@@ -124,10 +130,9 @@ export default function DashboardPage() {
       </div>
 
       {/* Global Interactive Modals */}
-      <NewProjectModal />
-      <NewTaskModal />
-      <ImportDataModal />
-      <AddMemberModal />
+      <ProjectFormModal />
+      <ProjectDetailsModal />
+      <TaskFormModal />
       <DownloadAppModal />
       <AuthModal />
       <OnboardingModal />
