@@ -17,6 +17,7 @@ import {
   Smartphone,
   User,
   LogIn,
+  Package,
 } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { useToast } from "@/context/toast-context";
@@ -56,6 +57,7 @@ export function MobileNav() {
 
   const navItems = [
     { id: "Dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "Catalog", label: "Catalog", icon: Package },
     { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: `${activeTaskCount}+` },
     { id: "Calendar", label: "Calendar", icon: Calendar },
     { id: "Projects", label: "Projects", icon: FolderClosed },

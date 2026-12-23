@@ -99,13 +99,14 @@ async function main() {
       WHERE n.nspname = 'public'
         AND c.relname IN (
           'profiles','companies','company_members','company_member_permissions',
-          'locations','location_members','projects','project_members'
+          'locations','location_members','projects','project_members',
+          'sales_channels','categories','products','product_variants'
         )
       ORDER BY c.relname;
     `);
     staticChecks.push({
-      name: "RLS enabled on eight tables",
-      passed: rls.length === 8 && rls.every((row) => row.rls_enabled),
+      name: "RLS enabled on twelve tables",
+      passed: rls.length === 12 && rls.every((row) => row.rls_enabled),
       detail: rls.map((row) => `${row.table_name}:${row.rls_enabled}`).join(", "),
     });
 
@@ -1231,6 +1232,118 @@ async function main() {
     );
     add("Stage 3", "Owner cannot grant module permission to pending member", "Trigger denial",
       describeHttp(pendingMemberGrant), isDenied(pendingMemberGrant), pendingMemberGrant.text);
+
+    // Stage 4: Phase 3 Sales Channels & Catalog
+    const ownerCreatesChannel = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/sales_channels",
+      {
+        company_id: state.company.a,
+        name: `${runId} FB Clothing Page`,
+        channel_type: "facebook_page",
+        external_handle: "@fb-clothing",
+      },
+      "return=representation"
+    );
+    add("Stage 4", "Owner creates online sales channel without location", "Success",
+      describeHttp(ownerCreatesChannel), isSuccess(ownerCreatesChannel), ownerCreatesChannel.text);
+
+    const ownerCreatesProduct = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/products",
+      {
+        company_id: state.company.a,
+        name: `${runId} Linen Kurta`,
+        sku_prefix: "LK",
+        has_variants: true,
+      },
+      "return=representation"
+    );
+    add("Stage 4", "Owner creates product", "Success",
+      describeHttp(ownerCreatesProduct), isSuccess(ownerCreatesProduct), ownerCreatesProduct.text);
+    const createdProductId = ownerCreatesProduct.json && ownerCreatesProduct.json[0] && ownerCreatesProduct.json[0].id;
+
+    const ownerCreatesVariant = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/product_variants",
+      {
+        company_id: state.company.a,
+        product_id: createdProductId,
+        sku: `${runId}-LK-M-OLIVE`,
+        title: "M / Olive",
+        attributes: { size: "M", color: "Olive" },
+        cost_price: 12,
+        selling_price: 25,
+        currency: "USD",
+      },
+      "return=representation"
+    );
+    add("Stage 4", "Owner creates product variant", "Success",
+      describeHttp(ownerCreatesVariant), isSuccess(ownerCreatesVariant), ownerCreatesVariant.text);
+
+    const ungrantedReadsProducts = await restRequest(
+      status, apiKey, state.users.a_employee_ungranted.token, "GET",
+      `/rest/v1/products?company_id=eq.${state.company.a}&select=id,name`
+    );
+    add("Stage 4", "Employee without sales/inventory permission cannot read products", "Empty result",
+      describeHttp(ungrantedReadsProducts), isEmptyRows(ungrantedReadsProducts), ungrantedReadsProducts.text);
+
+    const ungrantedCreatesChannel = await restRequest(
+      status, apiKey, state.users.a_employee_ungranted.token, "POST",
+      "/rest/v1/sales_channels",
+      {
+        company_id: state.company.a,
+        name: `${runId} Unauthorized Channel`,
+        channel_type: "instagram",
+      }
+    );
+    add("Stage 4", "Employee without sales write permission cannot create channel", "Explicit denial",
+      describeHttp(ungrantedCreatesChannel), isDenied(ungrantedCreatesChannel), ungrantedCreatesChannel.text);
+
+    // a_employee was granted sales can_read=true (can_write=false) in Stage 3
+    const employeeReadsChannels = await restRequest(
+      status, apiKey, state.users.a_employee.token, "GET",
+      `/rest/v1/sales_channels?company_id=eq.${state.company.a}&select=id,name`
+    );
+    add("Stage 4", "Employee with sales read permission reads channels", "Success",
+      describeHttp(employeeReadsChannels),
+      isSuccess(employeeReadsChannels) && Array.isArray(employeeReadsChannels.json) && employeeReadsChannels.json.length >= 1,
+      employeeReadsChannels.text);
+
+    const employeeWriteDenied = await restRequest(
+      status, apiKey, state.users.a_employee.token, "POST",
+      "/rest/v1/products",
+      {
+        company_id: state.company.a,
+        name: `${runId} Read-Only Employee Product`,
+      }
+    );
+    add("Stage 4", "Employee with sales read-only cannot create product", "Explicit denial",
+      describeHttp(employeeWriteDenied), isDenied(employeeWriteDenied), employeeWriteDenied.text);
+
+    const bOwnerReadsCompanyAProducts = await restRequest(
+      status, apiKey, state.users.b_owner.token, "GET",
+      `/rest/v1/products?company_id=eq.${state.company.a}&select=id`
+    );
+    add("Stage 4", "Company B owner cannot read Company A products", "Empty result",
+      describeHttp(bOwnerReadsCompanyAProducts), isEmptyRows(bOwnerReadsCompanyAProducts),
+      bOwnerReadsCompanyAProducts.text);
+
+    // Imported external record immutability check
+    const importedProdRows = dbAdmin(`
+      INSERT INTO public.products (company_id, name, data_origin, external_id, sync_status)
+      VALUES (${escapeSql(state.company.a)}, ${escapeSql(`${runId} Imported POS Item`)}, 'imported', ${escapeSql(`${runId}-ext-1`)}, 'synced')
+      RETURNING id;
+    `);
+    const importedProdId = importedProdRows[0] && importedProdRows[0].id;
+    const ownerMutatesImported = await restRequest(
+      status, apiKey, state.users.a_owner.token, "PATCH",
+      `/rest/v1/products?id=eq.${importedProdId}`,
+      { name: "Tampered Name" },
+      "return=representation"
+    );
+    add("Stage 4", "Owner cannot directly modify imported external product", "Trigger denial",
+      describeHttp(ownerMutatesImported), isDenied(ownerMutatesImported), ownerMutatesImported.text);
 
   } catch (error) {
     setupError = error instanceof Error ? error.message : String(error);

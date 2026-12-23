@@ -38,6 +38,30 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
+      DELETE FROM public.product_variants
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.products
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.categories
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.sales_channels
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
       DELETE FROM public.company_member_permissions
       WHERE company_id IN (
         SELECT id FROM public.companies
@@ -75,6 +99,15 @@ async function cleanupFixtures(state) {
       (SELECT count(*) FROM public.company_members WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS company_members,
+      (SELECT count(*) FROM public.sales_channels WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS sales_channels,
+      (SELECT count(*) FROM public.products WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS products,
+      (SELECT count(*) FROM public.product_variants WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS product_variants,
       (SELECT count(*) FROM public.company_member_permissions WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS company_member_permissions,
@@ -96,6 +129,9 @@ async function cleanupFixtures(state) {
     Number(row.locations || 0) === 0 &&
     Number(row.projects || 0) === 0 &&
     Number(row.company_members || 0) === 0 &&
+    Number(row.sales_channels || 0) === 0 &&
+    Number(row.products || 0) === 0 &&
+    Number(row.product_variants || 0) === 0 &&
     Number(row.company_member_permissions || 0) === 0 &&
     Number(row.location_members || 0) === 0 &&
     Number(row.project_members || 0) === 0 &&

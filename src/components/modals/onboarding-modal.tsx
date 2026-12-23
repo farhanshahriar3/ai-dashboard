@@ -17,7 +17,7 @@ import {
 import { useDashboard } from "@/context/dashboard-context";
 import { useToast } from "@/context/toast-context";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import type { AppModule, LocationType, OperatingModel } from "@/types/database";
+import type { AppModule, LocationType, OperatingModel, SalesChannelType } from "@/types/database";
 
 const MODEL_OPTIONS: Array<{
   id: OperatingModel;
@@ -152,6 +152,20 @@ export function OnboardingModal() {
         setErrorMessage(rpcError?.message || "Could not create business.");
         setIsSubmitting(false);
         return;
+      }
+
+      if (
+        (operatingModel === "online_only" || operatingModel === "hybrid") &&
+        channelName.trim()
+      ) {
+        const { error: chanError } = await supabase.from("sales_channels").insert({
+          company_id: companyId,
+          name: channelName.trim(),
+          channel_type: channelType as SalesChannelType,
+        });
+        if (chanError) {
+          showToast("Business created, channel skipped", chanError.message);
+        }
       }
 
       if (

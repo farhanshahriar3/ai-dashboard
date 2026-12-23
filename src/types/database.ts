@@ -22,6 +22,20 @@ export type LocationType =
   | "warehouse"
   | "other";
 
+export type SalesChannelType =
+  | "facebook_page"
+  | "instagram"
+  | "whatsapp"
+  | "website"
+  | "marketplace"
+  | "pos"
+  | "manual"
+  | "other";
+
+export type DataOrigin = "native" | "imported" | "synced";
+
+export type SyncStatus = "none" | "synced" | "pending_push" | "conflict" | "error";
+
 export type OperatingModel = "online_only" | "physical_retail" | "hybrid" | "enterprise";
 
 export interface CompanySettings {
@@ -132,4 +146,73 @@ export interface ProjectMemberRow {
   project_id: string;
   user_id: string;
   created_at: string;
+}
+
+export interface SalesChannelRow {
+  id: string;
+  company_id: string;
+  default_location_id: string | null;
+  name: string;
+  channel_type: SalesChannelType;
+  external_handle: string | null;
+  is_active: boolean;
+  data_origin: DataOrigin;
+  external_id: string | null;
+  sync_status: SyncStatus;
+  last_synced_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CategoryRow {
+  id: string;
+  company_id: string;
+  parent_category_id: string | null;
+  name: string;
+  slug: string;
+  is_active: boolean;
+  data_origin: DataOrigin;
+  external_id: string | null;
+  sync_status: SyncStatus;
+  last_synced_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProductRow {
+  id: string;
+  company_id: string;
+  category_id: string | null;
+  name: string;
+  sku_prefix: string | null;
+  description: string | null;
+  has_variants: boolean;
+  is_active: boolean;
+  data_origin: DataOrigin;
+  external_id: string | null;
+  sync_status: SyncStatus;
+  last_synced_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProductVariantRow {
+  id: string;
+  company_id: string;
+  product_id: string;
+  sku: string;
+  title: string;
+  attributes: Record<string, string>;
+  cost_price: number;
+  selling_price: number;
+  currency: string;
+  is_active: boolean;
+  data_origin: DataOrigin;
+  external_id: string | null;
+  sync_status: SyncStatus;
+  last_synced_at: string | null;
+  created_at: string;
+  updated_at: string;
 }
