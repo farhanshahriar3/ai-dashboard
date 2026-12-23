@@ -20,6 +20,7 @@ import {
   Package,
   ShoppingBag,
   Wallet,
+  Plug,
 } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { useToast } from "@/context/toast-context";
@@ -62,6 +63,7 @@ export function MobileNav() {
     { id: "Catalog", label: "Catalog", icon: Package },
     { id: "Orders", label: "Orders", icon: ShoppingBag },
     { id: "Finance", label: "Finance", icon: Wallet },
+    { id: "Integrations", label: "Integrations", icon: Plug },
     { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: `${activeTaskCount}+` },
     { id: "Calendar", label: "Calendar", icon: Calendar },
     { id: "Projects", label: "Projects", icon: FolderClosed },

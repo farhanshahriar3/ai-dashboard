@@ -102,13 +102,15 @@ async function main() {
           'locations','location_members','projects','project_members',
           'sales_channels','categories','products','product_variants',
           'customers','orders','order_items','inventory_balances',
-          'inventory_movements','shipments','payments','expenses'
+          'inventory_movements','shipments','payments','expenses',
+          'integration_connections','integration_sync_runs',
+          'integration_webhook_events','sync_conflicts','integration_audit_logs'
         )
       ORDER BY c.relname;
     `);
     staticChecks.push({
-      name: "RLS enabled on twenty tables",
-      passed: rls.length === 20 && rls.every((row) => row.rls_enabled),
+      name: "RLS enabled on twenty-five tables",
+      passed: rls.length === 25 && rls.every((row) => row.rls_enabled),
       detail: rls.map((row) => `${row.table_name}:${row.rls_enabled}`).join(", "),
     });
 
@@ -1501,6 +1503,76 @@ async function main() {
     );
     add("Stage 6", "Company B owner cannot read Company A BI summary", "Explicit denial",
       describeHttp(crossTenantBiDenied), isDenied(crossTenantBiDenied), crossTenantBiDenied.text);
+
+    // Stage 7: Phase 6 External Integrations & Idempotent Sync
+    const ownerCreatesConn = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/integration_connections",
+      {
+        company_id: state.company.a,
+        sales_channel_id: createdChannelId,
+        provider_key: "csv_orders",
+        display_name: `${runId} CSV Importer`,
+        category: "csv",
+        sync_mode: "read_only",
+        status: "active",
+      },
+      "return=representation"
+    );
+    add("Stage 7", "Owner registers integration connection", "Success",
+      describeHttp(ownerCreatesConn), isSuccess(ownerCreatesConn), ownerCreatesConn.text);
+    const connId = ownerCreatesConn.json && ownerCreatesConn.json[0] && ownerCreatesConn.json[0].id;
+
+    // Verify vault_secret_id is not readable via PostgREST
+    const secretSelectDenied = await restRequest(
+      status, apiKey, state.users.a_owner.token, "GET",
+      `/rest/v1/integration_connections?id=eq.${connId}&select=vault_secret_id`
+    );
+    add("Stage 7", "vault_secret_id column is inaccessible to authenticated role", "Explicit denial",
+      describeHttp(secretSelectDenied), isDenied(secretSelectDenied), secretSelectDenied.text);
+
+    // Import 2 orders: 1 new external order + 1 duplicate of existing external_id
+    const importRun1 = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/rpc/import_external_orders",
+      {
+        p_company_id: state.company.a,
+        p_connection_id: connId,
+        p_rows: [
+          {
+            external_id: `${runId}-csv-1`,
+            order_number: `${runId}-CSV-ORD-1`,
+            total_amount: 75,
+            currency: "USD",
+          },
+          {
+            external_id: `${runId}-ext-ord-1`, // already exists from Stage 6
+            order_number: `${runId}-IMP-ORD-1`,
+            total_amount: 100,
+            currency: "USD",
+          },
+        ],
+      }
+    );
+    add("Stage 7", "Idempotent import_external_orders imports new and skips duplicate", "imported=1, skipped=1",
+      describeHttp(importRun1),
+      isSuccess(importRun1)
+        && importRun1.json
+        && importRun1.json.imported === 1
+        && importRun1.json.skipped === 1,
+      importRun1.text);
+
+    const ungrantedImportDenied = await restRequest(
+      status, apiKey, state.users.a_employee_ungranted.token, "POST",
+      "/rest/v1/rpc/import_external_orders",
+      {
+        p_company_id: state.company.a,
+        p_connection_id: connId,
+        p_rows: [],
+      }
+    );
+    add("Stage 7", "Employee without integrations permission cannot import orders", "Explicit denial",
+      describeHttp(ungrantedImportDenied), isDenied(ungrantedImportDenied), ungrantedImportDenied.text);
 
   } catch (error) {
     setupError = error instanceof Error ? error.message : String(error);

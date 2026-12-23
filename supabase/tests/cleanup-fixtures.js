@@ -38,6 +38,36 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
+      DELETE FROM public.integration_audit_logs
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.sync_conflicts
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.integration_webhook_events
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.integration_sync_runs
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.integration_connections
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
       DELETE FROM public.expenses
       WHERE company_id IN (
         SELECT id FROM public.companies
@@ -153,6 +183,9 @@ async function cleanupFixtures(state) {
       (SELECT count(*) FROM public.inventory_balances WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS inventory_balances,
+      (SELECT count(*) FROM public.integration_connections WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS integration_connections,
       (SELECT count(*) FROM public.expenses WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS expenses,
@@ -190,6 +223,7 @@ async function cleanupFixtures(state) {
     Number(row.orders || 0) === 0 &&
     Number(row.inventory_balances || 0) === 0 &&
     Number(row.expenses || 0) === 0 &&
+    Number(row.integration_connections || 0) === 0 &&
     Number(row.products || 0) === 0 &&
     Number(row.product_variants || 0) === 0 &&
     Number(row.company_member_permissions || 0) === 0 &&
