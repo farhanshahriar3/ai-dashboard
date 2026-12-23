@@ -57,7 +57,10 @@ export function IntegrationsView() {
       const [{ data: connData }, { data: runData }, { data: confData }] = await Promise.all([
         supabase
           .from("integration_connections")
-          .select("*")
+          // vault_secret_id is never readable in the browser, so "*" is refused.
+          .select(
+            "id, company_id, sales_channel_id, provider_key, display_name, category, sync_mode, status, capabilities, last_sync_at, consecutive_failures, last_error, created_by, created_at, updated_at"
+          )
           .eq("company_id", activeCompany.company.id)
           .order("created_at", { ascending: false }),
         supabase

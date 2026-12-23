@@ -303,6 +303,7 @@ export interface OrderRow {
   notes: string | null;
   ordered_at: string;
   data_origin: DataOrigin;
+  external_connection_id: string | null;
   created_at: string;
   updated_at: string;
 }
