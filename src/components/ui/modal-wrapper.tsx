@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +52,9 @@ export function ModalWrapper({
     "2xl": "max-w-2xl",
   };
 
-  return (
+  // Placed directly in the page: inside an animated screen, "fixed" would only
+  // cover that screen and cut the dialog off.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/70 backdrop-blur-sm animate-fade-in"
       onClick={(e) => {
@@ -91,6 +94,7 @@ export function ModalWrapper({
 
         <div>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

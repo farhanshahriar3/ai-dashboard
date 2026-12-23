@@ -1,7 +1,7 @@
 # ASTRO commerce integrity test report
 
-- Generated: 2026-12-23T19:21:19.032Z
-- Results: 318 PASS, 0 FAIL
+- Generated: 2026-12-23T19:48:04.804Z
+- Results: 322 PASS, 0 FAIL
 - Stopped early: no
 - Cleanup: PASS
 
@@ -39,6 +39,7 @@
 | Projects | Scoped employee without the location still cannot be assigned | PASS |
 | Tenant isolation | Company B owner reads no company data from calendar_events | PASS |
 | Tenant isolation | Company B owner reads no company data from categories | PASS |
+| Tenant isolation | Company B owner reads no company data from company_invitations | PASS |
 | Tenant isolation | Company B owner reads no company data from company_member_permissions | PASS |
 | Tenant isolation | Company B owner reads no company data from company_members | PASS |
 | Tenant isolation | Company B owner reads no company data from customers | PASS |
@@ -73,6 +74,7 @@
 | Tenant isolation | Company B owner is refused by transfer_company_ownership | PASS |
 | Tenant isolation | Suspended member reads no company data from calendar_events | PASS |
 | Tenant isolation | Suspended member reads no company data from categories | PASS |
+| Tenant isolation | Suspended member reads no company data from company_invitations | PASS |
 | Tenant isolation | Suspended member reads no company data from company_member_permissions | PASS |
 | Tenant isolation | Suspended member reads no company data from company_members | PASS |
 | Tenant isolation | Suspended member reads no company data from customers | PASS |
@@ -107,6 +109,7 @@
 | Tenant isolation | Suspended member is refused by transfer_company_ownership | PASS |
 | Tenant isolation | Pending member reads no company data from calendar_events | PASS |
 | Tenant isolation | Pending member reads no company data from categories | PASS |
+| Tenant isolation | Pending member reads no company data from company_invitations | PASS |
 | Tenant isolation | Pending member reads no company data from company_member_permissions | PASS |
 | Tenant isolation | Pending member reads no company data from company_members | PASS |
 | Tenant isolation | Pending member reads no company data from customers | PASS |
@@ -143,6 +146,7 @@
 | Tenant isolation | Signed-out visitor cannot read companies | PASS |
 | Tenant isolation | Signed-out visitor cannot read calendar_events | PASS |
 | Tenant isolation | Signed-out visitor cannot read categories | PASS |
+| Tenant isolation | Signed-out visitor cannot read company_invitations | PASS |
 | Tenant isolation | Signed-out visitor cannot read company_member_permissions | PASS |
 | Tenant isolation | Signed-out visitor cannot read company_members | PASS |
 | Tenant isolation | Signed-out visitor cannot read customers | PASS |

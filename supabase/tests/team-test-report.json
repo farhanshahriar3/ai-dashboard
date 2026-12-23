@@ -1,0 +1,759 @@
+{
+  "runId": "astro_rls_test_b316dd746db44dce9e65189d0257151c",
+  "generatedAt": "2026-12-23T19:48:52.809Z",
+  "totals": {
+    "pass": 124,
+    "fail": 0
+  },
+  "error": null,
+  "cleanup": {
+    "success": true,
+    "remaining": []
+  },
+  "results": [
+    {
+      "area": "Team list",
+      "name": "Owner sees every member, also suspended ones",
+      "result": "PASS",
+      "actual": "10 rows"
+    },
+    {
+      "area": "Team list",
+      "name": "It has emails, locations and permissions",
+      "result": "PASS",
+      "actual": "present"
+    },
+    {
+      "area": "Team list",
+      "name": "Admin sees it",
+      "result": "PASS",
+      "actual": "10 rows"
+    },
+    {
+      "area": "Team list",
+      "name": "Refused: Manager",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Team list",
+      "name": "Refused: Accountant",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Team list",
+      "name": "Refused: Employee",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Team list",
+      "name": "Refused: Suspended member",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Team list",
+      "name": "Refused: Pending member",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Team list",
+      "name": "Refused: Another company",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Team list",
+      "name": "Signed-out visitors cannot call get_company_team",
+      "result": "PASS",
+      "actual": "HTTP 401 PGRST301 {\"code\":\"PGRST301\",\"details\":null,\"hint\":null,\"message\":\"Expected 3 parts in JWT; got 1\"}"
+    },
+    {
+      "area": "Team list",
+      "name": "Signed-out visitors cannot call get_my_invitations",
+      "result": "PASS",
+      "actual": "HTTP 401 PGRST301 {\"code\":\"PGRST301\",\"details\":null,\"hint\":null,\"message\":\"Expected 3 parts in JWT; got 1\"}"
+    },
+    {
+      "area": "Team list",
+      "name": "Signed-out visitors cannot call invite_company_member",
+      "result": "PASS",
+      "actual": "HTTP 401 PGRST301 {\"code\":\"PGRST301\",\"details\":null,\"hint\":null,\"message\":\"Expected 3 parts in JWT; got 1\"}"
+    },
+    {
+      "area": "Team list",
+      "name": "Signed-out visitors cannot call accept_company_invitation",
+      "result": "PASS",
+      "actual": "HTTP 401 PGRST301 {\"code\":\"PGRST301\",\"details\":null,\"hint\":null,\"message\":\"Expected 3 parts in JWT; got 1\"}"
+    },
+    {
+      "area": "Team list",
+      "name": "Signed-out visitors cannot call remove_company_member",
+      "result": "PASS",
+      "actual": "HTTP 401 PGRST301 {\"code\":\"PGRST301\",\"details\":null,\"hint\":null,\"message\":\"Expected 3 parts in JWT; got 1\"}"
+    },
+    {
+      "area": "Team list",
+      "name": "Signed-out visitors cannot call update_company_member",
+      "result": "PASS",
+      "actual": "HTTP 401 PGRST301 {\"code\":\"PGRST301\",\"details\":null,\"hint\":null,\"message\":\"Expected 3 parts in JWT; got 1\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Refused: Manager",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Refused: Accountant",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Refused: Employee",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Refused: Suspended member",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Refused: Another company",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Admin cannot invite an admin",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Invite",
+      "name": "Nobody can invite an owner",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Invite",
+      "name": "Invalid email refused: \"\"",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Invite",
+      "name": "Invalid email refused: \"nobody\"",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Invite",
+      "name": "Invalid email refused: \"a b@local.test\"",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Invite",
+      "name": "Invalid email refused: \"@local.test\"",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Invite",
+      "name": "Active member refused",
+      "result": "PASS",
+      "actual": "23505"
+    },
+    {
+      "area": "Invite",
+      "name": "Suspended member refused",
+      "result": "PASS",
+      "actual": "23505"
+    },
+    {
+      "area": "Invite",
+      "name": "Location of another company refused",
+      "result": "PASS",
+      "actual": "23514"
+    },
+    {
+      "area": "Invite",
+      "name": "Unknown module refused",
+      "result": "PASS",
+      "actual": "HTTP 400 22P02 {\"code\":\"22P02\",\"details\":null,\"hint\":null,\"message\":\"invalid input value for enum public.app_module: \\\"everything\\\"\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Permissions must be a list",
+      "result": "PASS",
+      "actual": "HTTP 400 22023 {\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"Permissions must be a list\"}"
+    },
+    {
+      "area": "Invite",
+      "name": "Email is stored trimmed and in lower case",
+      "result": "PASS",
+      "actual": "astro_rls_test_b316dd746db44dce9e65189d0257151c_b_member@local.test"
+    },
+    {
+      "area": "Invite",
+      "name": "Duplicate refused",
+      "result": "PASS",
+      "actual": "23505"
+    },
+    {
+      "area": "Invite",
+      "name": "Owner reads invitations",
+      "result": "PASS",
+      "actual": "1 row"
+    },
+    {
+      "area": "Invite",
+      "name": "Table hidden from: Manager",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Invite",
+      "name": "Table hidden from: Employee",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Invite",
+      "name": "Table hidden from: Another company",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Invite",
+      "name": "Table hidden from: The invited person",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Invite",
+      "name": "No direct insert, even for the owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.company_invitations TO authenticated;\",\"me"
+    },
+    {
+      "area": "Invite",
+      "name": "No direct update, even for the owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.company_invitations TO authenticated;\",\"me"
+    },
+    {
+      "area": "Invite",
+      "name": "No direct delete, even for the owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT DELETE ON public.company_invitations TO authenticated;\",\"me"
+    },
+    {
+      "area": "Accept",
+      "name": "The invited person sees it",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"04b3a2ec-8415-404c-811a-3dadea80b5c4\",\"company_name\":\"astro_rls_test_b316dd746db44dce9e65189d0257151c Company A\",\"role\":\"manager\",\"invited_by_name\":null"
+    },
+    {
+      "area": "Accept",
+      "name": "Other people do not",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Accept",
+      "name": "Another account cannot accept it",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Accept",
+      "name": "An unknown invitation is refused the same way",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Accept",
+      "name": "Another account cannot decline it",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Accept",
+      "name": "An unconfirmed email sees nothing",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Accept",
+      "name": "An unconfirmed email cannot accept",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Accept",
+      "name": "The invited person joins",
+      "result": "PASS",
+      "actual": "HTTP 200  \"b1019b3b-ffaa-4e2c-a154-da8fa2b73294\""
+    },
+    {
+      "area": "Accept",
+      "name": "With the role and scope of the invitation",
+      "result": "PASS",
+      "actual": "{\"access_scope\":\"location_scoped\",\"role\":\"manager\",\"status\":\"active\"}"
+    },
+    {
+      "area": "Accept",
+      "name": "A location closed in the meantime is skipped",
+      "result": "PASS",
+      "actual": "only A1"
+    },
+    {
+      "area": "Accept",
+      "name": "Writing includes reading, and empty modules are dropped",
+      "result": "PASS",
+      "actual": "orders only"
+    },
+    {
+      "area": "Accept",
+      "name": "It is marked as accepted",
+      "result": "PASS",
+      "actual": "accepted"
+    },
+    {
+      "area": "Accept",
+      "name": "It cannot be used twice",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Accept",
+      "name": "The other company is unchanged",
+      "result": "PASS",
+      "actual": "employee in B"
+    },
+    {
+      "area": "Accept",
+      "name": "The new member sees the company",
+      "result": "PASS",
+      "actual": "1 row"
+    },
+    {
+      "area": "Remove",
+      "name": "Admin removes the manager",
+      "result": "PASS",
+      "actual": "removed"
+    },
+    {
+      "area": "Remove",
+      "name": "Locations and permissions go too",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Remove",
+      "name": "Access ends at once",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Remove",
+      "name": "An old invitation does not bring them back",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Revoke",
+      "name": "Manager cannot revoke",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Revoke",
+      "name": "Another company cannot revoke",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Revoke",
+      "name": "Admin revokes",
+      "result": "PASS",
+      "actual": "revoked"
+    },
+    {
+      "area": "Revoke",
+      "name": "A revoked invitation cannot be accepted",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Revoke",
+      "name": "It cannot be revoked twice",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Expiry",
+      "name": "An expired invitation is not shown",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Expiry",
+      "name": "It cannot be accepted",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Expiry",
+      "name": "A new one can be sent after that",
+      "result": "PASS",
+      "actual": "renewed"
+    },
+    {
+      "area": "Revoke",
+      "name": "Admin cannot revoke an admin's invitation",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Decline",
+      "name": "The invited person declines",
+      "result": "PASS",
+      "actual": "declined"
+    },
+    {
+      "area": "Decline",
+      "name": "A declined invitation cannot be accepted",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Accept",
+      "name": "Stops working when the sender loses the admin role",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Accept",
+      "name": "Cannot lift a suspension",
+      "result": "PASS",
+      "actual": "suspended"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Employee promoting themselves",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Manager promoting themselves",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Admin changing themselves",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"You cannot change your own access\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Owner changing themselves",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"You cannot change your own access\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Manager changing an employee",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Admin making an admin",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner can manage admins\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Admin making an owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Ownership can only be transferred\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Owner making a second owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Ownership can only be transferred\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Admin changing the owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Ownership can only be transferred\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Suspended member",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Refused: Another company's owner",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an owner or admin can manage the team\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Nothing was changed by those",
+      "result": "PASS",
+      "actual": "unchanged"
+    },
+    {
+      "area": "Update",
+      "name": "A person outside the team is refused",
+      "result": "PASS",
+      "actual": "HTTP 400 22023 {\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"This person is not in the team\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Admin changes an employee's locations and permissions",
+      "result": "PASS",
+      "actual": "HTTP 204"
+    },
+    {
+      "area": "Update",
+      "name": "A refused change leaves everything as it was",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Choose active locations of this company\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Owner makes an admin",
+      "result": "PASS",
+      "actual": "{\"access_scope\":\"company_wide\",\"role\":\"admin\",\"status\":\"active\"}"
+    },
+    {
+      "area": "Update",
+      "name": "Admins keep no separate grants",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Update",
+      "name": "Admin cannot change another admin",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Update",
+      "name": "Admin cannot suspend another admin",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Update",
+      "name": "Admin cannot remove another admin",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Update",
+      "name": "Owner takes the admin role back",
+      "result": "PASS",
+      "actual": "{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"status\":\"active\"}"
+    },
+    {
+      "area": "Update",
+      "name": "A closed location cannot be given",
+      "result": "PASS",
+      "actual": "23514"
+    },
+    {
+      "area": "Update",
+      "name": "No direct write to role",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.company_members TO authenticated;\",\"messag"
+    },
+    {
+      "area": "Update",
+      "name": "No direct write to status",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.company_members TO authenticated;\",\"messag"
+    },
+    {
+      "area": "Suspend",
+      "name": "Suspend refused: Manager",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Remove",
+      "name": "Remove refused: Manager",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Suspend",
+      "name": "Suspend refused: Themselves",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Remove",
+      "name": "Remove refused: Themselves",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Suspend",
+      "name": "Suspend refused: Admin on the owner",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Remove",
+      "name": "Remove refused: Admin on the owner",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Suspend",
+      "name": "Suspend refused: The last owner themselves",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Remove",
+      "name": "Remove refused: The last owner themselves",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Suspend",
+      "name": "Suspend refused: Another company",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Remove",
+      "name": "Remove refused: Another company",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Suspend",
+      "name": "Admin suspends an employee",
+      "result": "PASS",
+      "actual": "suspended"
+    },
+    {
+      "area": "Suspend",
+      "name": "Access ends at once",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Suspend",
+      "name": "They leave their project teams",
+      "result": "PASS",
+      "actual": "0 rows"
+    },
+    {
+      "area": "Suspend",
+      "name": "Their access cannot be edited meanwhile",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Suspend",
+      "name": "Reactivation restores their access",
+      "result": "PASS",
+      "actual": "restored"
+    },
+    {
+      "area": "Suspend",
+      "name": "A pending membership cannot be activated this way",
+      "result": "PASS",
+      "actual": "22023"
+    },
+    {
+      "area": "Remove",
+      "name": "Admin removes an employee",
+      "result": "PASS",
+      "actual": "removed"
+    },
+    {
+      "area": "Remove",
+      "name": "Their task stays, unassigned",
+      "result": "PASS",
+      "actual": "unassigned"
+    },
+    {
+      "area": "Transfer",
+      "name": "Admin cannot transfer ownership",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Transfer",
+      "name": "Owner transfers and becomes an admin",
+      "result": "PASS",
+      "actual": "swapped"
+    },
+    {
+      "area": "Transfer",
+      "name": "The former owner cannot manage the new one",
+      "result": "PASS",
+      "actual": "42501"
+    },
+    {
+      "area": "Concurrency",
+      "name": "Admin is demoted while changing an employee",
+      "result": "PASS",
+      "actual": "waiters=[{\"pid\":2097,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2566],\"requestPattern\":\"update_company_member\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_company_id\\\", \\\"p_user_id\\\", \\\"p_role\\\", \\\"p_access_scope\\\", \\\"p_locati\"}]; HTTP 403; role=employee"
+    },
+    {
+      "area": "Concurrency",
+      "name": "Employee becomes an admin while an admin removes them",
+      "result": "PASS",
+      "actual": "waiters=[{\"pid\":2094,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2595],\"requestPattern\":\"remove_company_member\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_company_id\\\", \\\"p_user_id\\\" FROM json_to_record(pgrst_payload.json\"}]; HTTP 403; role=admin"
+    },
+    {
+      "area": "Concurrency",
+      "name": "Invitation is revoked while being accepted",
+      "result": "PASS",
+      "actual": "waiters=[{\"pid\":2085,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2611],\"requestPattern\":\"accept_company_invitation\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_invitation_id\\\" FROM json_to_record(pgrst_payload.json_data) AS \"}]; HTTP 400; member=no"
+    },
+    {
+      "area": "Concurrency",
+      "name": "Sender is suspended while the invitation is accepted",
+      "result": "PASS",
+      "actual": "waiters=[{\"pid\":2083,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2626],\"requestPattern\":\"accept_company_invitation\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_invitation_id\\\" FROM json_to_record(pgrst_payload.json_data) AS \"}]; HTTP 400; member=no"
+    },
+    {
+      "area": "Concurrency",
+      "name": "Three invitations at once leave one",
+      "result": "PASS",
+      "actual": "200,409,409"
+    },
+    {
+      "area": "Concurrency",
+      "name": "Three acceptances at once join once",
+      "result": "PASS",
+      "actual": "400,400,200"
+    }
+  ]
+}

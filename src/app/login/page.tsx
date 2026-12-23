@@ -7,19 +7,23 @@ import { useDashboard } from "@/context/dashboard-context";
 import { safeNextPath } from "@/lib/auth";
 
 export default function LoginPage() {
-  const { authMode } = useDashboard();
+  const { authMode, setAuthMode } = useDashboard();
   const [next, setNext] = useState("/");
-  const [linkResult, setLinkResult] = useState<"failed" | "confirmed" | null>(null);
+  const [linkResult, setLinkResult] = useState<"failed" | "confirmed" | "invited" | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setNext(safeNextPath(params.get("next")));
     if (params.has("error")) setLinkResult("failed");
     else if (params.has("confirmed")) setLinkResult("confirmed");
+    else if (params.has("invited")) {
+      setLinkResult("invited");
+      setAuthMode("signup");
+    }
     // A confirmation link can leave tokens after the "#". Take them out of the
     // address bar and browser history.
     if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
-  }, []);
+  }, [setAuthMode]);
 
   return (
     <AuthPage
@@ -29,6 +33,12 @@ export default function LoginPage() {
       {linkResult === "confirmed" && (
         <p role="status" className="mb-4 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-medium text-emerald-800 dark:text-emerald-300">
           Your email is confirmed. Sign in to continue.
+        </p>
+      )}
+      {linkResult === "invited" && (
+        <p role="status" className="mb-4 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+          You were invited to join a team. Use the email address your invitation is for. If you already
+          have an account, choose Sign In.
         </p>
       )}
       {linkResult === "failed" && (

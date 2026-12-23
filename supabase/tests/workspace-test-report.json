@@ -1,6 +1,6 @@
 {
-  "runId": "astro_rls_test_3215faed17cf48a9806fa31a03d2ac8a",
-  "generatedAt": "2026-12-23T19:21:06.806Z",
+  "runId": "astro_rls_test_5ebcadad37e34cf8a4bd18e4958eba8c",
+  "generatedAt": "2026-12-23T19:47:58.396Z",
   "totals": {
     "pass": 115,
     "fail": 0
@@ -15,13 +15,13 @@
       "area": "Projects",
       "name": "Owner creates a project through the RPC",
       "result": "PASS",
-      "actual": "b86da4e1-6880-4d47-a3d1-87ebe9acf0e3"
+      "actual": "31576aaf-a937-4ec9-910d-47c6fcb9766b"
     },
     {
       "area": "Projects",
       "name": "Owner edits a project",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"b86da4e1-6880-4d47-a3d1-87ebe9acf0e3\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"location_id\":null,\"name\":\"astro_rls_test_3215faed17cf48a9806f"
+      "actual": "HTTP 200  [{\"id\":\"31576aaf-a937-4ec9-910d-47c6fcb9766b\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"location_id\":null,\"name\":\"astro_rls_test_5ebcadad37e34cf8a4bd"
     },
     {
       "area": "Projects",
@@ -69,7 +69,7 @@
       "area": "Tasks",
       "name": "Creator is recorded by the database",
       "result": "PASS",
-      "actual": "663152f5-5580-47f3-89b8-99f34b0763b9"
+      "actual": "9be1b3a4-dbd7-44eb-9406-eef5d19354b1"
     },
     {
       "area": "Tasks",
@@ -87,25 +87,25 @@
       "area": "Tasks",
       "name": "Manager creates a task in own project",
       "result": "PASS",
-      "actual": "7939d7f7-ef59-43c9-a991-34ad54a7a537"
+      "actual": "7c19c97c-c45c-4bcd-af18-e6dc2d42f813"
     },
     {
       "area": "Tasks",
       "name": "Manager creates a task at own location",
       "result": "PASS",
-      "actual": "938e27fb-31e4-47b5-b93c-31bda2898827"
+      "actual": "cc05633d-ce21-41bb-a0a2-6b2512d3b23a"
     },
     {
       "area": "Tasks",
       "name": "Employee with Projects write creates in own project",
       "result": "PASS",
-      "actual": "a1042e29-3a89-4b70-8284-96433721466d"
+      "actual": "65d16bad-4c0f-408a-85bf-dd6731845008"
     },
     {
       "area": "Tasks",
       "name": "Company-wide manager creates a company task",
       "result": "PASS",
-      "actual": "94e54d37-6ea1-4a02-9eca-46ce325a94c1"
+      "actual": "68986b38-d25d-4ce9-aa61-0ef0878d5464"
     },
     {
       "area": "Tasks",
@@ -303,7 +303,7 @@
       "area": "Tasks",
       "name": "A company task can go to any active member",
       "result": "PASS",
-      "actual": "6c50ace7-c1cb-4f15-95a4-51e407e2a2ab"
+      "actual": "d4fd1b40-9586-4b1b-abf6-fccb33c8037e"
     },
     {
       "area": "Tasks",
@@ -315,13 +315,13 @@
       "area": "Tasks",
       "name": "Assignee completes it and the time is recorded",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"8cea7955-a3da-46c5-a5dd-ccf77931685f\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_3"
+      "actual": "HTTP 200  [{\"id\":\"7e3e7fff-b7c7-4333-920b-85499031665e\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_5"
     },
     {
       "area": "Tasks",
       "name": "Reopening clears the completion time",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"8cea7955-a3da-46c5-a5dd-ccf77931685f\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_3"
+      "actual": "HTTP 200  [{\"id\":\"7e3e7fff-b7c7-4333-920b-85499031665e\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_5"
     },
     {
       "area": "Tasks",
@@ -375,7 +375,7 @@
       "area": "Tasks",
       "name": "Accountant updates the status of an own task",
       "result": "PASS",
-      "actual": "HTTP 201  [{\"id\":\"89e9936e-fea9-4e4e-91de-6b02c0d63d9e\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_3"
+      "actual": "HTTP 201  [{\"id\":\"577567d6-9cbf-4a18-8d16-c876099f42ab\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_5"
     },
     {
       "area": "Tasks",
@@ -399,7 +399,7 @@
       "area": "Tasks",
       "name": "Employee with write edits in own project",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"a1042e29-3a89-4b70-8284-96433721466d\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":\"1d51d587-9c89-42c7-af7a-720114ec6beb\",\"location_"
+      "actual": "HTTP 200  [{\"id\":\"65d16bad-4c0f-408a-85bf-dd6731845008\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":\"6542ad35-d8d0-42f9-9826-a236e32db0e2\",\"location_"
     },
     {
       "area": "Tasks",
@@ -441,7 +441,7 @@
       "area": "Tasks",
       "name": "Owner can still edit that task",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"a65f0dba-d1b1-4af2-b3dc-2b045c47c0bd\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":\"f00e589d-1565-4723-bc3d-8dc6cc837cb9\",\"location_"
+      "actual": "HTTP 200  [{\"id\":\"f0740044-5c79-4574-9390-dad65c533a14\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":\"d93006f0-c953-4d15-8340-d3c13882cd1d\",\"location_"
     },
     {
       "area": "Tasks",
@@ -459,13 +459,13 @@
       "area": "Calendar",
       "name": "Type milestone is accepted",
       "result": "PASS",
-      "actual": "HTTP 201  [{\"id\":\"1811fda0-ca85-43f3-8d95-cf3cc548a830\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_3"
+      "actual": "HTTP 201  [{\"id\":\"22edcbad-a096-402e-9e4b-ccbf3b6de135\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_5"
     },
     {
       "area": "Calendar",
       "name": "Type general is accepted",
       "result": "PASS",
-      "actual": "HTTP 201  [{\"id\":\"be49e138-2d81-471d-950a-9f34d8217fa5\",\"company_id\":\"6d60fa33-2efd-42fe-9541-8010684238a8\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_3"
+      "actual": "HTTP 201  [{\"id\":\"d41c0215-965c-4947-b36c-92fae78ea974\",\"company_id\":\"56a5550a-afb2-48e1-a8a7-49eaae3262e3\",\"project_id\":null,\"location_id\":null,\"title\":\"astro_rls_test_5"
     },
     {
       "area": "Calendar",
@@ -645,13 +645,13 @@
       "area": "Dashboard",
       "name": "Location manager counts only own branch",
       "result": "PASS",
-      "actual": "HTTP 200  {\"orders\": {\"ever\": true, \"count\": 1, \"value\": 100, \"delivered\": 0, \"outstanding_cod\": 100}, \"expenses\": null, \"inventory\": null, \"locations\": [{\"id\": \"938e27fb"
+      "actual": "HTTP 200  {\"orders\": {\"ever\": true, \"count\": 1, \"value\": 100, \"delivered\": 0, \"outstanding_cod\": 100}, \"expenses\": null, \"inventory\": null, \"locations\": [{\"id\": \"cc05633d"
     },
     {
       "area": "Dashboard",
       "name": "Sections without permission are left out",
       "result": "PASS",
-      "actual": "HTTP 200  {\"orders\": {\"ever\": true, \"count\": 1, \"value\": 100, \"delivered\": 0, \"outstanding_cod\": 100}, \"expenses\": null, \"inventory\": null, \"locations\": [{\"id\": \"938e27fb"
+      "actual": "HTTP 200  {\"orders\": {\"ever\": true, \"count\": 1, \"value\": 100, \"delivered\": 0, \"outstanding_cod\": 100}, \"expenses\": null, \"inventory\": null, \"locations\": [{\"id\": \"cc05633d"
     },
     {
       "area": "Dashboard",
@@ -687,19 +687,19 @@
       "area": "Concurrency",
       "name": "Suspension overlaps a task update",
       "result": "PASS",
-      "actual": "waiters=[{\"pid\":397,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[685],\"requestPattern\":\"tasks\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"tasks\\\" SET \\\"status\\\" = \\\"pgrst_body\\\".\\\"status\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"status\\\" FROM json_to_record(pgrst_p\"}]; HTTP 200; status=todo"
+      "actual": "waiters=[{\"pid\":2083,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2277],\"requestPattern\":\"tasks\",\"query\":\"WITH pgrst_source AS (UPDATE \\\"public\\\".\\\"tasks\\\" SET \\\"status\\\" = \\\"pgrst_body\\\".\\\"status\\\" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"status\\\" FROM json_to_record(pgrst_p\"}]; HTTP 200; status=todo"
     },
     {
       "area": "Concurrency",
       "name": "Permission revocation overlaps a new event",
       "result": "PASS",
-      "actual": "waiters=[{\"pid\":516,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[765],\"requestPattern\":\"calendar_events\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"calendar_events\\\"(\\\"company_id\\\", \\\"ends_at\\\", \\\"event_type\\\", \\\"project_id\\\", \\\"starts_at\\\", \\\"title\\\") SELECT \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_bod\"}]; HTTP 403; rows=0"
+      "actual": "waiters=[{\"pid\":2095,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2326],\"requestPattern\":\"calendar_events\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"calendar_events\\\"(\\\"company_id\\\", \\\"ends_at\\\", \\\"event_type\\\", \\\"project_id\\\", \\\"starts_at\\\", \\\"title\\\") SELECT \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_bod\"}]; HTTP 403; rows=0"
     },
     {
       "area": "Concurrency",
       "name": "Assignee suspended while being given a task",
       "result": "PASS",
-      "actual": "waiters=[{\"pid\":398,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[844],\"requestPattern\":\"tasks\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"tasks\\\"(\\\"assignee_id\\\", \\\"company_id\\\", \\\"title\\\") SELECT \\\"pgrst_body\\\".\\\"assignee_id\\\", \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_body\\\".\\\"title\\\" FROM (SE\"}]; HTTP 400; rows=0"
+      "actual": "waiters=[{\"pid\":2085,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[2359],\"requestPattern\":\"tasks\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"tasks\\\"(\\\"assignee_id\\\", \\\"company_id\\\", \\\"title\\\") SELECT \\\"pgrst_body\\\".\\\"assignee_id\\\", \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_body\\\".\\\"title\\\" FROM (SE\"}]; HTTP 400; rows=0"
     }
   ]
 }

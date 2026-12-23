@@ -14,13 +14,16 @@ import type {
   SalesChannelRow,
 } from "@/types/database";
 
+type VariantOption = ProductVariantRow & { product: { name: string } | null };
+
 export function OrdersView() {
-  const { activeCompany, isAuthenticated, setIsAuthModalOpen, hasModulePermission } = useDashboard();
+  const { activeCompany, isAuthenticated, setIsAuthModalOpen, hasModulePermission, setActiveTab } = useDashboard();
   const { showToast } = useToast();
 
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [channels, setChannels] = useState<SalesChannelRow[]>([]);
-  const [variants, setVariants] = useState<ProductVariantRow[]>([]);
+  const [variants, setVariants] = useState<VariantOption[]>([]);
+  const [variantsStatus, setVariantsStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [customers, setCustomers] = useState<CustomerRow[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -36,6 +39,7 @@ export function OrdersView() {
   const [submitting, setSubmitting] = useState(false);
 
   const canWriteOrders = hasModulePermission("orders", "write");
+  const canAddProducts = hasModulePermission("sales", "write");
 
   const loadData = useCallback(async () => {
     if (!activeCompany) return;
@@ -45,7 +49,7 @@ export function OrdersView() {
       const [
         { data: ordData },
         { data: chanData },
-        { data: varData },
+        { data: varData, error: varError },
         { data: custData },
       ] = await Promise.all([
         supabase
@@ -61,9 +65,10 @@ export function OrdersView() {
           .eq("is_active", true),
         supabase
           .from("product_variants")
-          .select("*")
+          .select("*, product:products(name)")
           .eq("company_id", activeCompany.company.id)
-          .eq("is_active", true),
+          .eq("is_active", true)
+          .order("sku"),
         supabase
           .from("customers")
           .select("*")
@@ -74,8 +79,11 @@ export function OrdersView() {
 
       setOrders((ordData || []) as OrderRow[]);
       setChannels((chanData || []) as SalesChannelRow[]);
-      setVariants((varData || []) as ProductVariantRow[]);
+      setVariants((varData || []) as unknown as VariantOption[]);
+      setVariantsStatus(varError ? "failed" : "ready");
       setCustomers((custData || []) as CustomerRow[]);
+    } catch {
+      setVariantsStatus("failed");
     } finally {
       setLoading(false);
     }
@@ -236,19 +244,52 @@ export function OrdersView() {
                 </option>
               ))}
             </select>
-            <select
-              required
-              value={variantId}
-              onChange={(e) => setVariantId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm"
-            >
-              <option value="">Select Product Variant *</option>
-              {variants.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.title} ({v.sku}) — {v.currency} {v.selling_price}
-                </option>
-              ))}
-            </select>
+            {variants.length > 0 ? (
+              <select
+                required
+                aria-label="Product"
+                value={variantId}
+                onChange={(e) => setVariantId(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm"
+              >
+                <option value="">Select Product Variant *</option>
+                {variants.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.product ? `${v.product.name}, ` : ""}
+                    {v.title} ({v.sku}) — {v.currency} {v.selling_price}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <div
+                role="status"
+                className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-2.5"
+              >
+                {variantsStatus === "loading" && <p>Loading your products…</p>}
+                {variantsStatus === "failed" && (
+                  <>
+                    <p>Your products could not be loaded. Check your connection and try again.</p>
+                    <Button type="button" size="sm" onClick={() => void loadData()} isLoading={loading}>
+                      Try Again
+                    </Button>
+                  </>
+                )}
+                {variantsStatus === "ready" && (
+                  <>
+                    <p>
+                      <strong>There is nothing to sell yet.</strong> An order needs a product with a size, color and
+                      price. {canAddProducts ? "Add one in the Catalog and it will appear here." : "Ask an owner or admin to add one in the Catalog."}
+                    </p>
+                    {canAddProducts && (
+                      <Button type="button" size="sm" onClick={() => setActiveTab("Catalog")}>
+                        <Plus className="w-3.5 h-3.5 mr-1" />
+                        Add a Product
+                      </Button>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-2.5">
               <input
                 type="number"
@@ -288,7 +329,7 @@ export function OrdersView() {
                 className="px-3 py-2 rounded-xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-xs"
               />
             </div>
-            <Button type="submit" variant="primary" isLoading={submitting} className="w-full">
+            <Button type="submit" variant="primary" isLoading={submitting} disabled={variants.length === 0} className="w-full">
               Create Order
             </Button>
           </form>
@@ -297,7 +338,7 @@ export function OrdersView() {
         <div className={`${canWriteOrders ? "lg:col-span-8" : "lg:col-span-12"} space-y-3`}>
           {orders.length === 0 ? (
             <div className="bg-white dark:bg-[#131D18] rounded-3xl p-8 border border-black/[0.06] dark:border-white/[0.08] text-center text-sm text-neutral-500">
-              No orders recorded yet. Add a product variant in Catalog first, then log your first order here.
+              No orders recorded yet. Your orders will appear here.
             </div>
           ) : (
             orders.map((ord) => (

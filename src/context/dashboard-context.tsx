@@ -14,6 +14,8 @@ import type {
 import type { UserProfile } from "@/types/dashboard";
 import { useWorkspace, type Workspace } from "@/hooks/use-workspace";
 import { initialsOf } from "@/lib/utils";
+import type { MyInvitation } from "@/lib/team";
+import { describeError } from "@/lib/workspace";
 
 /** What the project or task form is open for: a new record, or the one with this id. */
 export interface FormTarget {
@@ -80,6 +82,11 @@ interface DashboardContextType extends Workspace {
   refreshCompanies: () => Promise<void>;
   isOnboardingOpen: boolean;
   setIsOnboardingOpen: (open: boolean) => void;
+  /** Open invitations to join another business. */
+  myInvitations: MyInvitation[];
+  isInvitationsOpen: boolean;
+  setIsInvitationsOpen: (open: boolean) => void;
+  answerInvitation: (invitationId: string, accept: boolean) => Promise<AuthActionResult>;
   hasModulePermission: (module: AppModule, action?: "read" | "write" | "delete" | "approve") => boolean;
   activeOperatingModel: OperatingModel | null;
 
@@ -133,6 +140,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [companies, setCompanies] = useState<CompanyMembershipContext[]>([]);
   const [activeCompanyId, setActiveCompanyIdState] = useState<string | null>(null);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(false);
+  const [myInvitations, setMyInvitations] = useState<MyInvitation[]>([]);
+  const [isInvitationsOpen, setIsInvitationsOpen] = useState<boolean>(false);
 
   // Navigation
   const [activeTab, setActiveTab] = useState<string>("Dashboard");
@@ -204,6 +213,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         { data: profile },
         { data: memberships, error: membershipsError },
         { data: permissions },
+        { data: invitations, error: invitationsError },
       ] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
         supabase
@@ -217,7 +227,13 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
           .eq("status", "active")
           .order("created_at", { ascending: true }),
         supabase.from("company_member_permissions").select("*").eq("user_id", userId),
+        supabase.rpc("get_my_invitations"),
       ]);
+
+      if (invitationsError) console.error("Could not load invitations:", invitationsError.message);
+      const openInvitations = (invitations || []) as MyInvitation[];
+      setMyInvitations(openInvitations);
+      if (openInvitations.length > 0) setIsInvitationsOpen(true);
 
       const resolvedName =
         profile?.full_name ||
@@ -281,7 +297,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         setActiveCompanyIdState(chosenId);
       } else {
         setActiveCompanyIdState(null);
-        setIsOnboardingOpen(true);
+        // Someone who was invited should join, not start a second business.
+        setIsOnboardingOpen(openInvitations.length === 0);
       }
     },
     [getSafeSupabase, showToast]
@@ -303,6 +320,22 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       }
     },
     []
+  );
+
+  const answerInvitation = useCallback(
+    async (invitationId: string, accept: boolean): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) return { ok: false, error: "Supabase client is not configured." };
+      const { data, error } = await supabase.rpc(
+        accept ? "accept_company_invitation" : "decline_company_invitation",
+        { p_invitation_id: invitationId }
+      );
+      if (error) return { ok: false, error: describeError(error) };
+      if (accept && typeof data === "string") setActiveCompanyId(data);
+      await refreshCompanies();
+      return { ok: true };
+    },
+    [getSafeSupabase, setActiveCompanyId, refreshCompanies]
   );
 
   // Hydrate Supabase Auth session & listen for auth changes
@@ -580,6 +613,10 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         refreshCompanies,
         isOnboardingOpen,
         setIsOnboardingOpen,
+        myInvitations,
+        isInvitationsOpen,
+        setIsInvitationsOpen,
+        answerInvitation,
         hasModulePermission,
         activeOperatingModel,
         activeTab,

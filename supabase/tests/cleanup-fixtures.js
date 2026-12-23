@@ -9,6 +9,12 @@ async function cleanupFixtures(state) {
   const slugPrefix = s.replace(/_/g, "-");
   const emailPrefix = s.replace(/_/g, "\\_");
   dbScript(`
+      DELETE FROM public.company_invitations
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
       DELETE FROM public.tasks
       WHERE company_id IN (
         SELECT id FROM public.companies

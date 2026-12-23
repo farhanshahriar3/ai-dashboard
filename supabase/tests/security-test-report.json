@@ -1,5 +1,5 @@
 {
-  "runId": "astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd",
+  "runId": "astro_rls_test_3ebad124b5d043abad65aee9854cab3f",
   "staticChecks": [
     {
       "name": "Local database target",
@@ -9,7 +9,7 @@
     {
       "name": "Every migration file is applied, in order, with no extras",
       "passed": true,
-      "detail": "22 applied, 22 files"
+      "detail": "23 applied, 23 files"
     },
     {
       "name": "RLS enabled on twenty-five tables",
@@ -24,7 +24,7 @@
     {
       "name": "Local Auth database reachable",
       "passed": true,
-      "detail": "4 pre-run auth.users rows"
+      "detail": "36 pre-run auth.users rows"
     }
   ],
   "results": [
@@ -34,7 +34,7 @@
       "expected": "Own row",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"cb489b65-5732-4f7c-b829-82c67952cf3d\",\"full_name\":null}]"
+      "detail": "[{\"id\":\"db19364d-a166-4391-af5b-ae42a1e8deff\",\"full_name\":null}]"
     },
     {
       "stage": "Stage 1",
@@ -58,7 +58,7 @@
       "expected": "Own company row",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Company A\"}]"
+      "detail": "[{\"id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Company A\"}]"
     },
     {
       "stage": "Stage 1",
@@ -154,7 +154,7 @@
       "expected": "A1 and A2",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A1\"}, \n {\"id\":\"7823fa7f-c861-4949-82bb-acbb482631a4\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A2\"}]"
+      "detail": "[{\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A1\"}, \n {\"id\":\"3384b942-09b7-4e23-9716-5ad4dd951e91\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A2\"}]"
     },
     {
       "stage": "Stage 1",
@@ -162,7 +162,7 @@
       "expected": "A1 and A2",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A1\"}, \n {\"id\":\"7823fa7f-c861-4949-82bb-acbb482631a4\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A2\"}]"
+      "detail": "[{\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A1\"}, \n {\"id\":\"3384b942-09b7-4e23-9716-5ad4dd951e91\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A2\"}]"
     },
     {
       "stage": "Stage 1",
@@ -170,7 +170,7 @@
       "expected": "A1 and A2",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A1\"}, \n {\"id\":\"7823fa7f-c861-4949-82bb-acbb482631a4\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A2\"}]"
+      "detail": "[{\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A1\"}, \n {\"id\":\"3384b942-09b7-4e23-9716-5ad4dd951e91\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A2\"}]"
     },
     {
       "stage": "Stage 1",
@@ -178,7 +178,7 @@
       "expected": "A1 only",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A1\"}]"
+      "detail": "[{\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A1\"}]"
     },
     {
       "stage": "Stage 1",
@@ -186,7 +186,7 @@
       "expected": "A1 only",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A1\"}]"
+      "detail": "[{\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A1\"}]"
     },
     {
       "stage": "Stage 1",
@@ -210,7 +210,7 @@
       "expected": "All A projects",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Located Project\"}, \n {\"id\":\"f97245ab-53d8-4107-b5db-c158d43d1670\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Unlocated Project\"}]"
+      "detail": "[{\"id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Located Project\"}, \n {\"id\":\"1f53b2f0-b68d-44f6-a9c8-9d35aa33164b\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Unlocated Project\"}]"
     },
     {
       "stage": "Stage 1",
@@ -218,7 +218,7 @@
       "expected": "All A projects",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Located Project\"}, \n {\"id\":\"f97245ab-53d8-4107-b5db-c158d43d1670\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Unlocated Project\"}]"
+      "detail": "[{\"id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Located Project\"}, \n {\"id\":\"1f53b2f0-b68d-44f6-a9c8-9d35aa33164b\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Unlocated Project\"}]"
     },
     {
       "stage": "Stage 1",
@@ -226,7 +226,7 @@
       "expected": "All A projects",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Located Project\"}, \n {\"id\":\"f97245ab-53d8-4107-b5db-c158d43d1670\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Unlocated Project\"}]"
+      "detail": "[{\"id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Located Project\"}, \n {\"id\":\"1f53b2f0-b68d-44f6-a9c8-9d35aa33164b\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Unlocated Project\"}]"
     },
     {
       "stage": "Stage 1",
@@ -234,7 +234,7 @@
       "expected": "Located project only",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Located Project\"}]"
+      "detail": "[{\"id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Located Project\"}]"
     },
     {
       "stage": "Stage 1",
@@ -242,7 +242,7 @@
       "expected": "Located and unlocated projects",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Located Project\"}, \n {\"id\":\"f97245ab-53d8-4107-b5db-c158d43d1670\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Unlocated Project\"}]"
+      "detail": "[{\"id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Located Project\"}, \n {\"id\":\"1f53b2f0-b68d-44f6-a9c8-9d35aa33164b\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Unlocated Project\"}]"
     },
     {
       "stage": "Stage 1",
@@ -258,7 +258,7 @@
       "expected": "Visible assigned rows",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"project_id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"user_id\":\"cb489b65-5732-4f7c-b829-82c67952cf3d\"}, \n {\"project_id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"user_id\":\"e216069e-544e-4e00-b8ec-942b7df96ced\"}, \n {\"project_id\":\"8bc8f203-bd02-4394-aa3e-5ff3da007092\",\"user_id\":\"ed56b498-863a-4422-8bf1-d3bf710815cb\"}]"
+      "detail": "[{\"project_id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"user_id\":\"069177a0-7ed4-4d12-b072-27bcf974df75\"}, \n {\"project_id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"user_id\":\"4a873e97-1cbc-4038-9d8d-fa348c81e2d1\"}, \n {\"project_id\":\"951d9404-0a6e-4a99-9c07-ecbacd84aa0c\",\"user_id\":\"db19364d-a166-4391-af5b-ae42a1e8deff\"}]"
     },
     {
       "stage": "Stage 2",
@@ -314,7 +314,7 @@
       "expected": "Authenticated but allowed by RPC design",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"08341a67-a975-4c02-88d9-cafc65adc972\""
+      "detail": "\"2ba3a7e2-7d2f-4cff-9f2f-85533a8843e0\""
     },
     {
       "stage": "Stage 2",
@@ -322,7 +322,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"30010f3c-c006-4875-b660-51cc35adcacc\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"parent_location_id\":null,\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd a_owner location\",\"location_type\":\"other\",\"address\":null,\"city\":null,\"country\":null,\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"cb489b65-5732-4f7c-b829-82c67952cf3d\",\"created_at\":\"2026-12-23T19:20:27.494296+00:00\",\"updated_at\":\"2026-12-23T19:20:27.494296+00:00\"}]"
+      "detail": "[{\"id\":\"389966d3-a51f-43e2-a6d0-f44f628f4300\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"parent_location_id\":null,\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f a_owner location\",\"location_type\":\"other\",\"address\":null,\"city\":null,\"country\":null,\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"db19364d-a166-4391-af5b-ae42a1e8deff\",\"created_at\":\"2026-12-23T19:47:36.927043+00:00\",\"updated_at\":\"2026-12-23T19:47:36.927043+00:00\"}]"
     },
     {
       "stage": "Stage 2",
@@ -330,7 +330,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"36b3c355-a0bd-4984-a10b-ee4f7d056c02\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"parent_location_id\":null,\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd a_admin location\",\"location_type\":\"other\",\"address\":null,\"city\":null,\"country\":null,\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"ff59443c-c08a-4c29-9c6a-4b108fd468b8\",\"created_at\":\"2026-12-23T19:20:27.901107+00:00\",\"updated_at\":\"2026-12-23T19:20:27.901107+00:00\"}]"
+      "detail": "[{\"id\":\"a552576e-d731-4638-9141-6c64494ee4a3\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"parent_location_id\":null,\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f a_admin location\",\"location_type\":\"other\",\"address\":null,\"city\":null,\"country\":null,\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"30016796-a89a-4497-b1c4-bf580423d133\",\"created_at\":\"2026-12-23T19:47:36.940603+00:00\",\"updated_at\":\"2026-12-23T19:47:36.940603+00:00\"}]"
     },
     {
       "stage": "Stage 2",
@@ -378,7 +378,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"parent_location_id\":null,\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd manager permitted update\",\"location_type\":\"retail_store\",\"address\":\"1 Test Avenue\",\"city\":\"Test City\",\"country\":\"US\",\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"cb489b65-5732-4f7c-b829-82c67952cf3d\",\"created_at\":\"2026-12-23T19:20:22.362697+00:00\",\"updated_at\":\"2026-12-23T19:20:28.319164+00:00\"}]"
+      "detail": "[{\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"parent_location_id\":null,\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f manager permitted update\",\"location_type\":\"retail_store\",\"address\":\"1 Test Avenue\",\"city\":\"Test City\",\"country\":\"US\",\"timezone\":null,\"contact_name\":null,\"contact_email\":null,\"contact_phone\":null,\"is_active\":true,\"created_by\":\"db19364d-a166-4391-af5b-ae42a1e8deff\",\"created_at\":\"2026-12-23T19:47:32.811377+00:00\",\"updated_at\":\"2026-12-23T19:47:36.981543+00:00\"}]"
     },
     {
       "stage": "Stage 2",
@@ -442,7 +442,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"cd7be95a-5d95-4e09-bd20-b74e692f1f05\""
+      "detail": "\"560754de-4967-401b-b679-d2f0974baa5d\""
     },
     {
       "stage": "Stage 2",
@@ -450,7 +450,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"4340a162-d7bb-4128-866d-6f40a284ed9e\""
+      "detail": "\"171bb50f-cdb8-4c0e-9093-f631d5681fd1\""
     },
     {
       "stage": "Stage 2",
@@ -458,7 +458,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"42daa0bb-3728-4285-8f63-e174dc41f1c2\""
+      "detail": "\"51035d3d-1722-4b75-9b58-2949b6bcac62\""
     },
     {
       "stage": "Stage 2",
@@ -570,7 +570,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"c72e98c9-939d-43e1-888a-5c8b3eae0a1c\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"project_id\":\"cd7be95a-5d95-4e09-bd20-b74e692f1f05\",\"user_id\":\"e216069e-544e-4e00-b8ec-942b7df96ced\",\"created_at\":\"2026-12-23T19:20:35.472966+00:00\"}]"
+      "detail": "[{\"id\":\"8e8f4d6a-fd03-450a-ae77-c3f51b4595a3\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"project_id\":\"560754de-4967-401b-b679-d2f0974baa5d\",\"user_id\":\"069177a0-7ed4-4d12-b072-27bcf974df75\",\"created_at\":\"2026-12-23T19:47:40.214333+00:00\"}]"
     },
     {
       "stage": "Stage 2",
@@ -578,7 +578,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"7577cc3d-0c1f-4240-b020-d270995e592d\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"project_id\":\"cd7be95a-5d95-4e09-bd20-b74e692f1f05\",\"user_id\":\"d7f7fd13-1ea4-4a8e-b7d6-d94a3ec77fcf\",\"created_at\":\"2026-12-23T19:20:35.590558+00:00\"}]"
+      "detail": "[{\"id\":\"46d05793-ef01-4c43-9587-4efa46a67d0f\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"project_id\":\"560754de-4967-401b-b679-d2f0974baa5d\",\"user_id\":\"75f5f2ab-fe6b-48c7-b10c-417797457670\",\"created_at\":\"2026-12-23T19:47:40.221135+00:00\"}]"
     },
     {
       "stage": "Stage 2",
@@ -586,7 +586,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"8a2fea6f-df4e-43c2-a6ac-ee5c72f83851\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"project_id\":\"cd7be95a-5d95-4e09-bd20-b74e692f1f05\",\"user_id\":\"ed56b498-863a-4422-8bf1-d3bf710815cb\",\"created_at\":\"2026-12-23T19:20:35.728852+00:00\"}]"
+      "detail": "[{\"id\":\"5f34f7b9-cbde-483e-8fe0-55e82d33f6d5\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"project_id\":\"560754de-4967-401b-b679-d2f0974baa5d\",\"user_id\":\"4a873e97-1cbc-4038-9d8d-fa348c81e2d1\",\"created_at\":\"2026-12-23T19:47:40.228305+00:00\"}]"
     },
     {
       "stage": "Stage 2",
@@ -722,7 +722,7 @@
       "expected": "company_wide",
       "actual": "company_wide/company_wide/company_wide",
       "result": "PASS",
-      "detail": "[{\"access_scope\":\"location_scoped\",\"role\":\"manager\",\"user_id\":\"e216069e-544e-4e00-b8ec-942b7df96ced\"},{\"access_scope\":\"location_scoped\",\"role\":\"manager\",\"user_id\":\"fa0dbdea-a497-4c7e-a4f4-14035b80cdb5\"},{\"access_scope\":\"company_wide\",\"role\":\"accountant\",\"user_id\":\"04da1698-c483-4cde-9d88-bd118c5881c6\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"d7f7fd13-1ea4-4a8e-b7d6-d94a3ec77fcf\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"52e481d7-5281-441e-a846-3f165650d456\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"4a55b2d2-dcec-47eb-81f6-d8bb5d31437a\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"02f293c1-c95d-467f-8db8-e1db50b94a74\"},{\"access_scope\":\"company_wide\",\"role\":\"owner\",\"user_id\":\"cb489b65-5732-4f7c-b829-82c67952cf3d\"},{\"access_scope\":\"company_wide\",\"role\":\"admin\",\"user_id\":\"ff59443c-c08a-4c29-9c6a-4b108fd468b8\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"ed56b498-863a-4422-8bf1-d3bf710815cb\"}]"
+      "detail": "[{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"4a873e97-1cbc-4038-9d8d-fa348c81e2d1\"},{\"access_scope\":\"location_scoped\",\"role\":\"manager\",\"user_id\":\"069177a0-7ed4-4d12-b072-27bcf974df75\"},{\"access_scope\":\"location_scoped\",\"role\":\"manager\",\"user_id\":\"67a2c3a5-6106-49e7-a286-211464caa36f\"},{\"access_scope\":\"company_wide\",\"role\":\"accountant\",\"user_id\":\"654012d1-4896-4334-a9b5-23f52fee613d\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"75f5f2ab-fe6b-48c7-b10c-417797457670\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"2fdbbbee-f540-439d-bf4c-9ff8be343f64\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"244f2e4e-0677-4cd8-9b76-e55db6e5bb1d\"},{\"access_scope\":\"location_scoped\",\"role\":\"employee\",\"user_id\":\"cd13df4d-437e-4b80-b5bc-45b27996cf07\"},{\"access_scope\":\"company_wide\",\"role\":\"owner\",\"user_id\":\"db19364d-a166-4391-af5b-ae42a1e8deff\"},{\"access_scope\":\"company_wide\",\"role\":\"admin\",\"user_id\":\"30016796-a89a-4497-b1c4-bf580423d133\"}]"
     },
     {
       "stage": "Stage 3",
@@ -738,7 +738,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"2e51e12b-59bd-44de-87e2-196d85c56b84\""
+      "detail": "\"0818cca5-a264-42d3-b3d4-513d9cfeaa9f\""
     },
     {
       "stage": "Stage 3",
@@ -746,7 +746,7 @@
       "expected": "A1 and A2+",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"f05a4572-763d-454b-bf5e-bb044897af7f\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd manager permitted update\"}, \n {\"id\":\"7823fa7f-c861-4949-82bb-acbb482631a4\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Location A2\"}]"
+      "detail": "[{\"id\":\"3384b942-09b7-4e23-9716-5ad4dd951e91\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Location A2\"}, \n {\"id\":\"a39c07d2-36ca-410b-8ca1-77971616822a\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f manager permitted update\"}]"
     },
     {
       "stage": "Stage 3",
@@ -754,7 +754,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"208ace19-e74c-49b8-81f0-ed223360aba4\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"user_id\":\"ed56b498-863a-4422-8bf1-d3bf710815cb\",\"module\":\"orders\",\"can_read\":true,\"can_write\":true,\"can_delete\":false,\"can_approve\":false,\"created_at\":\"2026-12-23T19:20:55.002338+00:00\",\"updated_at\":\"2026-12-23T19:20:55.002338+00:00\"}]"
+      "detail": "[{\"id\":\"c70dc37a-616c-463f-9b54-3f19c16cac4f\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"user_id\":\"4a873e97-1cbc-4038-9d8d-fa348c81e2d1\",\"module\":\"orders\",\"can_read\":true,\"can_write\":true,\"can_delete\":false,\"can_approve\":false,\"created_at\":\"2026-12-23T19:47:52.371003+00:00\",\"updated_at\":\"2026-12-23T19:47:52.371003+00:00\"}]"
     },
     {
       "stage": "Stage 3",
@@ -762,7 +762,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"9230086f-289c-4ae0-a11e-c96da88ccb95\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"user_id\":\"ed56b498-863a-4422-8bf1-d3bf710815cb\",\"module\":\"sales\",\"can_read\":true,\"can_write\":false,\"can_delete\":false,\"can_approve\":false,\"created_at\":\"2026-12-23T19:20:55.03411+00:00\",\"updated_at\":\"2026-12-23T19:20:55.03411+00:00\"}]"
+      "detail": "[{\"id\":\"2487f221-c343-4f2c-b2cb-5f47adff7fd5\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"user_id\":\"4a873e97-1cbc-4038-9d8d-fa348c81e2d1\",\"module\":\"sales\",\"can_read\":true,\"can_write\":false,\"can_delete\":false,\"can_approve\":false,\"created_at\":\"2026-12-23T19:47:52.37818+00:00\",\"updated_at\":\"2026-12-23T19:47:52.37818+00:00\"}]"
     },
     {
       "stage": "Stage 3",
@@ -794,7 +794,7 @@
       "expected": "orders and sales",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"module\":\"orders\",\"can_read\":true,\"can_write\":true}, \n {\"module\":\"sales\",\"can_read\":true,\"can_write\":false}]"
+      "detail": "[{\"module\":\"sales\",\"can_read\":true,\"can_write\":false}, \n {\"module\":\"orders\",\"can_read\":true,\"can_write\":true}]"
     },
     {
       "stage": "Stage 3",
@@ -818,7 +818,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"370893bb-ac08-48f7-b6e0-557aaa375868\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"default_location_id\":null,\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd FB Clothing Page\",\"channel_type\":\"facebook_page\",\"external_handle\":\"@fb-clothing\",\"is_active\":true,\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_by\":null,\"created_at\":\"2026-12-23T19:20:55.072123+00:00\",\"updated_at\":\"2026-12-23T19:20:55.072123+00:00\"}]"
+      "detail": "[{\"id\":\"7a6b3542-d683-473c-ab84-ae7953faf8ba\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"default_location_id\":null,\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f FB Clothing Page\",\"channel_type\":\"facebook_page\",\"external_handle\":\"@fb-clothing\",\"is_active\":true,\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_by\":null,\"created_at\":\"2026-12-23T19:47:52.412549+00:00\",\"updated_at\":\"2026-12-23T19:47:52.412549+00:00\"}]"
     },
     {
       "stage": "Stage 4",
@@ -826,7 +826,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"02ea84da-18dd-43fb-a0d9-91a5fed65c78\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"category_id\":null,\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd Linen Kurta\",\"sku_prefix\":\"LK\",\"description\":null,\"has_variants\":true,\"is_active\":true,\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_by\":null,\"created_at\":\"2026-12-23T19:20:55.079674+00:00\",\"updated_at\":\"2026-12-23T19:20:55.079674+00:00\"}]"
+      "detail": "[{\"id\":\"ff43b072-bda1-4674-9a5d-4df52fd01b72\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"category_id\":null,\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f Linen Kurta\",\"sku_prefix\":\"LK\",\"description\":null,\"has_variants\":true,\"is_active\":true,\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_by\":null,\"created_at\":\"2026-12-23T19:47:52.41714+00:00\",\"updated_at\":\"2026-12-23T19:47:52.41714+00:00\"}]"
     },
     {
       "stage": "Stage 4",
@@ -834,7 +834,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"a3b750c0-f62b-437f-bd12-380ed92d283a\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"product_id\":\"02ea84da-18dd-43fb-a0d9-91a5fed65c78\",\"sku\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd-LK-M-OLIVE\",\"title\":\"M / Olive\",\"attributes\":{\"size\": \"M\", \"color\": \"Olive\"},\"cost_price\":12,\"selling_price\":25,\"currency\":\"USD\",\"is_active\":true,\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_at\":\"2026-12-23T19:20:55.11006+00:00\",\"updated_at\":\"2026-12-23T19:20:55.11006+00:00\"}]"
+      "detail": "[{\"id\":\"fb48ef2e-17cc-42d0-a173-78e1aa208378\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"product_id\":\"ff43b072-bda1-4674-9a5d-4df52fd01b72\",\"sku\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f-LK-M-OLIVE\",\"title\":\"M / Olive\",\"attributes\":{\"size\": \"M\", \"color\": \"Olive\"},\"cost_price\":12,\"selling_price\":25,\"currency\":\"USD\",\"is_active\":true,\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_at\":\"2026-12-23T19:47:52.421623+00:00\",\"updated_at\":\"2026-12-23T19:47:52.421623+00:00\"}]"
     },
     {
       "stage": "Stage 4",
@@ -858,7 +858,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "[{\"id\":\"370893bb-ac08-48f7-b6e0-557aaa375868\",\"name\":\"astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd FB Clothing Page\"}]"
+      "detail": "[{\"id\":\"7a6b3542-d683-473c-ab84-ae7953faf8ba\",\"name\":\"astro_rls_test_3ebad124b5d043abad65aee9854cab3f FB Clothing Page\"}]"
     },
     {
       "stage": "Stage 4",
@@ -890,7 +890,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"94bbbbd3-176c-45e5-add9-bb2debd20e6b\""
+      "detail": "\"66c9c693-98ed-4fcb-a3ac-12de31c47e78\""
     },
     {
       "stage": "Stage 5",
@@ -906,7 +906,7 @@
       "expected": "Success",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "\"0889726b-2b43-4484-987e-8c591b30b15f\""
+      "detail": "\"52c36f26-3808-4032-b935-ebda15d18327\""
     },
     {
       "stage": "Stage 5",
@@ -914,7 +914,7 @@
       "expected": "Explicit denial",
       "actual": "HTTP 400, code=23514",
       "result": "PASS",
-      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Insufficient available stock for SKU astro_rls_test_436bd6735bc840e9bd1fc860257d2cdd-LK-M-OLIVE\"}"
+      "detail": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Insufficient available stock for SKU astro_rls_test_3ebad124b5d043abad65aee9854cab3f-LK-M-OLIVE\"}"
     },
     {
       "stage": "Stage 5",
@@ -922,7 +922,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"9e001c12-88a5-4f39-828d-90f699014f30\",\"company_id\":\"7f84c984-ec40-477f-b08a-7f629ab5b92d\",\"location_id\":null,\"sales_channel_id\":\"370893bb-ac08-48f7-b6e0-557aaa375868\",\"category\":\"Marketing / Ads\",\"description\":\"FB Boost\",\"amount\":15,\"currency\":\"USD\",\"incurred_on\":\"2026-12-23\",\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_by\":null,\"created_at\":\"2026-12-23T19:20:57.599605+00:00\",\"updated_at\":\"2026-12-23T19:20:57.599605+00:00\"}]"
+      "detail": "[{\"id\":\"6a2b0540-4006-425c-828f-56db915a0d07\",\"company_id\":\"a667574c-af1b-4a4a-afd6-cd7dc08f9854\",\"location_id\":null,\"sales_channel_id\":\"7a6b3542-d683-473c-ab84-ae7953faf8ba\",\"category\":\"Marketing / Ads\",\"description\":\"FB Boost\",\"amount\":15,\"currency\":\"USD\",\"incurred_on\":\"2026-12-23\",\"data_origin\":\"native\",\"external_id\":null,\"sync_status\":\"none\",\"last_synced_at\":null,\"created_by\":null,\"created_at\":\"2026-12-23T19:47:54.497816+00:00\",\"updated_at\":\"2026-12-23T19:47:54.497816+00:00\"}]"
     },
     {
       "stage": "Stage 5",
@@ -970,7 +970,7 @@
       "expected": "Success",
       "actual": "HTTP 201",
       "result": "PASS",
-      "detail": "[{\"id\":\"8361f7d6-619c-4c10-9d71-1d303928d64f\"}]"
+      "detail": "[{\"id\":\"528e343d-9264-4ead-bb3b-b6560a2116be\"}]"
     },
     {
       "stage": "Stage 7",
@@ -986,7 +986,7 @@
       "expected": "imported=1, skipped=1",
       "actual": "HTTP 200",
       "result": "PASS",
-      "detail": "{\"errors\": [], \"failed\": 0, \"run_id\": \"dce6aac5-339b-4b21-8e18-b1262e63a57f\", \"skipped\": 1, \"imported\": 1, \"received\": 2}"
+      "detail": "{\"errors\": [], \"failed\": 0, \"run_id\": \"b9190852-7a20-40f0-84e1-0824f9898f28\", \"skipped\": 1, \"imported\": 1, \"received\": 2}"
     },
     {
       "stage": "Stage 7",

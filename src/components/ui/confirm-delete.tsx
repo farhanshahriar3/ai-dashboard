@@ -4,16 +4,24 @@ import React, { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Asks once more, in place, before deleting. */
-export function ConfirmDelete({ question, onConfirm }: { question: string; onConfirm: () => Promise<void> }) {
+/** Asks once more, in place, before something that cannot easily be undone. */
+export function ConfirmDelete({
+  question,
+  onConfirm,
+  label = "Delete",
+}: {
+  question: string;
+  onConfirm: () => Promise<void>;
+  label?: string;
+}) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
 
   if (!asking) {
     return (
       <Button type="button" variant="ghost" onClick={() => setAsking(true)}>
-        <Trash2 className="w-4 h-4" />
-        Delete
+        {label !== "Make Owner" && <Trash2 className="w-4 h-4" />}
+        {label}
       </Button>
     );
   }
@@ -32,10 +40,10 @@ export function ConfirmDelete({ question, onConfirm }: { question: string; onCon
           setAsking(false);
         }}
       >
-        Delete
+        {label}
       </Button>
       <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setAsking(false)}>
-        Keep
+        Cancel
       </Button>
     </div>
   );

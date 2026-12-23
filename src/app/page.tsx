@@ -31,6 +31,7 @@ import { IntegrationsView } from "@/components/views/integrations-view";
 import { ProjectFormModal } from "@/components/modals/project-form-modal";
 import { ProjectDetailsModal } from "@/components/modals/project-details-modal";
 import { TaskFormModal } from "@/components/modals/task-form-modal";
+import { InvitationsModal } from "@/components/modals/invitations-modal";
 import { DownloadAppModal } from "@/components/modals/download-app-modal";
 import { AuthModal } from "@/components/modals/auth-modal";
 import { OnboardingModal } from "@/components/modals/onboarding-modal";
@@ -133,6 +134,7 @@ export default function DashboardPage() {
       <ProjectFormModal />
       <ProjectDetailsModal />
       <TaskFormModal />
+      <InvitationsModal />
       <DownloadAppModal />
       <AuthModal />
       <OnboardingModal />

@@ -1,6 +1,6 @@
 # ASTRO sign-in and onboarding test report
 
-- Generated: 2026-12-23T19:20:53.196Z
+- Generated: 2026-12-23T19:49:19.849Z
 - Results: 44 PASS, 0 FAIL
 - Stopped early: no
 - Cleanup: PASS
