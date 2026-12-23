@@ -242,11 +242,15 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       const supabase = getSafeSupabase();
       if (!supabase) return;
 
-      const [{ data: profile }, { data: memberships }] = await Promise.all([
+      const [{ data: profile }, { data: memberships, error: membershipsError }] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
         supabase
           .from("company_members")
-          .select("*, company:companies(*)")
+          // Name the columns: settings and created_by are not readable by members,
+          // and asking for them makes the database refuse the whole request.
+          .select(
+            "*, company:companies(id, name, slug, industry, business_size, country, default_currency, timezone, created_at, updated_at)"
+          )
           .eq("user_id", userId)
           .eq("status", "active")
           .order("created_at", { ascending: true }),
@@ -275,6 +279,12 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         avatarUrl: profile?.avatar_url || prev.avatarUrl,
         initials,
       }));
+
+      if (membershipsError) {
+        // A failed request is not "no companies", so do not open onboarding.
+        console.error("Could not load companies:", membershipsError.message);
+        return;
+      }
 
       const rawMemberships = (memberships || []) as Array<
         CompanyMemberRow & { company: CompanyRow | null }
