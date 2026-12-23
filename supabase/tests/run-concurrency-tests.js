@@ -1127,6 +1127,72 @@ async function main() {
         };
       },
     });
+
+    // Concurrency test for Phase 4: Concurrent order stock reservation
+    const stockSetupRows = dbAdmin(`
+      WITH prod AS (
+        INSERT INTO public.products (company_id, name)
+        VALUES (${companyId}, ${sqlLiteral(`${runId} Concurrent Tee`)})
+        RETURNING id
+      ),
+      var AS (
+        INSERT INTO public.product_variants (company_id, product_id, sku, title, selling_price)
+        SELECT ${companyId}, prod.id, ${sqlLiteral(`${runId}-CONC-TEE`)}, 'L / Black', 20
+        FROM prod
+        RETURNING id
+      )
+      INSERT INTO public.inventory_balances (company_id, variant_id, location_id, on_hand, reserved)
+      SELECT ${companyId}, var.id, NULL, 1, 0
+      FROM var
+      RETURNING variant_id;
+    `);
+    const concVariantId = stockSetupRows[0] && stockSetupRows[0].variant_id;
+
+    await runLockedRace({
+      name: "Order creation overlaps competing stock reservation on last unit",
+      queryPattern: "create_order_with_items",
+      lockSql: `
+        UPDATE public.inventory_balances
+        SET reserved = reserved + 1
+        WHERE company_id = ${companyId}
+          AND variant_id = ${sqlLiteral(concVariantId)}
+          AND location_id IS NULL;
+      `,
+      resolutionSql: "",
+      request: () => restRequest(
+        status,
+        apiKey,
+        state.users.a_owner.token,
+        "POST",
+        "/rest/v1/rpc/create_order_with_items",
+        {
+          p_company_id: state.company.a,
+          p_location_id: null,
+          p_items: [{ variant_id: concVariantId, quantity: 1 }],
+        }
+      ),
+      verify: (response) => {
+        const rows = dbQuery(`
+          SELECT on_hand, reserved
+          FROM public.inventory_balances
+          WHERE company_id = ${companyId}
+            AND variant_id = ${sqlLiteral(concVariantId)}
+            AND location_id IS NULL;
+        `);
+        const bal = rows[0] || {};
+        const passed = response.status === 400 &&
+          response.json &&
+          response.json.code === "23514" &&
+          Number(bal.on_hand) === 1 &&
+          Number(bal.reserved) === 1;
+        return {
+          passed,
+          expected: "competing reservation denies second order with 23514 and prevents oversell",
+          actual: `HTTP ${response.status}; on_hand=${bal.on_hand}; reserved=${bal.reserved}`,
+          sqlstate: response.json && response.json.code,
+        };
+      },
+    });
   } catch (error) {
     console.error(`Concurrency suite setup/execution error: ${error.message}`);
     results.push({

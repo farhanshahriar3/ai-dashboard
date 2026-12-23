@@ -22,6 +22,8 @@ import { ProfileView } from "@/components/views/profile-view";
 import { AnalyticsView } from "@/components/views/analytics-view";
 import { TeamView } from "@/components/views/team-view";
 import { CatalogView } from "@/components/views/catalog-view";
+import { OrdersView } from "@/components/views/orders-view";
+import { FinanceView } from "@/components/views/finance-view";
 
 import { NewProjectModal } from "@/components/modals/new-project-modal";
 import { NewTaskModal } from "@/components/modals/new-task-modal";
@@ -94,6 +96,8 @@ export default function DashboardPage() {
 
           {activeTab === "Profile" && <ProfileView />}
           {activeTab === "Catalog" && <CatalogView />}
+          {activeTab === "Orders" && <OrdersView />}
+          {activeTab === "Finance" && <FinanceView />}
           {activeTab === "Calendar" && <CalendarView />}
           {activeTab === "Projects" && <ProjectsView />}
           {activeTab === "Tasks" && <TasksView />}

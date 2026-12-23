@@ -36,6 +36,44 @@ export type DataOrigin = "native" | "imported" | "synced";
 
 export type SyncStatus = "none" | "synced" | "pending_push" | "conflict" | "error";
 
+export type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "packed"
+  | "shipped"
+  | "delivered"
+  | "cancelled"
+  | "returned";
+
+export type PaymentStatus = "unpaid" | "partial" | "paid" | "refunded";
+
+export type PaymentMethod =
+  | "cod"
+  | "cash"
+  | "card"
+  | "bank_transfer"
+  | "mobile_wallet"
+  | "other";
+
+export type ShipmentStatus =
+  | "pending"
+  | "picked_up"
+  | "in_transit"
+  | "delivered"
+  | "returned"
+  | "failed";
+
+export type InventoryMovementType =
+  | "initial"
+  | "purchase"
+  | "sale"
+  | "reservation"
+  | "release"
+  | "adjustment"
+  | "transfer_in"
+  | "transfer_out"
+  | "return_restock";
+
 export type OperatingModel = "online_only" | "physical_retail" | "hybrid" | "enterprise";
 
 export interface CompanySettings {
@@ -55,6 +93,83 @@ export interface ProfileRow {
   updated_at: string;
 }
 
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface CompanyRow {
   id: string;
   name: string;
@@ -66,6 +181,83 @@ export interface CompanyRow {
   timezone: string;
   settings?: CompanySettings;
   created_by?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
 }
@@ -82,6 +274,83 @@ export interface CompanyMemberRow {
   updated_at: string;
 }
 
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface CompanyMemberPermissionRow {
   id: string;
   company_id: string;
@@ -91,6 +360,83 @@ export interface CompanyMemberPermissionRow {
   can_write: boolean;
   can_delete: boolean;
   can_approve: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
 }
@@ -110,6 +456,83 @@ export interface LocationRow {
   contact_phone: string | null;
   is_active: boolean;
   created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
 }
@@ -140,6 +563,83 @@ export interface ProjectRow {
   updated_at: string;
 }
 
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface ProjectMemberRow {
   id: string;
   company_id: string;
@@ -165,6 +665,83 @@ export interface SalesChannelRow {
   updated_at: string;
 }
 
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface CategoryRow {
   id: string;
   company_id: string;
@@ -176,6 +753,83 @@ export interface CategoryRow {
   external_id: string | null;
   sync_status: SyncStatus;
   last_synced_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
 }
@@ -198,6 +852,83 @@ export interface ProductRow {
   updated_at: string;
 }
 
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface ProductVariantRow {
   id: string;
   company_id: string;
@@ -213,6 +944,83 @@ export interface ProductVariantRow {
   external_id: string | null;
   sync_status: SyncStatus;
   last_synced_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerRow {
+  id: string;
+  company_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  city: string | null;
+  notes: string | null;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  customer_id: string | null;
+  order_number: string;
+  status: OrderStatus;
+  payment_status: PaymentStatus;
+  payment_method: PaymentMethod;
+  subtotal: number;
+  discount_amount: number;
+  delivery_charge: number;
+  total_amount: number;
+  currency: string;
+  notes: string | null;
+  ordered_at: string;
+  data_origin: DataOrigin;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryBalanceRow {
+  id: string;
+  company_id: string;
+  variant_id: string;
+  location_id: string | null;
+  on_hand: number;
+  reserved: number;
+  low_stock_threshold: number;
+  updated_at: string;
+}
+
+export interface ShipmentRow {
+  id: string;
+  company_id: string;
+  order_id: string;
+  courier_name: string;
+  tracking_number: string | null;
+  status: ShipmentStatus;
+  cod_amount: number;
+  delivery_fee: number;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExpenseRow {
+  id: string;
+  company_id: string;
+  location_id: string | null;
+  sales_channel_id: string | null;
+  category: string;
+  description: string | null;
+  amount: number;
+  currency: string;
+  incurred_on: string;
+  data_origin: DataOrigin;
   created_at: string;
   updated_at: string;
 }

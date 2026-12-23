@@ -38,6 +38,54 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
+      DELETE FROM public.expenses
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.payments
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.shipments
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.inventory_movements
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.inventory_balances
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.order_items
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.orders
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.customers
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
       DELETE FROM public.product_variants
       WHERE company_id IN (
         SELECT id FROM public.companies
@@ -99,6 +147,15 @@ async function cleanupFixtures(state) {
       (SELECT count(*) FROM public.company_members WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS company_members,
+      (SELECT count(*) FROM public.orders WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS orders,
+      (SELECT count(*) FROM public.inventory_balances WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS inventory_balances,
+      (SELECT count(*) FROM public.expenses WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS expenses,
       (SELECT count(*) FROM public.sales_channels WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS sales_channels,
@@ -130,6 +187,9 @@ async function cleanupFixtures(state) {
     Number(row.projects || 0) === 0 &&
     Number(row.company_members || 0) === 0 &&
     Number(row.sales_channels || 0) === 0 &&
+    Number(row.orders || 0) === 0 &&
+    Number(row.inventory_balances || 0) === 0 &&
+    Number(row.expenses || 0) === 0 &&
     Number(row.products || 0) === 0 &&
     Number(row.product_variants || 0) === 0 &&
     Number(row.company_member_permissions || 0) === 0 &&

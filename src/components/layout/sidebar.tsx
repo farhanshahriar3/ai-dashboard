@@ -19,6 +19,8 @@ import {
   User,
   LogIn,
   Package,
+  ShoppingBag,
+  Wallet,
 } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { useToast } from "@/context/toast-context";
@@ -52,6 +54,8 @@ export function Sidebar() {
   const navItems: NavItem[] = [
     { id: "Dashboard", label: "Dashboard", icon: LayoutDashboard, category: "menu" },
     { id: "Catalog", label: "Catalog", icon: Package, category: "menu" },
+    { id: "Orders", label: "Orders", icon: ShoppingBag, category: "menu" },
+    { id: "Finance", label: "Finance", icon: Wallet, category: "menu" },
     { id: "Tasks", label: "Tasks", icon: CheckSquare, badge: `${activeTaskCount > 0 ? activeTaskCount : "12"}+`, category: "menu" },
     { id: "Calendar", label: "Calendar", icon: Calendar, category: "menu" },
     { id: "Projects", label: "Projects", icon: FolderClosed, category: "menu" },

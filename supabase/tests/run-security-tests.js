@@ -100,13 +100,15 @@ async function main() {
         AND c.relname IN (
           'profiles','companies','company_members','company_member_permissions',
           'locations','location_members','projects','project_members',
-          'sales_channels','categories','products','product_variants'
+          'sales_channels','categories','products','product_variants',
+          'customers','orders','order_items','inventory_balances',
+          'inventory_movements','shipments','payments','expenses'
         )
       ORDER BY c.relname;
     `);
     staticChecks.push({
-      name: "RLS enabled on twelve tables",
-      passed: rls.length === 12 && rls.every((row) => row.rls_enabled),
+      name: "RLS enabled on twenty tables",
+      passed: rls.length === 20 && rls.every((row) => row.rls_enabled),
       detail: rls.map((row) => `${row.table_name}:${row.rls_enabled}`).join(", "),
     });
 
@@ -1344,6 +1346,102 @@ async function main() {
     );
     add("Stage 4", "Owner cannot directly modify imported external product", "Trigger denial",
       describeHttp(ownerMutatesImported), isDenied(ownerMutatesImported), ownerMutatesImported.text);
+
+    // Stage 5: Phase 4 Orders, Inventory, Shipments & Finance
+    const createdVariantId = ownerCreatesVariant.json && ownerCreatesVariant.json[0] && ownerCreatesVariant.json[0].id;
+    const createdChannelId = ownerCreatesChannel.json && ownerCreatesChannel.json[0] && ownerCreatesChannel.json[0].id;
+
+    const ownerAdjustsStock = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/rpc/adjust_inventory_stock",
+      {
+        p_company_id: state.company.a,
+        p_variant_id: createdVariantId,
+        p_location_id: null,
+        p_delta: 5,
+        p_movement_type: "initial",
+        p_notes: "Initial virtual stock",
+      }
+    );
+    add("Stage 5", "Owner sets initial virtual stock (location_id NULL)", "Success",
+      describeHttp(ownerAdjustsStock), isSuccess(ownerAdjustsStock), ownerAdjustsStock.text);
+
+    // a_employee has orders read+write (from Stage 3), but is location_scoped.
+    // Creating an unlocated order must be denied for location_scoped employee.
+    const scopedEmployeeUnlocatedOrder = await restRequest(
+      status, apiKey, state.users.a_employee.token, "POST",
+      "/rest/v1/rpc/create_order_with_items",
+      {
+        p_company_id: state.company.a,
+        p_sales_channel_id: createdChannelId,
+        p_location_id: null,
+        p_payment_method: "cod",
+        p_items: [{ variant_id: createdVariantId, quantity: 1 }],
+      }
+    );
+    add("Stage 5", "Location-scoped employee cannot create unlocated order", "Explicit denial",
+      describeHttp(scopedEmployeeUnlocatedOrder), isDenied(scopedEmployeeUnlocatedOrder),
+      scopedEmployeeUnlocatedOrder.text);
+
+    // Promote a_employee to company_wide; now they can log unlocated Messenger orders!
+    dbAdmin(`
+      UPDATE public.company_members
+      SET access_scope = 'company_wide'
+      WHERE company_id = ${escapeSql(state.company.a)}
+        AND user_id = ${escapeSql(state.users.a_employee.id)};
+    `);
+
+    const cwEmployeeOrder = await restRequest(
+      status, apiKey, state.users.a_employee.token, "POST",
+      "/rest/v1/rpc/create_order_with_items",
+      {
+        p_company_id: state.company.a,
+        p_sales_channel_id: createdChannelId,
+        p_location_id: null,
+        p_payment_method: "cod",
+        p_delivery_charge: 5,
+        p_items: [{ variant_id: createdVariantId, quantity: 2 }],
+      }
+    );
+    add("Stage 5", "Company-wide employee creates online order & reserves stock", "Success",
+      describeHttp(cwEmployeeOrder), isSuccess(cwEmployeeOrder), cwEmployeeOrder.text);
+
+    const overOrder = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/rpc/create_order_with_items",
+      {
+        p_company_id: state.company.a,
+        p_location_id: null,
+        p_items: [{ variant_id: createdVariantId, quantity: 10 }],
+      }
+    );
+    add("Stage 5", "Order exceeding available virtual stock is rejected", "Explicit denial",
+      describeHttp(overOrder), isDenied(overOrder), overOrder.text);
+
+    const accountantLogsExpense = await restRequest(
+      status, apiKey, state.users.a_accountant.token, "POST",
+      "/rest/v1/expenses",
+      {
+        company_id: state.company.a,
+        sales_channel_id: createdChannelId,
+        category: "Marketing / Ads",
+        description: "FB Boost",
+        amount: 15,
+        currency: "USD",
+      },
+      "return=representation"
+    );
+    add("Stage 5", "Accountant records channel expense without location", "Success",
+      describeHttp(accountantLogsExpense), isSuccess(accountantLogsExpense),
+      accountantLogsExpense.text);
+
+    const ungrantedReadsExpenses = await restRequest(
+      status, apiKey, state.users.a_employee_ungranted.token, "GET",
+      `/rest/v1/expenses?company_id=eq.${state.company.a}&select=id`
+    );
+    add("Stage 5", "Employee without finance permission cannot read expenses", "Empty result",
+      describeHttp(ungrantedReadsExpenses), isEmptyRows(ungrantedReadsExpenses),
+      ungrantedReadsExpenses.text);
 
   } catch (error) {
     setupError = error instanceof Error ? error.message : String(error);
