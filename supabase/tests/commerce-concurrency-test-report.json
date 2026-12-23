@@ -1,0 +1,136 @@
+{
+  "runId": "astro_rls_test_51b35746e95d4750b1be3a566329776a",
+  "generatedAt": "2026-12-23T17:58:42.894Z",
+  "totals": {
+    "pass": 9,
+    "fail": 0
+  },
+  "cleanup": {
+    "success": true,
+    "remaining": []
+  },
+  "results": [
+    {
+      "name": "Permission revocation overlaps a write",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 403; revocation wins and nothing is stored",
+      "actual": "waiters=[{\"pid\":345,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[403],\"requestPattern\":\"customers\",\"query\":\"WITH pgrst_source AS (INSERT INTO \\\"public\\\".\\\"customers\\\"(\\\"company_id\\\", \\\"full_name\\\") SELECT \\\"pgrst_body\\\".\\\"company_id\\\", \\\"pgrst_body\\\".\\\"full_name\\\" FROM (SELECT $1 AS json_data) pgrst_pay\"}]; HTTP 403; rows=0",
+      "detail": {
+        "httpStatus": 403,
+        "sqlstate": "42501",
+        "message": "new row violates row-level security policy for table \"customers\"",
+        "waitEvidence": [
+          {
+            "pid": 345,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              403
+            ],
+            "requestPattern": "customers",
+            "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"customers\"(\"company_id\", \"full_name\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"full_name\" FROM (SELECT $1 AS json_data) pgrst_pay"
+          }
+        ],
+        "holderPid": 403,
+        "lockRelationship": "PostgREST waiter(s) 345; holder PID 403"
+      },
+      "sqlstate": "42501",
+      "holderPid": 403,
+      "waitEvidence": [
+        {
+          "pid": 345,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            403
+          ],
+          "requestPattern": "customers",
+          "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"customers\"(\"company_id\", \"full_name\") SELECT \"pgrst_body\".\"company_id\", \"pgrst_body\".\"full_name\" FROM (SELECT $1 AS json_data) pgrst_pay"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 345; holder PID 403"
+    },
+    {
+      "name": "Location deactivation overlaps order creation",
+      "result": "PASS",
+      "expected": "request-specific lock wait on holder 463; deactivation wins and no order is stored",
+      "actual": "waiters=[{\"pid\":426,\"applicationName\":\"PostgREST 16.7\",\"waitEvent\":\"transactionid\",\"blockers\":[463],\"requestPattern\":\"create_order_with_items\",\"query\":\"WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \\\"p_company_id\\\", \\\"p_location_id\\\", \\\"p_items\\\" FROM json_to_record(pgr\"}]; HTTP 403; orders=0",
+      "detail": {
+        "httpStatus": 403,
+        "sqlstate": "42501",
+        "message": "Access to this location scope is denied",
+        "waitEvidence": [
+          {
+            "pid": 426,
+            "applicationName": "PostgREST 16.7",
+            "waitEvent": "transactionid",
+            "blockers": [
+              463
+            ],
+            "requestPattern": "create_order_with_items",
+            "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_company_id\", \"p_location_id\", \"p_items\" FROM json_to_record(pgr"
+          }
+        ],
+        "holderPid": 463,
+        "lockRelationship": "PostgREST waiter(s) 426; holder PID 463"
+      },
+      "sqlstate": "42501",
+      "holderPid": 463,
+      "waitEvidence": [
+        {
+          "pid": 426,
+          "applicationName": "PostgREST 16.7",
+          "waitEvent": "transactionid",
+          "blockers": [
+            463
+          ],
+          "requestPattern": "create_order_with_items",
+          "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_company_id\", \"p_location_id\", \"p_items\" FROM json_to_record(pgr"
+        }
+      ],
+      "lockRelationship": "PostgREST waiter(s) 426; holder PID 463"
+    },
+    {
+      "name": "Two simultaneous orders for the last unit",
+      "result": "PASS",
+      "expected": "one order succeeds, one gets 23514, nothing is oversold",
+      "actual": "waiters=1; HTTP 200, 400/23514; stock=1/1"
+    },
+    {
+      "name": "Two simultaneous stock adjustments",
+      "result": "PASS",
+      "expected": "only one removal fits, stock stays at 2",
+      "actual": "waiters=1; HTTP 200, 400/23514; stock=2/0"
+    },
+    {
+      "name": "The same order cancelled twice at once",
+      "result": "PASS",
+      "expected": "its reservation is released exactly once",
+      "actual": "waiters=1; HTTP 200, 200; stock=5/1"
+    },
+    {
+      "name": "Shipping overlaps cancelling the same order",
+      "result": "PASS",
+      "expected": "one wins, the other gets 23514, and stock matches the winner",
+      "actual": "waiters=1; HTTP 400/23514, 200; final=cancelled; stock=5/0"
+    },
+    {
+      "name": "The same order returned twice at once",
+      "result": "PASS",
+      "expected": "stock is not restored automatically, so it cannot be restored twice",
+      "actual": "waiters=1; HTTP 200, 200; stock=3/0"
+    },
+    {
+      "name": "The same import submitted twice at once",
+      "result": "PASS",
+      "expected": "both finish, one imports and one skips, one order exists",
+      "actual": "waiters=1; HTTP 200, 200; orders=1"
+    },
+    {
+      "name": "Duplicate webhook delivery at the database",
+      "result": "PASS",
+      "expected": "the second copy of an event is ignored",
+      "actual": "one event stored"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ const path = require("node:path");
 const {
   dbAdmin,
   dbQuery,
+  dbScript,
   getStatus,
   makeRunId,
   restRequest,
@@ -67,14 +68,13 @@ async function main() {
     const status = getStatus();
     const apiKey = status.ANON_KEY;
 
+    const migrationFiles = fs.readdirSync(path.join(__dirname, "..", "migrations"))
+      .filter((file) => /^\d+_.+\.sql$/.test(file))
+      .map((file) => file.split("_")[0])
+      .sort();
     const migrations = dbQuery(`
       SELECT version, name
       FROM supabase_migrations.schema_migrations
-      WHERE version IN (
-        '20261213230000',
-        '20261213231000',
-        '20261213232000'
-      )
       ORDER BY version;
     `);
     staticChecks.push({
@@ -83,11 +83,9 @@ async function main() {
       detail: "127.0.0.1:54322",
     });
     staticChecks.push({
-      name: "Three migration records",
-      passed: migrations.length === 3,
-      detail: migrations.length === 3
-        ? migrations.map((row) => row.version).join(", ")
-        : `Only ${migrations.length} migration records found`,
+      name: "Every migration file is applied, in order, with no extras",
+      passed: JSON.stringify(migrations.map((row) => row.version)) === JSON.stringify(migrationFiles),
+      detail: `${migrations.length} applied, ${migrationFiles.length} files`,
     });
 
     const rls = dbQuery(`
@@ -441,11 +439,8 @@ async function main() {
 
     if (isSuccess(response) && typeof response.json === "string") {
       const unauthorizedCompanyId = response.json;
-      dbAdmin(`
-        DO $cleanup_rpc$
-        BEGIN
-          ALTER TABLE public.company_members
-            DISABLE TRIGGER company_members_protect_last_owner;
+      dbScript(`
+          SET LOCAL session_replication_role = 'replica';
 
           DELETE FROM public.project_members
           WHERE company_id = ${escapeSql(unauthorizedCompanyId)};
@@ -459,15 +454,6 @@ async function main() {
           WHERE company_id = ${escapeSql(unauthorizedCompanyId)};
           DELETE FROM public.companies
           WHERE id = ${escapeSql(unauthorizedCompanyId)};
-
-          ALTER TABLE public.company_members
-            ENABLE TRIGGER company_members_protect_last_owner;
-        EXCEPTION WHEN OTHERS THEN
-          ALTER TABLE public.company_members
-            ENABLE TRIGGER company_members_protect_last_owner;
-          RAISE;
-        END
-        $cleanup_rpc$;
       `);
     }
 
@@ -1507,7 +1493,8 @@ async function main() {
     // Stage 7: Phase 6 External Integrations & Idempotent Sync
     const ownerCreatesConn = await restRequest(
       status, apiKey, state.users.a_owner.token, "POST",
-      "/rest/v1/integration_connections",
+      // Name the returned column: vault_secret_id is deliberately unreadable.
+      "/rest/v1/integration_connections?select=id",
       {
         company_id: state.company.a,
         sales_channel_id: createdChannelId,
