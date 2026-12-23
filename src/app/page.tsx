@@ -37,7 +37,15 @@ import { CommandPalette } from "@/components/ui/command-palette";
 import { useDashboard } from "@/context/dashboard-context";
 
 export default function DashboardPage() {
-  const { activeTab } = useDashboard();
+  const { activeTab, activeCompany, isAuthLoading } = useDashboard();
+
+  if (isAuthLoading) {
+    return (
+      <div role="status" className="min-h-screen flex items-center justify-center text-sm text-neutral-500">
+        Loading your workspace…
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F5F7F6] dark:bg-[#0B110E] text-neutral-900 dark:text-neutral-100 flex transition-colors duration-200">
@@ -53,7 +61,12 @@ export default function DashboardPage() {
         <TopHeader />
 
         {/* Dashboard Main Workspace */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto space-y-6">
+        {/* The key rebuilds every view when the business changes, so nothing
+            loaded for the previous one can stay on screen or arrive late. */}
+        <main
+          key={activeCompany?.company.id || "no-company"}
+          className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto space-y-6"
+        >
           {activeTab === "Dashboard" && (
             <div className="space-y-6 animate-fade-in">
               {/* Dashboard Greeting Header with CTA Buttons */}

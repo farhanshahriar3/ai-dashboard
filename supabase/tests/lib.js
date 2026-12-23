@@ -136,15 +136,16 @@ async function createAuthUser(status, apiKey, email, password) {
   const result = await authRequest(
     status,
     "POST",
-    "/auth/v1/signup",
-    apiKey,
-    null,
-    { email, password }
+    // Sign-up now needs a confirmed email, so create confirmed users directly.
+    "/auth/v1/admin/users",
+    status.SERVICE_ROLE_KEY,
+    status.SERVICE_ROLE_KEY,
+    { email, password, email_confirm: true }
   );
   if (result.status < 200 || result.status >= 300) {
     throw new Error(`Could not create isolated local Auth user (${result.status})`);
   }
-  const userId = result.json && result.json.user && result.json.user.id;
+  const userId = result.json && result.json.id;
   if (!userId) {
     throw new Error("Local Auth signup did not return a user id");
   }

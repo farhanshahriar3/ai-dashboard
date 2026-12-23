@@ -105,6 +105,11 @@ export interface ProfileRow {
   avatar_url: string | null;
   phone: string | null;
   job_title: string | null;
+  bio: string | null;
+  department: string | null;
+  location: string | null;
+  timezone: string | null;
+  avatar_theme: string | null;
   created_at: string;
   updated_at: string;
 }

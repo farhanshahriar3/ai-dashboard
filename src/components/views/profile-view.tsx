@@ -20,13 +20,16 @@ import {
   Zap,
 } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
+import { PasswordInput } from "@/components/auth/password-input";
+import { AVATAR_THEMES } from "@/lib/avatar-themes";
+import { passwordProblem } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { useToast } from "@/context/toast-context";
 import { formatHoursMins } from "@/lib/utils";
 
 export function ProfileView() {
-  const { currentUser, updateProfile, timerState, completedProjectsCount } = useDashboard();
+  const { currentUser, updateProfile, changePassword, timerState, completedProjectsCount } = useDashboard();
   const { showToast } = useToast();
 
   const [activeTab, setActiveTab] = useState<"general" | "security" | "notifications">("general");
@@ -34,9 +37,7 @@ export function ProfileView() {
   // Form State initialized from currentUser
   const [formData, setFormData] = useState({
     name: currentUser.name,
-    email: currentUser.email,
     title: currentUser.title,
-    role: currentUser.role,
     bio: currentUser.bio,
     phone: currentUser.phone,
     department: currentUser.department,
@@ -47,23 +48,39 @@ export function ProfileView() {
 
   const [isSaving, setIsSaving] = useState(false);
 
-  const avatarThemes = [
-    { label: "Warm Amber", value: "bg-gradient-to-tr from-amber-200 to-orange-200 text-amber-900 border border-amber-300" },
-    { label: "Emerald Luxury", value: "bg-gradient-to-tr from-emerald-200 to-teal-200 text-emerald-950 border border-emerald-300" },
-    { label: "Ocean Blue", value: "bg-gradient-to-tr from-blue-200 to-indigo-200 text-blue-950 border border-blue-300" },
-    { label: "Deep Violet", value: "bg-gradient-to-tr from-purple-200 to-pink-200 text-purple-950 border border-purple-300" },
-    { label: "Midnight Dark", value: "bg-[#0F4A38] text-white border border-emerald-600" },
-  ];
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
-
-    setTimeout(() => {
-      updateProfile(formData);
+    const { name, title, bio, phone, department, location, timezone, avatarBg } = formData;
+    const result = await updateProfile({ name, title, bio, phone, department, location, timezone, avatarBg });
+    setIsSaving(false);
+    if (result.ok) {
       showToast("Profile Updated", "Your ASTRO user profile has been saved successfully.");
-      setIsSaving(false);
-    }, 400);
+    } else {
+      showToast("Profile not saved", result.error, "error");
+    }
+  };
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const problem = passwordProblem(newPassword);
+    if (problem) {
+      showToast("Password not changed", problem, "error");
+      return;
+    }
+    setIsSaving(true);
+    const result = await changePassword(currentPassword, newPassword);
+    setIsSaving(false);
+    if (result.ok) {
+      setCurrentPassword("");
+      setNewPassword("");
+      showToast("Password Changed", "Use your new password next time you sign in.");
+    } else {
+      showToast("Password not changed", result.error, "error");
+    }
   };
 
   return (
@@ -222,9 +239,9 @@ export function ProfileView() {
                 </label>
                 <input
                   type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  readOnly
+                  title="Your sign-in email cannot be changed here."
+                  value={currentUser.email}
                   className="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
@@ -300,7 +317,7 @@ export function ProfileView() {
                 Avatar Gradient Theme
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                {avatarThemes.map((theme) => {
+                {AVATAR_THEMES.map((theme) => {
                   const isSelected = formData.avatarBg === theme.value;
                   return (
                     <button
@@ -352,40 +369,18 @@ export function ProfileView() {
               Account Security & Credentials
             </h3>
             <p className="text-xs text-neutral-400 mt-0.5">
-              Manage your master password and two-factor authentication.
+              Change the password you use to sign in.
             </p>
           </div>
 
-          <div className="space-y-4 max-w-md">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                Current Password
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••••••"
-                className="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                New Password
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••••••"
-                className="w-full px-4 py-2.5 rounded-2xl bg-neutral-50 dark:bg-[#192620] border border-neutral-200 dark:border-neutral-700 text-sm"
-              />
-            </div>
-
-            <Button
-              variant="secondary"
-              onClick={() => showToast("Security Updated", "Master password has been refreshed.")}
-            >
+          <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md">
+            <PasswordInput id="current-password" label="Current password" value={currentPassword} onChange={setCurrentPassword} autoComplete="current-password" />
+            <PasswordInput id="new-password" label="New password" value={newPassword} onChange={setNewPassword} autoComplete="new-password" />
+            <Button type="submit" variant="secondary" isLoading={isSaving}>
               <Lock className="w-4 h-4 mr-1.5" />
               Update Password
             </Button>
-          </div>
+          </form>
         </div>
       )}
 

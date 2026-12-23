@@ -1,6 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useToast } from "@/context/toast-context";
+import { AVATAR_THEMES, avatarThemeClass } from "@/lib/avatar-themes";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
   AppModule,
@@ -29,7 +31,6 @@ import {
   INITIAL_REMINDERS,
   INITIAL_ACTIVITIES,
   INITIAL_NOTIFICATIONS,
-  INITIAL_USER_PROFILE,
   INITIAL_CALENDAR_EVENTS,
   ANALYTICS_DATA_7D,
   ANALYTICS_DATA_30D,
@@ -41,6 +42,8 @@ export interface AuthActionResult {
   ok: boolean;
   error?: string;
   needsEmailConfirmation?: boolean;
+  /** Sign-in was refused because the email is not confirmed yet. */
+  emailNotConfirmed?: boolean;
 }
 
 export interface CompanyMembershipContext {
@@ -49,16 +52,43 @@ export interface CompanyMembershipContext {
   permissions: CompanyMemberPermissionRow[];
 }
 
+// Shown until the signed-in user's own profile has loaded.
+const EMPTY_USER_PROFILE: UserProfile = {
+  id: "",
+  name: "",
+  email: "",
+  role: "",
+  title: "",
+  avatarBg: avatarThemeClass(null),
+  initials: "",
+  bio: "",
+  phone: "",
+  department: "",
+  location: "",
+  timezone: "",
+  joinDate: "",
+  status: "online",
+  projectsCount: 0,
+  tasksCompleted: 0,
+};
+
+function initialsOf(name: string): string {
+  return name.split(" ").filter(Boolean).map((part) => part[0]).join("").toUpperCase().slice(0, 2) || "AU";
+}
+
 interface DashboardContextType {
   // User Profile & Authentication
   currentUser: UserProfile;
   isAuthenticated: boolean;
   isAuthLoading: boolean;
   supabaseUserId: string | null;
-  updateProfile: (updatedData: Partial<UserProfile>) => Promise<void>;
+  updateProfile: (updatedData: Partial<UserProfile>) => Promise<AuthActionResult>;
   login: (email: string, password: string, name?: string) => Promise<AuthActionResult>;
   signup: (name: string, email: string, password: string) => Promise<AuthActionResult>;
-  loginWithOAuth: (provider: "google" | "github") => Promise<AuthActionResult>;
+  loginWithOAuth: (provider: "google" | "github", nextPath?: string) => Promise<AuthActionResult>;
+  resendConfirmation: (email: string) => Promise<AuthActionResult>;
+  requestPasswordReset: (email: string) => Promise<AuthActionResult>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<AuthActionResult>;
   logout: () => Promise<void>;
   isAuthModalOpen: boolean;
   setIsAuthModalOpen: (open: boolean) => void;
@@ -149,7 +179,9 @@ const DashboardContext = createContext<DashboardContextType | undefined>(undefin
 
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
   // Authentication & User Profile State
-  const [currentUser, setCurrentUser] = useState<UserProfile>(INITIAL_USER_PROFILE);
+  const [currentUser, setCurrentUser] = useState<UserProfile>(EMPTY_USER_PROFILE);
+  const { showToast } = useToast();
+  const loadedUserId = useRef<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
   const [supabaseUserId, setSupabaseUserId] = useState<string | null>(null);
@@ -242,7 +274,11 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       const supabase = getSafeSupabase();
       if (!supabase) return;
 
-      const [{ data: profile }, { data: memberships, error: membershipsError }] = await Promise.all([
+      const [
+        { data: profile },
+        { data: memberships, error: membershipsError },
+        { data: permissions },
+      ] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
         supabase
           .from("company_members")
@@ -254,6 +290,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
           .eq("user_id", userId)
           .eq("status", "active")
           .order("created_at", { ascending: true }),
+        supabase.from("company_member_permissions").select("*").eq("user_id", userId),
       ]);
 
       const resolvedName =
@@ -261,28 +298,32 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         fallbackName ||
         (email ? email.split("@")[0].replace(/[._]/g, " ") : "ASTRO User");
 
-      const initials = resolvedName
-        .split(" ")
-        .filter(Boolean)
-        .map((n: string) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2) || "AU";
-
-      setCurrentUser((prev) => ({
-        ...prev,
+      setCurrentUser({
+        ...EMPTY_USER_PROFILE,
         id: userId,
         name: resolvedName,
-        email: email || prev.email,
-        phone: profile?.phone || prev.phone,
-        title: profile?.job_title || prev.title,
-        avatarUrl: profile?.avatar_url || prev.avatarUrl,
-        initials,
-      }));
+        email: email || "",
+        phone: profile?.phone || "",
+        title: profile?.job_title || "",
+        bio: profile?.bio || "",
+        department: profile?.department || "",
+        location: profile?.location || "",
+        timezone: profile?.timezone || "",
+        avatarUrl: profile?.avatar_url || undefined,
+        avatarBg: avatarThemeClass(profile?.avatar_theme),
+        initials: initialsOf(resolvedName),
+      });
+
+      // The name typed at sign-up, or sent by Google or GitHub, only reaches the
+      // profile once the user is signed in.
+      if (profile && !profile.full_name && fallbackName) {
+        await supabase.from("profiles").update({ full_name: fallbackName }).eq("id", userId);
+      }
 
       if (membershipsError) {
         // A failed request is not "no companies", so do not open onboarding.
         console.error("Could not load companies:", membershipsError.message);
+        showToast("Could not load your businesses", "Check your connection and refresh the page.", "error");
         return;
       }
 
@@ -294,22 +335,13 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         (m): m is CompanyMemberRow & { company: CompanyRow } => Boolean(m.company)
       );
 
-      const enriched: CompanyMembershipContext[] = await Promise.all(
-        validMemberships.map(async (m) => {
-          const { data: perms } = await supabase
-            .from("company_member_permissions")
-            .select("*")
-            .eq("company_id", m.company_id)
-            .eq("user_id", userId);
-
-          const { company, ...membership } = m;
-          return {
-            company,
-            membership,
-            permissions: (perms || []) as CompanyMemberPermissionRow[],
-          };
-        })
-      );
+      const enriched: CompanyMembershipContext[] = validMemberships.map(({ company, ...membership }) => ({
+        company,
+        membership,
+        permissions: ((permissions || []) as CompanyMemberPermissionRow[]).filter(
+          (permission) => permission.company_id === company.id
+        ),
+      }));
 
       setCompanies(enriched);
 
@@ -321,16 +353,12 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         const matched = enriched.find((c) => c.company.id === storedId);
         const chosenId = matched ? matched.company.id : enriched[0].company.id;
         setActiveCompanyIdState(chosenId);
-        setCurrentUser((prev) => ({
-          ...prev,
-          role: (matched || enriched[0]).membership.role,
-        }));
       } else {
         setActiveCompanyIdState(null);
         setIsOnboardingOpen(true);
       }
     },
-    [getSafeSupabase]
+    [getSafeSupabase, showToast]
   );
 
   const refreshCompanies = useCallback(async () => {
@@ -344,12 +372,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       if (typeof window !== "undefined") {
         window.localStorage.setItem("astro_active_company_id", companyId);
       }
-      const selected = companies.find((c) => c.company.id === companyId);
-      if (selected) {
-        setCurrentUser((prev) => ({ ...prev, role: selected.membership.role }));
-      }
     },
-    [companies]
+    []
   );
 
   // Hydrate Supabase Auth session & listen for auth changes
@@ -360,87 +384,79 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    let mounted = true;
+    // Fires once with the stored session, then on every sign-in, sign-out and
+    // token renewal, including those made in another tab.
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const user = session?.user;
+      const previousUserId = loadedUserId.current;
 
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
-        if (!mounted) return;
-        const sessionUser = data.session?.user;
-        if (sessionUser) {
-          setSupabaseUserId(sessionUser.id);
-          setIsAuthenticated(true);
-          loadUserWorkspace(
-            sessionUser.id,
-            sessionUser.email,
-            sessionUser.user_metadata?.full_name as string | undefined
-          ).finally(() => {
-            if (mounted) setIsAuthLoading(false);
-          });
-        } else {
-          setIsAuthenticated(false);
-          setSupabaseUserId(null);
-          setIsAuthLoading(false);
-        }
-      })
-      .catch(() => {
-        if (mounted) setIsAuthLoading(false);
-      });
-
-    const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!mounted) return;
-      const sessionUser = session?.user;
-      if (sessionUser) {
-        setSupabaseUserId(sessionUser.id);
-        setIsAuthenticated(true);
-        void loadUserWorkspace(
-          sessionUser.id,
-          sessionUser.email,
-          sessionUser.user_metadata?.full_name as string | undefined
-        );
-      } else {
-        setSupabaseUserId(null);
+      if (!user) {
+        loadedUserId.current = null;
         setIsAuthenticated(false);
+        setSupabaseUserId(null);
         setCompanies([]);
         setActiveCompanyIdState(null);
+        setIsAuthLoading(false);
+        // A full page load drops everything the last user had on screen.
+        if (previousUserId) window.location.replace("/login");
+        return;
       }
+
+      if (previousUserId === user.id) return;
+      if (previousUserId) {
+        window.location.replace("/");
+        return;
+      }
+
+      loadedUserId.current = user.id;
+      setSupabaseUserId(user.id);
+      setIsAuthenticated(true);
+      // Supabase holds a lock during this callback, so query after it returns.
+      setTimeout(() => {
+        void loadUserWorkspace(
+          user.id,
+          user.email,
+          (user.user_metadata?.full_name || user.user_metadata?.name) as string | undefined
+        ).finally(() => setIsAuthLoading(false));
+      }, 0);
     });
 
-    return () => {
-      mounted = false;
-      subscription.subscription.unsubscribe();
-    };
+    return () => data.subscription.unsubscribe();
   }, [getSafeSupabase, loadUserWorkspace]);
 
   // Update Profile Method (persists to public.profiles when authenticated)
   const updateProfile = useCallback(
-    async (updatedData: Partial<UserProfile>) => {
-      setCurrentUser((prev) => {
-        const next = { ...prev, ...updatedData };
-        if (updatedData.name) {
-          next.initials = updatedData.name
-            .split(" ")
-            .filter(Boolean)
-            .map((n) => n[0])
-            .join("")
-            .toUpperCase()
-            .slice(0, 2);
-        }
-        return next;
-      });
-
+    async (updatedData: Partial<UserProfile>): Promise<AuthActionResult> => {
       const supabase = getSafeSupabase();
-      if (supabase && supabaseUserId) {
-        await supabase
-          .from("profiles")
-          .update({
-            ...(updatedData.name !== undefined ? { full_name: updatedData.name } : {}),
-            ...(updatedData.phone !== undefined ? { phone: updatedData.phone } : {}),
-            ...(updatedData.title !== undefined ? { job_title: updatedData.title } : {}),
-            ...(updatedData.avatarUrl !== undefined ? { avatar_url: updatedData.avatarUrl } : {}),
-          })
-          .eq("id", supabaseUserId);
+      if (!supabase || !supabaseUserId) {
+        return { ok: false, error: "Sign in to update your profile." };
       }
+
+      const { name, phone, title, bio, department, location, timezone, avatarBg, avatarUrl } = updatedData;
+      const avatarTheme = AVATAR_THEMES.find((theme) => theme.value === avatarBg)?.key;
+      // Undefined fields are left out of the request, so they stay unchanged.
+      const { error } = await supabase
+        .from("profiles")
+        .update({
+          full_name: name,
+          phone,
+          job_title: title,
+          bio,
+          department,
+          location,
+          timezone,
+          avatar_theme: avatarTheme,
+          avatar_url: avatarUrl,
+        })
+        .eq("id", supabaseUserId);
+      if (error) return { ok: false, error: error.message };
+
+      setCurrentUser((prev) => ({
+        ...prev,
+        ...updatedData,
+        initials: name ? initialsOf(name) : prev.initials,
+      }));
+      return { ok: true };
     },
     [getSafeSupabase, supabaseUserId]
   );
@@ -454,7 +470,11 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       }
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
-        return { ok: false, error: error.message };
+        return {
+          ok: false,
+          error: error.message,
+          emailNotConfirmed: error.code === "email_not_confirmed",
+        };
       }
       return { ok: true };
     },
@@ -470,25 +490,21 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { full_name: name } },
+        options: {
+          data: { full_name: name },
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        },
       });
       if (error) {
         return { ok: false, error: error.message };
       }
-      if (data.session && data.user) {
-        await supabase
-          .from("profiles")
-          .update({ full_name: name })
-          .eq("id", data.user.id);
-        return { ok: true };
-      }
-      return { ok: true, needsEmailConfirmation: true };
+      return { ok: true, needsEmailConfirmation: !data.session };
     },
     [getSafeSupabase]
   );
 
   const loginWithOAuth = useCallback(
-    async (provider: "google" | "github"): Promise<AuthActionResult> => {
+    async (provider: "google" | "github", nextPath = "/"): Promise<AuthActionResult> => {
       const supabase = getSafeSupabase();
       if (!supabase) {
         return { ok: false, error: "Supabase client is not configured." };
@@ -496,7 +512,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
+          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
         },
       });
       if (error) {
@@ -507,17 +523,64 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     [getSafeSupabase]
   );
 
+  const resendConfirmation = useCallback(
+    async (email: string): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) return { ok: false, error: "Supabase client is not configured." };
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email,
+        // Supabase does not add a sign-in code to resent emails. The link still
+        // confirms the address, and the user then signs in with the password.
+        options: { emailRedirectTo: `${window.location.origin}/login?confirmed=1` },
+      });
+      return error ? { ok: false, error: error.message } : { ok: true };
+    },
+    [getSafeSupabase]
+  );
+
+  const requestPasswordReset = useCallback(
+    async (email: string): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) return { ok: false, error: "Supabase client is not configured." };
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+      });
+      return error ? { ok: false, error: error.message } : { ok: true };
+    },
+    [getSafeSupabase]
+  );
+
+  const changePassword = useCallback(
+    async (currentPassword: string, newPassword: string): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) return { ok: false, error: "Supabase client is not configured." };
+      const { error: currentError } = await supabase.auth.signInWithPassword({
+        email: currentUser.email,
+        password: currentPassword,
+      });
+      if (currentError) {
+        return {
+          ok: false,
+          error:
+            currentError.code === "invalid_credentials"
+              ? "Your current password is not correct."
+              : currentError.message,
+        };
+      }
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      return error ? { ok: false, error: error.message } : { ok: true };
+    },
+    [getSafeSupabase, currentUser.email]
+  );
+
   const logout = useCallback(async () => {
-    const supabase = getSafeSupabase();
-    if (supabase) {
-      await supabase.auth.signOut();
+    const { error } = (await getSafeSupabase()?.auth.signOut()) || {};
+    if (error) {
+      showToast("Could not sign out", "You are still signed in. Check your connection and try again.", "error");
     }
-    setIsAuthenticated(false);
-    setSupabaseUserId(null);
-    setCompanies([]);
-    setActiveCompanyIdState(null);
-    setCurrentUser(INITIAL_USER_PROFILE);
-  }, [getSafeSupabase]);
+    // On success the sign-out event above opens the sign-in page.
+  }, [getSafeSupabase, showToast]);
 
   // Global Keyboard Shortcut for Command Palette (⌘K or ⌘F or Ctrl+K)
   useEffect(() => {
@@ -731,7 +794,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
 
   const hasModulePermission = useCallback(
     (module: AppModule, action: "read" | "write" | "delete" | "approve" = "read"): boolean => {
-      if (!activeCompany) return true; // Demo fallback when no tenant is active
+      if (!activeCompany) return false;
       if (
         activeCompany.membership.role === "owner" ||
         activeCompany.membership.role === "admin"
@@ -748,10 +811,16 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     [activeCompany]
   );
 
+  const activeRole = activeCompany?.membership.role || "";
+  const currentUserWithRole = useMemo(
+    () => ({ ...currentUser, role: activeRole }),
+    [currentUser, activeRole]
+  );
+
   return (
     <DashboardContext.Provider
       value={{
-        currentUser,
+        currentUser: currentUserWithRole,
         isAuthenticated,
         isAuthLoading,
         supabaseUserId,
@@ -759,6 +828,9 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         login,
         signup,
         loginWithOAuth,
+        resendConfirmation,
+        requestPasswordReset,
+        changePassword,
         logout,
         isAuthModalOpen,
         setIsAuthModalOpen,

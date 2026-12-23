@@ -229,7 +229,6 @@ export function Sidebar() {
               <button
                 onClick={() => {
                   logout();
-                  showToast("Signed Out", "You have logged out of ASTRO.");
                 }}
                 title={sidebarCollapsed ? "Logout" : undefined}
                 className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-all duration-150"

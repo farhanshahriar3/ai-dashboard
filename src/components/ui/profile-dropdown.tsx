@@ -16,14 +16,12 @@ import {
 import { Avatar } from "@/components/ui/avatar";
 import { useTheme } from "@/context/theme-context";
 import { useDashboard } from "@/context/dashboard-context";
-import { useToast } from "@/context/toast-context";
 
 export function ProfileDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme } = useTheme();
   const { currentUser, setActiveTab, setIsAuthModalOpen, logout, isAuthenticated } = useDashboard();
-  const { showToast } = useToast();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -171,7 +169,6 @@ export function ProfileDropdown() {
               onClick={() => {
                 logout();
                 setIsOpen(false);
-                showToast("Logged out", "You have been safely signed out of ASTRO.");
               }}
               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition-colors"
             >

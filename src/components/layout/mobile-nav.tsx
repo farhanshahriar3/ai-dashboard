@@ -23,7 +23,6 @@ import {
   Plug,
 } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
-import { useToast } from "@/context/toast-context";
 import { cn } from "@/lib/utils";
 
 export function MobileNav() {
@@ -40,8 +39,6 @@ export function MobileNav() {
     logout,
     tasks,
   } = useDashboard();
-
-  const { showToast } = useToast();
 
   const activeTaskCount = tasks.filter((t) => !t.completed).length;
 
@@ -195,7 +192,6 @@ export function MobileNav() {
               onClick={() => {
                 logout();
                 setMobileNavOpen(false);
-                showToast("Signed Out", "You have logged out of your session.");
               }}
               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400"
             >

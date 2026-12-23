@@ -149,7 +149,13 @@ export function OnboardingModal() {
       );
 
       if (rpcError || !companyId) {
-        setErrorMessage(rpcError?.message || "Could not create business.");
+        const slugTaken = rpcError?.code === "23505";
+        if (slugTaken) setStep(1);
+        setErrorMessage(
+          slugTaken
+            ? `The workspace slug "${finalSlug}" is already in use. Choose another one.`
+            : rpcError?.message || "Could not create business."
+        );
         setIsSubmitting(false);
         return;
       }

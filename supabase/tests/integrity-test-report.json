@@ -1,6 +1,6 @@
 {
-  "runId": "astro_rls_test_3c9d7f2824c34ea29063028d521f5415",
-  "generatedAt": "2026-12-23T17:58:42.630Z",
+  "runId": "astro_rls_test_20e942cb292c4f32b414f0a5b60023b2",
+  "generatedAt": "2026-12-23T18:10:55.204Z",
   "totals": {
     "pass": 310,
     "fail": 0
@@ -15,7 +15,7 @@
       "area": "Location scope",
       "name": "Scoped employee reads orders at assigned location",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"b36acf10-2b9e-4cf0-8574-ff19e6d30d63\"}]"
+      "actual": "HTTP 200  [{\"id\":\"2bd09a2d-7d54-458c-b078-41271f9200ef\"}]"
     },
     {
       "area": "Location scope",
@@ -33,7 +33,7 @@
       "area": "Location scope",
       "name": "Scoped employee reads order_items at assigned location",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"3f03de48-8cff-44f2-a815-be1c01216220\"}]"
+      "actual": "HTTP 200  [{\"id\":\"35657b9b-fd47-420f-8ee0-3127d99cb901\"}]"
     },
     {
       "area": "Location scope",
@@ -51,7 +51,7 @@
       "area": "Location scope",
       "name": "Scoped employee reads shipments at assigned location",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"2b0cb1a6-f778-4d80-89a8-357d8893700d\"}]"
+      "actual": "HTTP 200  [{\"id\":\"c1cddbce-19f6-418e-8a4e-28f9235a7443\"}]"
     },
     {
       "area": "Location scope",
@@ -69,7 +69,7 @@
       "area": "Location scope",
       "name": "Scoped employee reads payments at assigned location",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"8e994595-ae69-41cf-ac91-083a3b9cad62\"}]"
+      "actual": "HTTP 200  [{\"id\":\"24d1e9d7-302a-4589-8e1a-840c6353e678\"}]"
     },
     {
       "area": "Location scope",
@@ -117,7 +117,7 @@
       "area": "Location scope",
       "name": "Scoped employee sees stock only at assigned location",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"location_id\":\"1c67b60a-3794-4e2a-8e14-fa4c1197c910\"}]"
+      "actual": "HTTP 200  [{\"location_id\":\"d49e965c-c26c-4e8e-9f7a-a8dd94f8f9e5\"}]"
     },
     {
       "area": "Location scope",
@@ -165,13 +165,13 @@
       "area": "Projects",
       "name": "Company-wide manager reads the located project they created",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"1cf5c026-6251-4a93-a6f1-33ff56b2421e\"}]"
+      "actual": "HTTP 200  [{\"id\":\"49fa7bb6-58ec-4142-a363-d93c79612aa3\"}]"
     },
     {
       "area": "Projects",
       "name": "Company-wide manager edits the located project they created",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"1cf5c026-6251-4a93-a6f1-33ff56b2421e\"}]"
+      "actual": "HTTP 200  [{\"id\":\"49fa7bb6-58ec-4142-a363-d93c79612aa3\"}]"
     },
     {
       "area": "Projects",
@@ -399,7 +399,7 @@
       "area": "Tenant isolation",
       "name": "Suspended member reads no company data from company_members",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"company_id\":\"ae04b880-f297-431d-9e5b-743c925a91aa\"}]"
+      "actual": "HTTP 200  [{\"company_id\":\"0a1ad8fa-5660-43e4-b597-92c0f2e0b05a\"}]"
     },
     {
       "area": "Tenant isolation",
@@ -591,7 +591,7 @@
       "area": "Tenant isolation",
       "name": "Pending member reads no company data from company_members",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"company_id\":\"ae04b880-f297-431d-9e5b-743c925a91aa\"}]"
+      "actual": "HTTP 200  [{\"company_id\":\"0a1ad8fa-5660-43e4-b597-92c0f2e0b05a\"}]"
     },
     {
       "area": "Tenant isolation",
@@ -975,19 +975,19 @@
       "area": "Tenant isolation",
       "name": "Order cannot use another company's customer",
       "result": "PASS",
-      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, customer_id)=(ae04b880-f297-431d-9e5b-743c925a91aa, 78117141-b6d3-45db-9e08-f8fb2a39ccc6) is not present in table \\\""
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, customer_id)=(0a1ad8fa-5660-43e4-b597-92c0f2e0b05a, 70cff778-4329-4f15-b9aa-e3aa7598dec1) is not present in table \\\""
     },
     {
       "area": "Tenant isolation",
       "name": "Order cannot use another company's channel",
       "result": "PASS",
-      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, sales_channel_id)=(ae04b880-f297-431d-9e5b-743c925a91aa, c068478b-4465-4e8b-afe4-42107e540ba6) is not present in tab"
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, sales_channel_id)=(0a1ad8fa-5660-43e4-b597-92c0f2e0b05a, b23ec861-e75c-4150-8b99-1a3b63189730) is not present in tab"
     },
     {
       "area": "Tenant isolation",
       "name": "Order cannot use another company's location",
       "result": "PASS",
-      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, location_id)=(ae04b880-f297-431d-9e5b-743c925a91aa, 1e3084e9-a390-4f36-99e4-046765a75b0e) is not present in table \\\""
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, location_id)=(0a1ad8fa-5660-43e4-b597-92c0f2e0b05a, a79662bf-f8ed-42f4-8aec-e4c88e057962) is not present in table \\\""
     },
     {
       "area": "Tenant isolation",
@@ -1035,13 +1035,13 @@
       "area": "Permission matrix",
       "name": "no sales permission: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"b643b5d9-b2d4-43d9-8a09-5c0cdde7a715\"}]"
+      "actual": "HTTP 200  [{\"id\":\"0d352ea0-3041-4631-a0a8-e749c821a708\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "sales read: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"935e20f5-a034-4073-9fd2-91951189c5b4\"}]"
+      "actual": "HTTP 200  [{\"id\":\"5eead74e-7ac8-4b64-ad10-fa80b2a48c92\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1053,13 +1053,13 @@
       "area": "Permission matrix",
       "name": "sales read: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"935e20f5-a034-4073-9fd2-91951189c5b4\"}]"
+      "actual": "HTTP 200  [{\"id\":\"5eead74e-7ac8-4b64-ad10-fa80b2a48c92\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "sales read+write: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"8efdc948-aba4-42c3-88b5-e6557994400d\"}]"
+      "actual": "HTTP 200  [{\"id\":\"6409fe04-72a9-4714-a357-044e3ccdeccf\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1071,13 +1071,13 @@
       "area": "Permission matrix",
       "name": "sales read+write: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"8efdc948-aba4-42c3-88b5-e6557994400d\"}]"
+      "actual": "HTTP 200  [{\"id\":\"6409fe04-72a9-4714-a357-044e3ccdeccf\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "sales read+delete: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"c770c749-3f25-4c81-9fce-d7e75476cda5\"}]"
+      "actual": "HTTP 200  [{\"id\":\"cdd68f44-e4e4-43f4-b580-a27c28f4ca54\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1095,7 +1095,7 @@
       "area": "Permission matrix",
       "name": "sales read+approve: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"3e415ce9-531c-4ab8-a3fe-6a18ad8248c8\"}]"
+      "actual": "HTTP 200  [{\"id\":\"4ef59c73-9fd0-4329-a83d-f3ab1c7d1ce1\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1107,7 +1107,7 @@
       "area": "Permission matrix",
       "name": "sales read+approve: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"3e415ce9-531c-4ab8-a3fe-6a18ad8248c8\"}]"
+      "actual": "HTTP 200  [{\"id\":\"4ef59c73-9fd0-4329-a83d-f3ab1c7d1ce1\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1125,13 +1125,13 @@
       "area": "Permission matrix",
       "name": "no inventory permission: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"39f64fee-0b88-4d7b-aff5-ef9c7d7eb41b\"}]"
+      "actual": "HTTP 200  [{\"id\":\"66548c8c-4b82-4149-9959-bc77b72cf9cd\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "inventory read: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d0daa149-aefc-43cb-9f88-a53a63bf2fce\"}]"
+      "actual": "HTTP 200  [{\"id\":\"2ecd74a5-f3b0-421d-8999-a749a0b2016e\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1143,13 +1143,13 @@
       "area": "Permission matrix",
       "name": "inventory read: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d0daa149-aefc-43cb-9f88-a53a63bf2fce\"}]"
+      "actual": "HTTP 200  [{\"id\":\"2ecd74a5-f3b0-421d-8999-a749a0b2016e\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "inventory read+write: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"548a1870-14c9-4463-b6d9-ddce8c2c4d2c\"}]"
+      "actual": "HTTP 200  [{\"id\":\"665a6415-6b8e-46b9-b5c6-0894623851b9\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1161,13 +1161,13 @@
       "area": "Permission matrix",
       "name": "inventory read+write: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"548a1870-14c9-4463-b6d9-ddce8c2c4d2c\"}]"
+      "actual": "HTTP 200  [{\"id\":\"665a6415-6b8e-46b9-b5c6-0894623851b9\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "inventory read+delete: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"90694807-c64d-42bd-abd8-a0448073b29e\"}]"
+      "actual": "HTTP 200  [{\"id\":\"38a00f0d-c3c5-41e7-a5e1-ba48ded1a9da\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1185,7 +1185,7 @@
       "area": "Permission matrix",
       "name": "inventory read+approve: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"6820cdd1-8fda-4977-a931-44802d811eb3\"}]"
+      "actual": "HTTP 200  [{\"id\":\"faee71c8-5658-461a-8764-f1b9ca4e96da\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1197,7 +1197,7 @@
       "area": "Permission matrix",
       "name": "inventory read+approve: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"6820cdd1-8fda-4977-a931-44802d811eb3\"}]"
+      "actual": "HTTP 200  [{\"id\":\"faee71c8-5658-461a-8764-f1b9ca4e96da\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1215,13 +1215,13 @@
       "area": "Permission matrix",
       "name": "no customers permission: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d54a1291-ddfb-4348-a5ab-e54ec2318330\"}]"
+      "actual": "HTTP 200  [{\"id\":\"8e174e47-5ed2-4475-b4cd-18d86b301435\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "customers read: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"a9981dce-caf5-41f8-96f3-fe133418eff9\"}]"
+      "actual": "HTTP 200  [{\"id\":\"12f8de72-b858-4222-897c-bee8f37ab067\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1233,13 +1233,13 @@
       "area": "Permission matrix",
       "name": "customers read: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"a9981dce-caf5-41f8-96f3-fe133418eff9\"}]"
+      "actual": "HTTP 200  [{\"id\":\"12f8de72-b858-4222-897c-bee8f37ab067\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "customers read+write: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"ebc9371a-6076-45cd-ba08-ba93b8e2ce86\"}]"
+      "actual": "HTTP 200  [{\"id\":\"91a1bbce-8bb8-4014-8f2d-7845af958b0b\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1251,13 +1251,13 @@
       "area": "Permission matrix",
       "name": "customers read+write: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"ebc9371a-6076-45cd-ba08-ba93b8e2ce86\"}]"
+      "actual": "HTTP 200  [{\"id\":\"91a1bbce-8bb8-4014-8f2d-7845af958b0b\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "customers read+delete: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"ad08e4bd-7a3e-4e9f-b4d7-45d46edf90ca\"}]"
+      "actual": "HTTP 200  [{\"id\":\"72e8934b-1766-4a35-ba12-a4cf607b8c22\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1275,7 +1275,7 @@
       "area": "Permission matrix",
       "name": "customers read+approve: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d826cf3c-f9f5-48d3-9e9e-c2e4c52f6505\"}]"
+      "actual": "HTTP 200  [{\"id\":\"03527765-4e40-42d2-9c6b-e29d8db51f84\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1287,7 +1287,7 @@
       "area": "Permission matrix",
       "name": "customers read+approve: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d826cf3c-f9f5-48d3-9e9e-c2e4c52f6505\"}]"
+      "actual": "HTTP 200  [{\"id\":\"03527765-4e40-42d2-9c6b-e29d8db51f84\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1305,13 +1305,13 @@
       "area": "Permission matrix",
       "name": "no finance permission: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"7db83f4e-a5e5-43b0-b35a-30a3cd8c76c4\"}]"
+      "actual": "HTTP 200  [{\"id\":\"5a80f1c2-d1ba-40af-a571-f4b6d9fdcc9c\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "finance read: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"a524ea32-875a-4f26-9a29-9cf8b252d132\"}]"
+      "actual": "HTTP 200  [{\"id\":\"983d2766-f6c8-4159-9f57-f242d4ebbb4d\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1323,13 +1323,13 @@
       "area": "Permission matrix",
       "name": "finance read: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"a524ea32-875a-4f26-9a29-9cf8b252d132\"}]"
+      "actual": "HTTP 200  [{\"id\":\"983d2766-f6c8-4159-9f57-f242d4ebbb4d\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "finance read+write: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d66f326d-5e3b-41cb-8b1e-414295207865\"}]"
+      "actual": "HTTP 200  [{\"id\":\"0ace0b19-e832-4eae-aa0d-70378f7e7911\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1341,13 +1341,13 @@
       "area": "Permission matrix",
       "name": "finance read+write: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d66f326d-5e3b-41cb-8b1e-414295207865\"}]"
+      "actual": "HTTP 200  [{\"id\":\"0ace0b19-e832-4eae-aa0d-70378f7e7911\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "finance read+delete: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"02faf137-b054-460e-abdd-5336e805b4f7\"}]"
+      "actual": "HTTP 200  [{\"id\":\"41a3f018-dee6-43a3-bf51-d6e3c595dc65\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1365,7 +1365,7 @@
       "area": "Permission matrix",
       "name": "finance read+approve: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"5eac198a-6a3f-4d12-854b-c97b8cfb2668\"}]"
+      "actual": "HTTP 200  [{\"id\":\"76d445b1-41fe-47c9-8308-3ea8f519bcb3\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1377,7 +1377,7 @@
       "area": "Permission matrix",
       "name": "finance read+approve: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"5eac198a-6a3f-4d12-854b-c97b8cfb2668\"}]"
+      "actual": "HTTP 200  [{\"id\":\"76d445b1-41fe-47c9-8308-3ea8f519bcb3\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1395,13 +1395,13 @@
       "area": "Permission matrix",
       "name": "no integrations permission: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"d1784bd9-b117-45ec-8b2d-c4dcce90fe1e\"}]"
+      "actual": "HTTP 200  [{\"id\":\"b6b1c897-1670-4ff4-b356-a5cfdeea8a9c\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "integrations read: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"45d725a2-6a5e-49ea-b126-866d8251ab4e\"}]"
+      "actual": "HTTP 200  [{\"id\":\"9b71c0a5-8c02-41de-b852-61817529b80f\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1413,13 +1413,13 @@
       "area": "Permission matrix",
       "name": "integrations read: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"45d725a2-6a5e-49ea-b126-866d8251ab4e\"}]"
+      "actual": "HTTP 200  [{\"id\":\"9b71c0a5-8c02-41de-b852-61817529b80f\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "integrations read+write: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"43f304a1-8cfb-4d2d-b427-ebef5a9546e3\"}]"
+      "actual": "HTTP 200  [{\"id\":\"fb936f0f-b146-4b7a-814e-ce7c866a46ec\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1431,13 +1431,13 @@
       "area": "Permission matrix",
       "name": "integrations read+write: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"43f304a1-8cfb-4d2d-b427-ebef5a9546e3\"}]"
+      "actual": "HTTP 200  [{\"id\":\"fb936f0f-b146-4b7a-814e-ce7c866a46ec\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "integrations read+delete: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"c2577659-bb7d-47ea-814f-7e0eec8d673a\"}]"
+      "actual": "HTTP 200  [{\"id\":\"7b9a457a-394f-46e0-99f9-2c219afe9a81\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1455,7 +1455,7 @@
       "area": "Permission matrix",
       "name": "integrations read+approve: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"eaedb976-2e60-4417-94e2-dfb2c60cdc2f\"}]"
+      "actual": "HTTP 200  [{\"id\":\"43cbf7ad-1dc9-46dc-b318-5359f1546896\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1467,7 +1467,7 @@
       "area": "Permission matrix",
       "name": "integrations read+approve: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"eaedb976-2e60-4417-94e2-dfb2c60cdc2f\"}]"
+      "actual": "HTTP 200  [{\"id\":\"43cbf7ad-1dc9-46dc-b318-5359f1546896\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1485,13 +1485,13 @@
       "area": "Permission matrix",
       "name": "no orders permission: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"abb265dd-e6a2-4956-9acc-73ba0bf902e5\"}]"
+      "actual": "HTTP 200  [{\"id\":\"2d8493d3-84ca-43a6-8284-7c29890466f1\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "orders read: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"96880332-4fe6-4065-8390-2b8b0e978c6c\"}]"
+      "actual": "HTTP 200  [{\"id\":\"860ed5f2-e948-4b03-9d1c-4b09e3f5de84\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1503,31 +1503,31 @@
       "area": "Permission matrix",
       "name": "orders read: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"96880332-4fe6-4065-8390-2b8b0e978c6c\"}]"
+      "actual": "HTTP 200  [{\"id\":\"860ed5f2-e948-4b03-9d1c-4b09e3f5de84\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "orders read+write: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"ae4c5b6f-b171-44a8-af2c-5aeb60596364\"}]"
+      "actual": "HTTP 200  [{\"id\":\"22999a77-1fd5-42e8-89ec-1ef1730c11c0\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "orders read+write: write allowed",
       "result": "PASS",
-      "actual": "HTTP 200  \"c4f0fcdd-554f-4a53-8e03-4e1b735469f9\""
+      "actual": "HTTP 200  \"30070050-3c51-4427-8274-cddd18f0e200\""
     },
     {
       "area": "Permission matrix",
       "name": "orders read+write: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"ae4c5b6f-b171-44a8-af2c-5aeb60596364\"}]"
+      "actual": "HTTP 200  [{\"id\":\"22999a77-1fd5-42e8-89ec-1ef1730c11c0\"}]"
     },
     {
       "area": "Permission matrix",
       "name": "orders read+delete: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"7c54999b-194e-43ea-9efb-1ec90c43d318\"}]"
+      "actual": "HTTP 200  [{\"id\":\"a03cb7c2-f44c-4a38-a727-870d3e0a7857\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1545,7 +1545,7 @@
       "area": "Permission matrix",
       "name": "orders read+approve: read allowed",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"537d994d-675f-43b6-8443-7de9ee11d780\"}]"
+      "actual": "HTTP 200  [{\"id\":\"a9a08c3d-180f-44d0-8bf1-8a4d446011d4\"}]"
     },
     {
       "area": "Permission matrix",
@@ -1557,7 +1557,7 @@
       "area": "Permission matrix",
       "name": "orders read+approve: delete denied",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"537d994d-675f-43b6-8443-7de9ee11d780\"}]"
+      "actual": "HTTP 200  [{\"id\":\"a9a08c3d-180f-44d0-8bf1-8a4d446011d4\"}]"
     },
     {
       "area": "Provenance",
@@ -1605,7 +1605,7 @@
       "area": "Provenance",
       "name": "Native record can be edited by an authorized user",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"30dc6b15-df86-40e9-9080-d5bc1a2c37a6\"}]"
+      "actual": "HTTP 200  [{\"id\":\"5793c046-7b11-445f-8002-d0923f8b1a7b\"}]"
     },
     {
       "area": "Stock",
@@ -1683,7 +1683,7 @@
       "area": "Stock",
       "name": "A failed order leaves no order and no reservation",
       "result": "PASS",
-      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Insufficient available stock for SKU astro_rls_test_3c9d7f2824c34ea29063028d521f5415-scarce\"}"
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Insufficient available stock for SKU astro_rls_test_20e942cb292c4f32b414f0a5b60023b2-scarce\"}"
     },
     {
       "area": "Stock",
@@ -1695,7 +1695,7 @@
       "area": "Stock",
       "name": "Every balance equals the sum of its movements",
       "result": "PASS",
-      "actual": "[{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":0,\"moved\":1,\"on_hand\":1,\"reserved\":0},{\"held\":0,\"moved\":7,\"on_hand\":7,\"reserved\":0},{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1}]"
+      "actual": "[{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":0,\"moved\":1,\"on_hand\":1,\"reserved\":0},{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":0,\"moved\":7,\"on_hand\":7,\"reserved\":0}]"
     },
     {
       "area": "Stock",
@@ -1749,19 +1749,19 @@
       "area": "Imports",
       "name": "Importing the same rows again adds nothing",
       "result": "PASS",
-      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"ec0c532c-989b-47d4-9901-07bb7262ad50\", \"skipped\": 2, \"imported\": 0, \"received\": 2}"
+      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"cde6d8e2-2b85-4019-8b9c-c95f495e08d7\", \"skipped\": 2, \"imported\": 0, \"received\": 2}"
     },
     {
       "area": "Imports",
       "name": "The same external ID from another source is a separate order",
       "result": "PASS",
-      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"6a9c1aff-2597-46a8-a079-8de46aea26d0\", \"skipped\": 0, \"imported\": 1, \"received\": 1}"
+      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"197e07be-8bb9-48a4-a949-8548eb4a9320\", \"skipped\": 0, \"imported\": 1, \"received\": 1}"
     },
     {
       "area": "Imports",
       "name": "The same external ID in another company is a separate order",
       "result": "PASS",
-      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"4341e018-2b45-45eb-95d0-c29ea2e8f7fb\", \"skipped\": 0, \"imported\": 1, \"received\": 1}"
+      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"0238ac57-9134-49ac-8c34-d5699a17a50c\", \"skipped\": 0, \"imported\": 1, \"received\": 1}"
     },
     {
       "area": "Imports",
@@ -1773,13 +1773,13 @@
       "area": "Imports",
       "name": "An order number collision is stored as a conflict",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"id\":\"65ecb0cb-f3cc-4231-b979-ce6a5594cfff\"}]"
+      "actual": "HTTP 200  [{\"id\":\"e0785684-8269-4f4b-8892-9672c70f5e96\"}]"
     },
     {
       "area": "Imports",
       "name": "Conflict resolution records the real user",
       "result": "PASS",
-      "actual": "HTTP 200  [{\"resolved_by\":\"c777c01a-a751-425e-9347-c4e132505c6b\"}]"
+      "actual": "HTTP 200  [{\"resolved_by\":\"5e12fbb4-5c45-4122-a6db-f89a44b51814\"}]"
     },
     {
       "area": "Imports",

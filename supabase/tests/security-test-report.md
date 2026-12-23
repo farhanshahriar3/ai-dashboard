@@ -1,11 +1,11 @@
 # ASTRO Local Security Test Report
 
-Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
+Run identifier: `astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826`
 
 ## Static Inspection
 
 - PASS — Local database target: 127.0.0.1:54322
-- PASS — Every migration file is applied, in order, with no extras: 19 applied, 19 files
+- PASS — Every migration file is applied, in order, with no extras: 20 applied, 20 files
 - PASS — RLS enabled on twenty-five tables: categories:true, companies:true, company_member_permissions:true, company_members:true, customers:true, expenses:true, integration_audit_logs:true, integration_connections:true, integration_sync_runs:true, integration_webhook_events:true, inventory_balances:true, inventory_movements:true, location_members:true, locations:true, order_items:true, orders:true, payments:true, product_variants:true, products:true, profiles:true, project_members:true, projects:true, sales_channels:true, shipments:true, sync_conflicts:true
 - PASS — authenticated and service_role role attributes: anon:bypassrls=false, authenticated:bypassrls=false, postgres:bypassrls=true, service_role:bypassrls=true
 - PASS — Local Auth database reachable: 36 pre-run auth.users rows
@@ -17,7 +17,7 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 1
 - Expected: Own row
 - Actual: HTTP 200
-- Detail: [{"id":"6bb1bd2d-ac59-417a-b3fd-38238d660c83","full_name":null}]
+- Detail: [{"id":"d6e0c12e-a95f-4d6c-bf17-874dd8777d4d","full_name":null}]
 
 ### PASS — Owner cannot read another profile
 
@@ -38,7 +38,7 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 1
 - Expected: Own company row
 - Actual: HTTP 200
-- Detail: [{"id":"6501162c-568d-4212-9c15-ed70bf0ad32a","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Company A"}]
+- Detail: [{"id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Company A"}]
 
 ### PASS — a_suspended cannot read company
 
@@ -122,38 +122,38 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 1
 - Expected: A1 and A2
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A1"},
- {"id":"f8f89816-9144-4080-bc83-cc7a61d7cb41","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A2"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A1"},
+ {"id":"b00e5d81-4f1f-42ca-92fc-b8a479b93548","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A2"}]
 
 ### PASS — a_admin reads all Company A locations
 
 - Stage: Stage 1
 - Expected: A1 and A2
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A1"},
- {"id":"f8f89816-9144-4080-bc83-cc7a61d7cb41","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A2"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A1"},
+ {"id":"b00e5d81-4f1f-42ca-92fc-b8a479b93548","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A2"}]
 
 ### PASS — a_accountant reads all Company A locations
 
 - Stage: Stage 1
 - Expected: A1 and A2
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A1"},
- {"id":"f8f89816-9144-4080-bc83-cc7a61d7cb41","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A2"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A1"},
+ {"id":"b00e5d81-4f1f-42ca-92fc-b8a479b93548","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A2"}]
 
 ### PASS — a_manager reads only explicitly assigned location
 
 - Stage: Stage 1
 - Expected: A1 only
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A1"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A1"}]
 
 ### PASS — a_employee reads only explicitly assigned location
 
 - Stage: Stage 1
 - Expected: A1 only
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A1"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A1"}]
 
 ### PASS — Company A owner cannot read Company B locations
 
@@ -174,39 +174,39 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 1
 - Expected: All A projects
 - Actual: HTTP 200
-- Detail: [{"id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Located Project"},
- {"id":"4e7eb183-fb6b-4606-b684-466ba5aa798f","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Unlocated Project"}]
+- Detail: [{"id":"f48f56cc-b535-42d6-85aa-52806c06581e","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Located Project"},
+ {"id":"1c66931e-74ae-4021-b7b5-7efd8b27fa8b","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Unlocated Project"}]
 
 ### PASS — a_admin reads all Company A projects
 
 - Stage: Stage 1
 - Expected: All A projects
 - Actual: HTTP 200
-- Detail: [{"id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Located Project"},
- {"id":"4e7eb183-fb6b-4606-b684-466ba5aa798f","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Unlocated Project"}]
+- Detail: [{"id":"f48f56cc-b535-42d6-85aa-52806c06581e","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Located Project"},
+ {"id":"1c66931e-74ae-4021-b7b5-7efd8b27fa8b","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Unlocated Project"}]
 
 ### PASS — a_accountant reads all Company A projects
 
 - Stage: Stage 1
 - Expected: All A projects
 - Actual: HTTP 200
-- Detail: [{"id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Located Project"},
- {"id":"4e7eb183-fb6b-4606-b684-466ba5aa798f","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Unlocated Project"}]
+- Detail: [{"id":"f48f56cc-b535-42d6-85aa-52806c06581e","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Located Project"},
+ {"id":"1c66931e-74ae-4021-b7b5-7efd8b27fa8b","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Unlocated Project"}]
 
 ### PASS — a_manager sees only actual project access
 
 - Stage: Stage 1
 - Expected: Located project only
 - Actual: HTTP 200
-- Detail: [{"id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Located Project"}]
+- Detail: [{"id":"f48f56cc-b535-42d6-85aa-52806c06581e","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Located Project"}]
 
 ### PASS — a_employee sees only actual project access
 
 - Stage: Stage 1
 - Expected: Located and unlocated projects
 - Actual: HTTP 200
-- Detail: [{"id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Located Project"},
- {"id":"4e7eb183-fb6b-4606-b684-466ba5aa798f","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Unlocated Project"}]
+- Detail: [{"id":"f48f56cc-b535-42d6-85aa-52806c06581e","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Located Project"},
+ {"id":"1c66931e-74ae-4021-b7b5-7efd8b27fa8b","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Unlocated Project"}]
 
 ### PASS — Company A employee cannot read Company B projects
 
@@ -220,9 +220,9 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 1
 - Expected: Visible assigned rows
 - Actual: HTTP 200
-- Detail: [{"project_id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","user_id":"6bb1bd2d-ac59-417a-b3fd-38238d660c83"},
- {"project_id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","user_id":"fe5dcd3e-d6d2-4804-be38-da73c8217c3c"},
- {"project_id":"aca9d56b-22cc-40ba-abe8-c1633737cf4b","user_id":"5db719d5-d080-4113-a8b7-fb5d6eb38f6c"}]
+- Detail: [{"project_id":"f48f56cc-b535-42d6-85aa-52806c06581e","user_id":"d6e0c12e-a95f-4d6c-bf17-874dd8777d4d"},
+ {"project_id":"f48f56cc-b535-42d6-85aa-52806c06581e","user_id":"94c9de00-45a2-445f-8d8f-941730952825"},
+ {"project_id":"f48f56cc-b535-42d6-85aa-52806c06581e","user_id":"0bbc512a-b0a5-4052-add1-12363c38ed2c"}]
 
 ### PASS — Admin cannot transfer ownership
 
@@ -271,21 +271,21 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 2
 - Expected: Authenticated but allowed by RPC design
 - Actual: HTTP 200
-- Detail: "bd5bb2ee-b2a6-40f4-8bcd-05f2e04a50fc"
+- Detail: "32731fdf-34c2-4d3c-9086-779de54f0719"
 
 ### PASS — a_owner creates location
 
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"690ccf3c-bcf7-4f65-ac83-7c7d80ac00b2","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","parent_location_id":null,"name":"astro_rls_test_4486f25889fd41478b969b33da580f57 a_owner location","location_type":"other","address":null,"city":null,"country":null,"timezone":null,"contact_name":null,"contact_email":null,"contact_phone":null,"is_active":true,"created_by":"6bb1bd2d-ac59-417a-b3fd-38238d660c83","created_at":"2026-12-23T17:58:07.915164+00:00","updated_at":"2026-12-23T17:58:07.915164+00:00"}]
+- Detail: [{"id":"bfe80991-8b8a-4bf7-9525-62702094d89c","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","parent_location_id":null,"name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 a_owner location","location_type":"other","address":null,"city":null,"country":null,"timezone":null,"contact_name":null,"contact_email":null,"contact_phone":null,"is_active":true,"created_by":"d6e0c12e-a95f-4d6c-bf17-874dd8777d4d","created_at":"2026-12-23T18:10:25.733921+00:00","updated_at":"2026-12-23T18:10:25.733921+00:00"}]
 
 ### PASS — a_admin creates location
 
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"2e75f147-11da-4f06-ae1d-735253adba6a","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","parent_location_id":null,"name":"astro_rls_test_4486f25889fd41478b969b33da580f57 a_admin location","location_type":"other","address":null,"city":null,"country":null,"timezone":null,"contact_name":null,"contact_email":null,"contact_phone":null,"is_active":true,"created_by":"ac887fe6-4cce-4bea-a01d-e215a2d981b7","created_at":"2026-12-23T17:58:07.924504+00:00","updated_at":"2026-12-23T17:58:07.924504+00:00"}]
+- Detail: [{"id":"b750c538-2593-4abb-b11a-d8b23c8d0e35","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","parent_location_id":null,"name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 a_admin location","location_type":"other","address":null,"city":null,"country":null,"timezone":null,"contact_name":null,"contact_email":null,"contact_phone":null,"is_active":true,"created_by":"143b7665-8e16-4e14-99b9-9316f5fda35c","created_at":"2026-12-23T18:10:25.757336+00:00","updated_at":"2026-12-23T18:10:25.757336+00:00"}]
 
 ### PASS — a_manager cannot create location
 
@@ -327,7 +327,7 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","parent_location_id":null,"name":"astro_rls_test_4486f25889fd41478b969b33da580f57 manager permitted update","location_type":"retail_store","address":"1 Test Avenue","city":"Test City","country":"US","timezone":null,"contact_name":null,"contact_email":null,"contact_phone":null,"is_active":true,"created_by":"6bb1bd2d-ac59-417a-b3fd-38238d660c83","created_at":"2026-12-23T17:58:04.382551+00:00","updated_at":"2026-12-23T17:58:07.954337+00:00"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","parent_location_id":null,"name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 manager permitted update","location_type":"retail_store","address":"1 Test Avenue","city":"Test City","country":"US","timezone":null,"contact_name":null,"contact_email":null,"contact_phone":null,"is_active":true,"created_by":"d6e0c12e-a95f-4d6c-bf17-874dd8777d4d","created_at":"2026-12-23T18:10:19.741131+00:00","updated_at":"2026-12-23T18:10:25.809736+00:00"}]
 
 ### PASS — Manager cannot change assigned location structure
 
@@ -383,21 +383,21 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 200
-- Detail: "c902bfa3-34b0-4cb7-898c-a8e3d99d95f2"
+- Detail: "e2c129f2-064e-4c6e-a59b-b05973170890"
 
 ### PASS — Admin creates project through RPC
 
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 200
-- Detail: "eee8a341-ba78-47eb-87d9-c2dc17a017ed"
+- Detail: "d3dac1db-1369-412c-a417-363631414e42"
 
 ### PASS — Manager creates project at assigned location
 
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 200
-- Detail: "70583a64-6db1-4b11-9680-d78d6ad67e57"
+- Detail: "47f1d5c5-a327-42c2-8ce0-04e00b6ea373"
 
 ### PASS — Manager cannot create unlocated project
 
@@ -495,21 +495,21 @@ Run identifier: `astro_rls_test_4486f25889fd41478b969b33da580f57`
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"d9c270e2-e019-4172-b0c7-f301baa30b9a","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","project_id":"c902bfa3-34b0-4cb7-898c-a8e3d99d95f2","user_id":"fe5dcd3e-d6d2-4804-be38-da73c8217c3c","created_at":"2026-12-23T17:58:10.883081+00:00"}]
+- Detail: [{"id":"456dbdb2-bc1d-45ba-9b17-da89d2cca35f","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","project_id":"e2c129f2-064e-4c6e-a59b-b05973170890","user_id":"94c9de00-45a2-445f-8d8f-941730952825","created_at":"2026-12-23T18:10:30.343093+00:00"}]
 
 ### PASS — Owner assigns active employee
 
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"b365bf5e-0810-43aa-935d-3418747165ad","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","project_id":"c902bfa3-34b0-4cb7-898c-a8e3d99d95f2","user_id":"5d488fad-e5e9-4f15-b49f-740d77caa520","created_at":"2026-12-23T17:58:10.901551+00:00"}]
+- Detail: [{"id":"0df3d241-c3a1-4443-aad2-ded2b5f192dd","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","project_id":"e2c129f2-064e-4c6e-a59b-b05973170890","user_id":"e2a023f3-7c29-4281-824b-9558bbaf1508","created_at":"2026-12-23T18:10:30.352704+00:00"}]
 
 ### PASS — Manager assigns active employee with location grant
 
 - Stage: Stage 2
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"6125774c-f718-4081-b091-456d5ef07370","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","project_id":"c902bfa3-34b0-4cb7-898c-a8e3d99d95f2","user_id":"5db719d5-d080-4113-a8b7-fb5d6eb38f6c","created_at":"2026-12-23T17:58:10.910362+00:00"}]
+- Detail: [{"id":"b04d7238-9353-4d03-935e-d8f1f70821ed","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","project_id":"e2c129f2-064e-4c6e-a59b-b05973170890","user_id":"0bbc512a-b0a5-4052-add1-12363c38ed2c","created_at":"2026-12-23T18:10:30.363863+00:00"}]
 
 ### PASS — Manager cannot assign active employee without location grant
 
@@ -640,7 +640,7 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 3
 - Expected: company_wide
 - Actual: company_wide/company_wide/company_wide
-- Detail: [{"access_scope":"location_scoped","role":"manager","user_id":"fe5dcd3e-d6d2-4804-be38-da73c8217c3c"},{"access_scope":"location_scoped","role":"manager","user_id":"86524245-c0e5-47e0-bf9e-36db4af675d7"},{"access_scope":"company_wide","role":"accountant","user_id":"2c58929a-c8dc-44a1-a4fc-b8323e9e943e"},{"access_scope":"location_scoped","role":"employee","user_id":"5d488fad-e5e9-4f15-b49f-740d77caa520"},{"access_scope":"location_scoped","role":"employee","user_id":"751f4e79-3fcb-4c47-bf06-0c614fa17fb6"},{"access_scope":"location_scoped","role":"employee","user_id":"892fe6b2-b19f-47b1-9a1a-12cab898b9e5"},{"access_scope":"location_scoped","role":"employee","user_id":"5de75c83-9f31-4ac1-a25c-13618e3fc83d"},{"access_scope":"company_wide","role":"owner","user_id":"6bb1bd2d-ac59-417a-b3fd-38238d660c83"},{"access_scope":"company_wide","role":"admin","user_id":"ac887fe6-4cce-4bea-a01d-e215a2d981b7"},{"access_scope":"location_scoped","role":"employee","user_id":"5db719d5-d080-4113-a8b7-fb5d6eb38f6c"}]
+- Detail: [{"access_scope":"location_scoped","role":"manager","user_id":"94c9de00-45a2-445f-8d8f-941730952825"},{"access_scope":"location_scoped","role":"manager","user_id":"53f2a057-5863-4abe-a55b-e39802ec7a7d"},{"access_scope":"company_wide","role":"accountant","user_id":"8088bef5-ae22-49d7-b4f4-1dede5cfc3ed"},{"access_scope":"location_scoped","role":"employee","user_id":"e2a023f3-7c29-4281-824b-9558bbaf1508"},{"access_scope":"location_scoped","role":"employee","user_id":"0fff379b-2fb1-4bf3-b7b2-ff0fa042b59c"},{"access_scope":"location_scoped","role":"employee","user_id":"21c3c175-4a32-4b2c-a3e7-5c6c0062e06c"},{"access_scope":"location_scoped","role":"employee","user_id":"925eb5eb-ba22-41f2-81cb-4fb462e34be1"},{"access_scope":"company_wide","role":"owner","user_id":"d6e0c12e-a95f-4d6c-bf17-874dd8777d4d"},{"access_scope":"company_wide","role":"admin","user_id":"143b7665-8e16-4e14-99b9-9316f5fda35c"},{"access_scope":"location_scoped","role":"employee","user_id":"0bbc512a-b0a5-4052-add1-12363c38ed2c"}]
 
 ### PASS — Manager and employee default to location_scoped access_scope
 
@@ -654,29 +654,29 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 3
 - Expected: Success
 - Actual: HTTP 200
-- Detail: "6761a52a-4959-4c30-b676-7c255b6914d4"
+- Detail: "f0d43b10-b77a-4a97-8a4b-050b610b663f"
 
 ### PASS — Company-wide manager reads all company locations
 
 - Stage: Stage 3
 - Expected: A1 and A2+
 - Actual: HTTP 200
-- Detail: [{"id":"bd4da170-1487-4287-82df-351654807310","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 manager permitted update"},
- {"id":"f8f89816-9144-4080-bc83-cc7a61d7cb41","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Location A2"}]
+- Detail: [{"id":"db8ec7f5-8318-4652-ae8c-2e9602bce0db","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 manager permitted update"},
+ {"id":"b00e5d81-4f1f-42ca-92fc-b8a479b93548","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Location A2"}]
 
 ### PASS — Owner grants orders module permission to employee
 
 - Stage: Stage 3
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"5d10712a-5371-4010-bac9-64d59f76e76f","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","user_id":"5db719d5-d080-4113-a8b7-fb5d6eb38f6c","module":"orders","can_read":true,"can_write":true,"can_delete":false,"can_approve":false,"created_at":"2026-12-23T17:58:24.577392+00:00","updated_at":"2026-12-23T17:58:24.577392+00:00"}]
+- Detail: [{"id":"0e8d1e14-a395-4c4a-a0d0-8806607b0fec","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","user_id":"0bbc512a-b0a5-4052-add1-12363c38ed2c","module":"orders","can_read":true,"can_write":true,"can_delete":false,"can_approve":false,"created_at":"2026-12-23T18:10:43.084888+00:00","updated_at":"2026-12-23T18:10:43.084888+00:00"}]
 
 ### PASS — Admin grants sales module permission to employee
 
 - Stage: Stage 3
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"646adf5f-b2cd-4a3c-9c8b-1f928542a219","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","user_id":"5db719d5-d080-4113-a8b7-fb5d6eb38f6c","module":"sales","can_read":true,"can_write":false,"can_delete":false,"can_approve":false,"created_at":"2026-12-23T17:58:24.582695+00:00","updated_at":"2026-12-23T17:58:24.582695+00:00"}]
+- Detail: [{"id":"cd4b16f1-6f35-4d18-b2d9-b3d6923ee554","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","user_id":"0bbc512a-b0a5-4052-add1-12363c38ed2c","module":"sales","can_read":true,"can_write":false,"can_delete":false,"can_approve":false,"created_at":"2026-12-23T18:10:43.090657+00:00","updated_at":"2026-12-23T18:10:43.090657+00:00"}]
 
 ### PASS — Admin cannot grant permissions to owner
 
@@ -726,21 +726,21 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 4
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"20e67952-9d3c-422f-b1e1-a508ddcbfa17","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","default_location_id":null,"name":"astro_rls_test_4486f25889fd41478b969b33da580f57 FB Clothing Page","channel_type":"facebook_page","external_handle":"@fb-clothing","is_active":true,"data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_by":null,"created_at":"2026-12-23T17:58:24.614948+00:00","updated_at":"2026-12-23T17:58:24.614948+00:00"}]
+- Detail: [{"id":"83337fb7-d88b-41d4-9500-af98fca981fb","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","default_location_id":null,"name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 FB Clothing Page","channel_type":"facebook_page","external_handle":"@fb-clothing","is_active":true,"data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_by":null,"created_at":"2026-12-23T18:10:43.114941+00:00","updated_at":"2026-12-23T18:10:43.114941+00:00"}]
 
 ### PASS — Owner creates product
 
 - Stage: Stage 4
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"3b8860d4-8f3e-4d9d-81c9-dfb10d0ed679","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","category_id":null,"name":"astro_rls_test_4486f25889fd41478b969b33da580f57 Linen Kurta","sku_prefix":"LK","description":null,"has_variants":true,"is_active":true,"data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_by":null,"created_at":"2026-12-23T17:58:24.621389+00:00","updated_at":"2026-12-23T17:58:24.621389+00:00"}]
+- Detail: [{"id":"e0b535a2-01e7-4de0-b559-4ad7d60e52ac","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","category_id":null,"name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 Linen Kurta","sku_prefix":"LK","description":null,"has_variants":true,"is_active":true,"data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_by":null,"created_at":"2026-12-23T18:10:43.119244+00:00","updated_at":"2026-12-23T18:10:43.119244+00:00"}]
 
 ### PASS — Owner creates product variant
 
 - Stage: Stage 4
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"ad52eefa-a282-4a51-90ac-364d48f00b4b","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","product_id":"3b8860d4-8f3e-4d9d-81c9-dfb10d0ed679","sku":"astro_rls_test_4486f25889fd41478b969b33da580f57-LK-M-OLIVE","title":"M / Olive","attributes":{"size": "M", "color": "Olive"},"cost_price":12,"selling_price":25,"currency":"USD","is_active":true,"data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_at":"2026-12-23T17:58:24.626138+00:00","updated_at":"2026-12-23T17:58:24.626138+00:00"}]
+- Detail: [{"id":"7c61b946-3b61-49c0-9d8b-f43e76495966","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","product_id":"e0b535a2-01e7-4de0-b559-4ad7d60e52ac","sku":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826-LK-M-OLIVE","title":"M / Olive","attributes":{"size": "M", "color": "Olive"},"cost_price":12,"selling_price":25,"currency":"USD","is_active":true,"data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_at":"2026-12-23T18:10:43.123312+00:00","updated_at":"2026-12-23T18:10:43.123312+00:00"}]
 
 ### PASS — Employee without sales/inventory permission cannot read products
 
@@ -761,7 +761,7 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 4
 - Expected: Success
 - Actual: HTTP 200
-- Detail: [{"id":"20e67952-9d3c-422f-b1e1-a508ddcbfa17","name":"astro_rls_test_4486f25889fd41478b969b33da580f57 FB Clothing Page"}]
+- Detail: [{"id":"83337fb7-d88b-41d4-9500-af98fca981fb","name":"astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826 FB Clothing Page"}]
 
 ### PASS — Employee with sales read-only cannot create product
 
@@ -789,7 +789,7 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 5
 - Expected: Success
 - Actual: HTTP 200
-- Detail: "0e2a3541-c33c-485f-8aed-ca84fe01ed09"
+- Detail: "cf7888a3-80f9-4ef3-806b-cc905f0783fa"
 
 ### PASS — Location-scoped employee cannot create unlocated order
 
@@ -803,21 +803,21 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 5
 - Expected: Success
 - Actual: HTTP 200
-- Detail: "93eda34d-d883-4457-8df9-6df35c3deee0"
+- Detail: "d4c0b2af-1d72-48b4-809c-069844ac05e4"
 
 ### PASS — Order exceeding available virtual stock is rejected
 
 - Stage: Stage 5
 - Expected: Explicit denial
 - Actual: HTTP 400, code=23514
-- Detail: {"code":"23514","details":null,"hint":null,"message":"Insufficient available stock for SKU astro_rls_test_4486f25889fd41478b969b33da580f57-LK-M-OLIVE"}
+- Detail: {"code":"23514","details":null,"hint":null,"message":"Insufficient available stock for SKU astro_rls_test_2e24fdc47a5143d7b0f5acdf7b490826-LK-M-OLIVE"}
 
 ### PASS — Accountant records channel expense without location
 
 - Stage: Stage 5
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"6f07edea-e779-418b-8a86-f3b19c418ac4","company_id":"6501162c-568d-4212-9c15-ed70bf0ad32a","location_id":null,"sales_channel_id":"20e67952-9d3c-422f-b1e1-a508ddcbfa17","category":"Marketing / Ads","description":"FB Boost","amount":15,"currency":"USD","incurred_on":"2026-12-23","data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_by":null,"created_at":"2026-12-23T17:58:27.597958+00:00","updated_at":"2026-12-23T17:58:27.597958+00:00"}]
+- Detail: [{"id":"979378a9-6882-4963-b6b0-bd753d99c6b0","company_id":"14e59b47-1819-4a56-a6d0-18f32ac61d4f","location_id":null,"sales_channel_id":"83337fb7-d88b-41d4-9500-af98fca981fb","category":"Marketing / Ads","description":"FB Boost","amount":15,"currency":"USD","incurred_on":"2026-12-23","data_origin":"native","external_id":null,"sync_status":"none","last_synced_at":null,"created_by":null,"created_at":"2026-12-23T18:10:45.210556+00:00","updated_at":"2026-12-23T18:10:45.210556+00:00"}]
 
 ### PASS — Employee without finance permission cannot read expenses
 
@@ -859,7 +859,7 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 7
 - Expected: Success
 - Actual: HTTP 201
-- Detail: [{"id":"bcd93d58-3e2d-45cc-be5d-e0190d6cd728"}]
+- Detail: [{"id":"2c52f387-285d-45dc-a4f7-5fa419ccf7b2"}]
 
 ### PASS — vault_secret_id column is inaccessible to authenticated role
 
@@ -873,7 +873,7 @@ Try rerunning the command with --debug to troubleshoot the error.
 - Stage: Stage 7
 - Expected: imported=1, skipped=1
 - Actual: HTTP 200
-- Detail: {"errors": [], "failed": 0, "run_id": "7e035ea1-be6c-4976-83c2-05dadf45db57", "skipped": 1, "imported": 1, "received": 2}
+- Detail: {"errors": [], "failed": 0, "run_id": "71992d8e-703c-4e51-8426-e8977f899021", "skipped": 1, "imported": 1, "received": 2}
 
 ### PASS — Employee without integrations permission cannot import orders
 

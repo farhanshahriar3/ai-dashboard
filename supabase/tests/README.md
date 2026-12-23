@@ -25,7 +25,15 @@ Check overlapping stock, order and import operations:
 node supabase/tests/run-commerce-concurrency-tests.js
 ```
 
-The four suites use separate fixtures and can run at the same time. Each writes
+Check sign-up, email links, password recovery, sessions, server-side route
+protection and company onboarding. This starts the app on port 3100 against the
+local stack, or uses a running one if `APP_URL` is set:
+
+```powershell
+node supabase/tests/run-auth-tests.js
+```
+
+The five suites use separate fixtures and can run at the same time. Each writes
 its own `*-test-report.md` and `*-test-report.json`. Set `SUPABASE_CLI` to the CLI
 path if it is not found automatically.
 

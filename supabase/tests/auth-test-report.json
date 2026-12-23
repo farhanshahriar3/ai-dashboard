@@ -1,0 +1,235 @@
+{
+  "runId": "astro_rls_test_41b30064881d46eb88362b8cd1a07e91",
+  "generatedAt": "2026-12-23T18:10:38.669Z",
+  "totals": {
+    "pass": 44,
+    "fail": 0
+  },
+  "error": null,
+  "cleanup": {
+    "success": true,
+    "remaining": []
+  },
+  "results": [
+    {
+      "area": "Route protection",
+      "name": "Signed-out visitor is sent to sign-in",
+      "result": "PASS"
+    },
+    {
+      "area": "Route protection",
+      "name": "Signed-out visitor receives no dashboard content",
+      "result": "PASS"
+    },
+    {
+      "area": "Route protection",
+      "name": "The requested page is remembered",
+      "result": "PASS"
+    },
+    {
+      "area": "Route protection",
+      "name": "Sign-in page opens for everyone",
+      "result": "PASS"
+    },
+    {
+      "area": "Route protection",
+      "name": "A forged session cookie is refused",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-up",
+      "name": "No session before the email is confirmed",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-up",
+      "name": "Sign-in is refused before confirmation",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-up",
+      "name": "A short password is refused by the server",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "The link returns to the app callback",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "The callback signs the user in",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "The dashboard opens after confirmation",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "A signed-in user skips the sign-in page",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "The callback link cannot be reused by someone else",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "A used email link shows the sign-in page with a reason",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "The callback never redirects to another site",
+      "result": "PASS"
+    },
+    {
+      "area": "Email confirmation",
+      "name": "A resent link confirms the email, and sign-in then works",
+      "result": "PASS"
+    },
+    {
+      "area": "Profile",
+      "name": "Sign-up creates one profile, visible only to its owner",
+      "result": "PASS"
+    },
+    {
+      "area": "Profile",
+      "name": "Every profile field is saved",
+      "result": "PASS"
+    },
+    {
+      "area": "Profile",
+      "name": "Another user's profile cannot be changed",
+      "result": "PASS"
+    },
+    {
+      "area": "Profile",
+      "name": "The profile owner cannot be changed",
+      "result": "PASS"
+    },
+    {
+      "area": "Profile",
+      "name": "An oversized field is refused",
+      "result": "PASS"
+    },
+    {
+      "area": "Onboarding",
+      "name": "Two companies can be created",
+      "result": "PASS"
+    },
+    {
+      "area": "Onboarding",
+      "name": "The creator is the active, company-wide owner of both",
+      "result": "PASS"
+    },
+    {
+      "area": "Onboarding",
+      "name": "A slug that is taken is reported as a duplicate",
+      "result": "PASS"
+    },
+    {
+      "area": "Onboarding",
+      "name": "The failed attempt leaves nothing behind",
+      "result": "PASS"
+    },
+    {
+      "area": "Onboarding",
+      "name": "A signed-out visitor cannot create a company",
+      "result": "PASS"
+    },
+    {
+      "area": "Company access",
+      "name": "Another user sees no companies",
+      "result": "PASS"
+    },
+    {
+      "area": "Company access",
+      "name": "Another user cannot open the company by its id",
+      "result": "PASS"
+    },
+    {
+      "area": "Company access",
+      "name": "Nobody can add themselves to a company",
+      "result": "PASS"
+    },
+    {
+      "area": "Company access",
+      "name": "Roles cannot be edited directly",
+      "result": "PASS"
+    },
+    {
+      "area": "Company access",
+      "name": "A suspended membership does not open the company",
+      "result": "PASS"
+    },
+    {
+      "area": "Sessions",
+      "name": "An expired session that cannot be renewed is signed out",
+      "result": "PASS"
+    },
+    {
+      "area": "Sessions",
+      "name": "Its cookies are cleared",
+      "result": "PASS"
+    },
+    {
+      "area": "Sessions",
+      "name": "An expired session is renewed by the server",
+      "result": "PASS"
+    },
+    {
+      "area": "Sessions",
+      "name": "The renewed session keeps working",
+      "result": "PASS"
+    },
+    {
+      "area": "Password recovery",
+      "name": "The email link opens the new-password page",
+      "result": "PASS"
+    },
+    {
+      "area": "Password recovery",
+      "name": "The new-password page loads",
+      "result": "PASS"
+    },
+    {
+      "area": "Password recovery",
+      "name": "The old password stops working",
+      "result": "PASS"
+    },
+    {
+      "area": "Password recovery",
+      "name": "An unknown address gets the same answer",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-in",
+      "name": "The new password works",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-in",
+      "name": "Both companies are there after signing back in",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-out",
+      "name": "The dashboard closes after signing out",
+      "result": "PASS"
+    },
+    {
+      "area": "Sign-out",
+      "name": "The old session cannot be renewed",
+      "result": "PASS"
+    },
+    {
+      "area": "Browser code",
+      "name": "Contains the public key and never the service-role key",
+      "result": "PASS"
+    }
+  ]
+}
