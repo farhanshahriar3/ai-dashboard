@@ -5,6 +5,7 @@ import { Search, Mail, Menu, Command } from "lucide-react";
 import { useDashboard } from "@/context/dashboard-context";
 import { NotificationsPopover } from "@/components/ui/notifications-popover";
 import { ProfileDropdown } from "@/components/ui/profile-dropdown";
+import { CompanySwitcher } from "@/components/layout/company-switcher";
 import { useToast } from "@/context/toast-context";
 
 export function TopHeader() {
@@ -40,8 +41,10 @@ export function TopHeader() {
         </div>
       </div>
 
-      {/* Right: Quick actions, messages, notifications, profile */}
+      {/* Right: Company switcher, quick actions, messages, notifications, profile */}
       <div className="flex items-center gap-2 sm:gap-3">
+        <CompanySwitcher />
+
         {/* Direct Messages / Mail preview */}
         <button
           onClick={() => showToast("Inbox", "No unread direct messages.")}

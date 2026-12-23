@@ -1,6 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import type {
+  AppModule,
+  CompanyMemberPermissionRow,
+  CompanyMemberRow,
+  CompanyRow,
+  OperatingModel,
+} from "@/types/database";
 import {
   Project,
   Task,
@@ -29,18 +37,43 @@ import {
 } from "@/data/mock-data";
 import { getRealDateOffset } from "@/lib/utils";
 
+export interface AuthActionResult {
+  ok: boolean;
+  error?: string;
+  needsEmailConfirmation?: boolean;
+}
+
+export interface CompanyMembershipContext {
+  company: CompanyRow;
+  membership: CompanyMemberRow;
+  permissions: CompanyMemberPermissionRow[];
+}
+
 interface DashboardContextType {
   // User Profile & Authentication
   currentUser: UserProfile;
   isAuthenticated: boolean;
-  updateProfile: (updatedData: Partial<UserProfile>) => void;
-  login: (email: string, password: string, name?: string) => void;
-  signup: (name: string, email: string, password: string) => void;
-  logout: () => void;
+  isAuthLoading: boolean;
+  supabaseUserId: string | null;
+  updateProfile: (updatedData: Partial<UserProfile>) => Promise<void>;
+  login: (email: string, password: string, name?: string) => Promise<AuthActionResult>;
+  signup: (name: string, email: string, password: string) => Promise<AuthActionResult>;
+  loginWithOAuth: (provider: "google" | "github") => Promise<AuthActionResult>;
+  logout: () => Promise<void>;
   isAuthModalOpen: boolean;
   setIsAuthModalOpen: (open: boolean) => void;
   authMode: "login" | "signup";
   setAuthMode: (mode: "login" | "signup") => void;
+
+  // Multi-Tenant Company & Onboarding Context
+  companies: CompanyMembershipContext[];
+  activeCompany: CompanyMembershipContext | null;
+  setActiveCompanyId: (companyId: string) => void;
+  refreshCompanies: () => Promise<void>;
+  isOnboardingOpen: boolean;
+  setIsOnboardingOpen: (open: boolean) => void;
+  hasModulePermission: (module: AppModule, action?: "read" | "write" | "delete" | "approve") => boolean;
+  activeOperatingModel: OperatingModel | null;
 
   // Navigation & Layout
   activeTab: string;
@@ -117,9 +150,16 @@ const DashboardContext = createContext<DashboardContextType | undefined>(undefin
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
   // Authentication & User Profile State
   const [currentUser, setCurrentUser] = useState<UserProfile>(INITIAL_USER_PROFILE);
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
+  const [supabaseUserId, setSupabaseUserId] = useState<string | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
+
+  // Multi-Tenant Company & Onboarding State
+  const [companies, setCompanies] = useState<CompanyMembershipContext[]>([]);
+  const [activeCompanyId, setActiveCompanyIdState] = useState<string | null>(null);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(false);
 
   // Navigation
   const [activeTab, setActiveTab] = useState<string>("Dashboard");
@@ -189,66 +229,285 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     setSidebarCollapsed((prev) => !prev);
   }, []);
 
-  // Update Profile Method
-  const updateProfile = useCallback((updatedData: Partial<UserProfile>) => {
-    setCurrentUser((prev) => {
-      const next = { ...prev, ...updatedData };
-      if (updatedData.name) {
-        next.initials = updatedData.name
-          .split(" ")
-          .map((n) => n[0])
-          .join("")
-          .toUpperCase()
-          .slice(0, 2);
+  const getSafeSupabase = useCallback(() => {
+    try {
+      return getSupabaseBrowserClient();
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const loadUserWorkspace = useCallback(
+    async (userId: string, email: string | undefined, fallbackName?: string) => {
+      const supabase = getSafeSupabase();
+      if (!supabase) return;
+
+      const [{ data: profile }, { data: memberships }] = await Promise.all([
+        supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
+        supabase
+          .from("company_members")
+          .select("*, company:companies(*)")
+          .eq("user_id", userId)
+          .eq("status", "active")
+          .order("created_at", { ascending: true }),
+      ]);
+
+      const resolvedName =
+        profile?.full_name ||
+        fallbackName ||
+        (email ? email.split("@")[0].replace(/[._]/g, " ") : "ASTRO User");
+
+      const initials = resolvedName
+        .split(" ")
+        .filter(Boolean)
+        .map((n: string) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2) || "AU";
+
+      setCurrentUser((prev) => ({
+        ...prev,
+        id: userId,
+        name: resolvedName,
+        email: email || prev.email,
+        phone: profile?.phone || prev.phone,
+        title: profile?.job_title || prev.title,
+        avatarUrl: profile?.avatar_url || prev.avatarUrl,
+        initials,
+      }));
+
+      const rawMemberships = (memberships || []) as Array<
+        CompanyMemberRow & { company: CompanyRow | null }
+      >;
+
+      const validMemberships = rawMemberships.filter(
+        (m): m is CompanyMemberRow & { company: CompanyRow } => Boolean(m.company)
+      );
+
+      const enriched: CompanyMembershipContext[] = await Promise.all(
+        validMemberships.map(async (m) => {
+          const { data: perms } = await supabase
+            .from("company_member_permissions")
+            .select("*")
+            .eq("company_id", m.company_id)
+            .eq("user_id", userId);
+
+          const { company, ...membership } = m;
+          return {
+            company,
+            membership,
+            permissions: (perms || []) as CompanyMemberPermissionRow[],
+          };
+        })
+      );
+
+      setCompanies(enriched);
+
+      if (enriched.length > 0) {
+        const storedId =
+          typeof window !== "undefined"
+            ? window.localStorage.getItem("astro_active_company_id")
+            : null;
+        const matched = enriched.find((c) => c.company.id === storedId);
+        const chosenId = matched ? matched.company.id : enriched[0].company.id;
+        setActiveCompanyIdState(chosenId);
+        setCurrentUser((prev) => ({
+          ...prev,
+          role: (matched || enriched[0]).membership.role,
+        }));
+      } else {
+        setActiveCompanyIdState(null);
+        setIsOnboardingOpen(true);
       }
-      return next;
+    },
+    [getSafeSupabase]
+  );
+
+  const refreshCompanies = useCallback(async () => {
+    if (!supabaseUserId) return;
+    await loadUserWorkspace(supabaseUserId, currentUser.email, currentUser.name);
+  }, [supabaseUserId, currentUser.email, currentUser.name, loadUserWorkspace]);
+
+  const setActiveCompanyId = useCallback(
+    (companyId: string) => {
+      setActiveCompanyIdState(companyId);
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("astro_active_company_id", companyId);
+      }
+      const selected = companies.find((c) => c.company.id === companyId);
+      if (selected) {
+        setCurrentUser((prev) => ({ ...prev, role: selected.membership.role }));
+      }
+    },
+    [companies]
+  );
+
+  // Hydrate Supabase Auth session & listen for auth changes
+  useEffect(() => {
+    const supabase = getSafeSupabase();
+    if (!supabase) {
+      setIsAuthLoading(false);
+      return;
+    }
+
+    let mounted = true;
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!mounted) return;
+        const sessionUser = data.session?.user;
+        if (sessionUser) {
+          setSupabaseUserId(sessionUser.id);
+          setIsAuthenticated(true);
+          loadUserWorkspace(
+            sessionUser.id,
+            sessionUser.email,
+            sessionUser.user_metadata?.full_name as string | undefined
+          ).finally(() => {
+            if (mounted) setIsAuthLoading(false);
+          });
+        } else {
+          setIsAuthenticated(false);
+          setSupabaseUserId(null);
+          setIsAuthLoading(false);
+        }
+      })
+      .catch(() => {
+        if (mounted) setIsAuthLoading(false);
+      });
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      const sessionUser = session?.user;
+      if (sessionUser) {
+        setSupabaseUserId(sessionUser.id);
+        setIsAuthenticated(true);
+        void loadUserWorkspace(
+          sessionUser.id,
+          sessionUser.email,
+          sessionUser.user_metadata?.full_name as string | undefined
+        );
+      } else {
+        setSupabaseUserId(null);
+        setIsAuthenticated(false);
+        setCompanies([]);
+        setActiveCompanyIdState(null);
+      }
     });
-  }, []);
 
-  // Auth Methods
-  const login = useCallback((email: string, password: string, name?: string) => {
-    setIsAuthenticated(true);
-    const resolvedName = name || email.split("@")[0].replace(".", " ") || "Michael";
-    const formattedName = resolvedName
-      .split(" ")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
+    return () => {
+      mounted = false;
+      subscription.subscription.unsubscribe();
+    };
+  }, [getSafeSupabase, loadUserWorkspace]);
 
-    const initials = formattedName
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
+  // Update Profile Method (persists to public.profiles when authenticated)
+  const updateProfile = useCallback(
+    async (updatedData: Partial<UserProfile>) => {
+      setCurrentUser((prev) => {
+        const next = { ...prev, ...updatedData };
+        if (updatedData.name) {
+          next.initials = updatedData.name
+            .split(" ")
+            .filter(Boolean)
+            .map((n) => n[0])
+            .join("")
+            .toUpperCase()
+            .slice(0, 2);
+        }
+        return next;
+      });
 
-    setCurrentUser((prev) => ({
-      ...prev,
-      name: formattedName,
-      email,
-      initials,
-    }));
-  }, []);
+      const supabase = getSafeSupabase();
+      if (supabase && supabaseUserId) {
+        await supabase
+          .from("profiles")
+          .update({
+            ...(updatedData.name !== undefined ? { full_name: updatedData.name } : {}),
+            ...(updatedData.phone !== undefined ? { phone: updatedData.phone } : {}),
+            ...(updatedData.title !== undefined ? { job_title: updatedData.title } : {}),
+            ...(updatedData.avatarUrl !== undefined ? { avatar_url: updatedData.avatarUrl } : {}),
+          })
+          .eq("id", supabaseUserId);
+      }
+    },
+    [getSafeSupabase, supabaseUserId]
+  );
 
-  const signup = useCallback((name: string, email: string, password: string) => {
-    setIsAuthenticated(true);
-    const initials = name
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
+  // Real Supabase Auth Methods
+  const login = useCallback(
+    async (email: string, password: string): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) {
+        return { ok: false, error: "Supabase client is not configured." };
+      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      return { ok: true };
+    },
+    [getSafeSupabase]
+  );
 
-    setCurrentUser((prev) => ({
-      ...prev,
-      name,
-      email,
-      initials,
-    }));
-  }, []);
+  const signup = useCallback(
+    async (name: string, email: string, password: string): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) {
+        return { ok: false, error: "Supabase client is not configured." };
+      }
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name } },
+      });
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      if (data.session && data.user) {
+        await supabase
+          .from("profiles")
+          .update({ full_name: name })
+          .eq("id", data.user.id);
+        return { ok: true };
+      }
+      return { ok: true, needsEmailConfirmation: true };
+    },
+    [getSafeSupabase]
+  );
 
-  const logout = useCallback(() => {
+  const loginWithOAuth = useCallback(
+    async (provider: "google" | "github"): Promise<AuthActionResult> => {
+      const supabase = getSafeSupabase();
+      if (!supabase) {
+        return { ok: false, error: "Supabase client is not configured." };
+      }
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
+        },
+      });
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      return { ok: true };
+    },
+    [getSafeSupabase]
+  );
+
+  const logout = useCallback(async () => {
+    const supabase = getSafeSupabase();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
     setIsAuthenticated(false);
-  }, []);
+    setSupabaseUserId(null);
+    setCompanies([]);
+    setActiveCompanyIdState(null);
+    setCurrentUser(INITIAL_USER_PROFILE);
+  }, [getSafeSupabase]);
 
   // Global Keyboard Shortcut for Command Palette (⌘K or ⌘F or Ctrl+K)
   useEffect(() => {
@@ -454,19 +713,55 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       ? ANALYTICS_DATA_30D
       : ANALYTICS_DATA_90D;
 
+  const activeCompany =
+    companies.find((c) => c.company.id === activeCompanyId) || companies[0] || null;
+
+  const activeOperatingModel: OperatingModel | null =
+    activeCompany?.company.settings?.operating_model || null;
+
+  const hasModulePermission = useCallback(
+    (module: AppModule, action: "read" | "write" | "delete" | "approve" = "read"): boolean => {
+      if (!activeCompany) return true; // Demo fallback when no tenant is active
+      if (
+        activeCompany.membership.role === "owner" ||
+        activeCompany.membership.role === "admin"
+      ) {
+        return true;
+      }
+      const perm = activeCompany.permissions.find((p) => p.module === module);
+      if (!perm) return false;
+      if (action === "read") return perm.can_read;
+      if (action === "write") return perm.can_write;
+      if (action === "delete") return perm.can_delete;
+      return perm.can_approve;
+    },
+    [activeCompany]
+  );
+
   return (
     <DashboardContext.Provider
       value={{
         currentUser,
         isAuthenticated,
+        isAuthLoading,
+        supabaseUserId,
         updateProfile,
         login,
         signup,
+        loginWithOAuth,
         logout,
         isAuthModalOpen,
         setIsAuthModalOpen,
         authMode,
         setAuthMode,
+        companies,
+        activeCompany,
+        setActiveCompanyId,
+        refreshCompanies,
+        isOnboardingOpen,
+        setIsOnboardingOpen,
+        hasModulePermission,
+        activeOperatingModel,
         activeTab,
         setActiveTab,
         sidebarCollapsed,

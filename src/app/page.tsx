@@ -28,6 +28,7 @@ import { ImportDataModal } from "@/components/modals/import-data-modal";
 import { AddMemberModal } from "@/components/modals/add-member-modal";
 import { DownloadAppModal } from "@/components/modals/download-app-modal";
 import { AuthModal } from "@/components/modals/auth-modal";
+import { OnboardingModal } from "@/components/modals/onboarding-modal";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { useDashboard } from "@/context/dashboard-context";
 
@@ -108,6 +109,7 @@ export default function DashboardPage() {
       <AddMemberModal />
       <DownloadAppModal />
       <AuthModal />
+      <OnboardingModal />
       <CommandPalette />
     </div>
   );

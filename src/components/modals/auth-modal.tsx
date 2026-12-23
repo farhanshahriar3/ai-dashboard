@@ -8,40 +8,64 @@ import { useDashboard } from "@/context/dashboard-context";
 import { useToast } from "@/context/toast-context";
 
 export function AuthModal() {
-  const { isAuthModalOpen, setIsAuthModalOpen, authMode, setAuthMode, login, signup } = useDashboard();
+  const {
+    isAuthModalOpen,
+    setIsAuthModalOpen,
+    authMode,
+    setAuthMode,
+    login,
+    signup,
+    loginWithOAuth,
+  } = useDashboard();
   const { showToast } = useToast();
 
-  const [email, setEmail] = useState("tmichael20@mail.com");
-  const [password, setPassword] = useState("••••••••••••");
-  const [name, setName] = useState("Totok Michael");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim() || !password) return;
 
     setIsSubmitting(true);
+    setErrorMessage(null);
 
-    setTimeout(() => {
-      if (authMode === "login") {
-        login(email.trim(), password, name);
-        showToast("Welcome back!", `Signed in as ${name || email}.`);
-      } else {
-        signup(name.trim() || "New Member", email.trim(), password);
-        showToast("Account Created!", `Welcome to ASTRO, ${name}.`);
-      }
-
+    if (authMode === "login") {
+      const result = await login(email.trim(), password);
       setIsSubmitting(false);
+      if (!result.ok) {
+        setErrorMessage(result.error || "Sign in failed.");
+        return;
+      }
+      showToast("Welcome back!", `Signed in as ${email.trim()}.`);
       setIsAuthModalOpen(false);
-    }, 400);
+    } else {
+      const result = await signup(name.trim() || "New Member", email.trim(), password);
+      setIsSubmitting(false);
+      if (!result.ok) {
+        setErrorMessage(result.error || "Account creation failed.");
+        return;
+      }
+      if (result.needsEmailConfirmation) {
+        showToast(
+          "Confirm your email",
+          "Check your inbox to verify your account before signing in."
+        );
+      } else {
+        showToast("Account Created!", `Welcome to ASTRO, ${name.trim() || email.trim()}.`);
+      }
+      setIsAuthModalOpen(false);
+    }
   };
 
-  const handleQuickDemo = (demoName: string, demoEmail: string) => {
-    setName(demoName);
-    setEmail(demoEmail);
-    login(demoEmail, "demo-pass", demoName);
-    showToast("Switched User", `Active session changed to ${demoName}.`);
-    setIsAuthModalOpen(false);
+  const handleOAuth = async (provider: "google" | "github") => {
+    setErrorMessage(null);
+    const result = await loginWithOAuth(provider);
+    if (!result.ok) {
+      setErrorMessage(result.error || `${provider} sign-in failed.`);
+    }
   };
 
   return (
@@ -79,28 +103,12 @@ export function AuthModal() {
           </button>
         </div>
 
-        {/* Quick Demo Pre-fill Pill Bar */}
-        <div className="p-3 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/80 text-xs">
-          <span className="font-bold text-emerald-900 dark:text-emerald-300 block mb-1.5">
-            Quick Switch Demo Profiles:
-          </span>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickDemo("Totok Michael", "tmichael20@mail.com")}
-              className="px-2.5 py-1 rounded-xl bg-white dark:bg-[#14221C] border border-emerald-300 dark:border-emerald-700 text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 transition-colors"
-            >
-              Totok Michael (Admin)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo("Alexandra Deff", "alexandra.d@astro.io")}
-              className="px-2.5 py-1 rounded-xl bg-white dark:bg-[#14221C] border border-emerald-300 dark:border-emerald-700 text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 transition-colors"
-            >
-              Alexandra Deff (Lead)
-            </button>
+        {/* Error banner */}
+        {errorMessage && (
+          <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs font-medium text-rose-700 dark:text-rose-300">
+            {errorMessage}
           </div>
-        </div>
+        )}
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -185,11 +193,7 @@ export function AuthModal() {
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
-            onClick={() => {
-              login("google.user@astro.io", "demo", "Google User");
-              showToast("Google Auth", "Authenticated via Google SSO.");
-              setIsAuthModalOpen(false);
-            }}
+            onClick={() => handleOAuth("google")}
             className="flex items-center justify-center gap-2 py-2.5 rounded-2xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
           >
             <Chrome className="w-4 h-4 text-rose-500" />
@@ -197,11 +201,7 @@ export function AuthModal() {
           </button>
           <button
             type="button"
-            onClick={() => {
-              login("github.dev@astro.io", "demo", "GitHub Developer");
-              showToast("GitHub Auth", "Authenticated via GitHub OAuth.");
-              setIsAuthModalOpen(false);
-            }}
+            onClick={() => handleOAuth("github")}
             className="flex items-center justify-center gap-2 py-2.5 rounded-2xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
           >
             <Github className="w-4 h-4 text-neutral-800 dark:text-neutral-200" />
