@@ -12,6 +12,25 @@ Run overlapping-session lock-order and authorization tests separately:
 node supabase/tests/run-concurrency-tests.js
 ```
 
+Check business rules (location scope, module permissions, tenant isolation,
+stock and order lifecycle, history protection, imports, reporting, schema):
+
+```powershell
+node supabase/tests/run-integrity-tests.js
+```
+
+Check overlapping stock, order and import operations:
+
+```powershell
+node supabase/tests/run-commerce-concurrency-tests.js
+```
+
+The four suites use separate fixtures and can run at the same time. Each writes
+its own `*-test-report.md` and `*-test-report.json`. Set `SUPABASE_CLI` to the CLI
+path if it is not found automatically.
+
+Passing concurrency scenarios covers only the interleavings listed in the reports.
+
 The concurrency runner uses dedicated local `psql` sessions to hold and release
 fixture row locks while authenticated PostgREST operations are in flight. It
 confirms a lock wait before accepting a scenario as concurrent, then verifies

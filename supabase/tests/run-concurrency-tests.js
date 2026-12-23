@@ -1085,14 +1085,9 @@ async function main() {
         UPDATE public.company_members
         SET status = 'suspended'
         WHERE company_id = ${companyId}
-          AND user_id = ${concurrentEmployeeId};
+          AND user_id = ${employeeId};
       `,
-      resolutionSql: `
-        UPDATE public.company_members
-        SET status = 'active'
-        WHERE company_id = ${companyId}
-          AND user_id = ${concurrentEmployeeId};
-      `,
+      resolutionSql: "",
       request: () => restRequest(
         status,
         apiKey,
@@ -1112,7 +1107,11 @@ async function main() {
           SELECT count(*) AS count
           FROM public.company_member_permissions
           WHERE company_id = ${companyId}
-            AND user_id = ${concurrentEmployeeId};
+            AND user_id = ${employeeId};
+        `);
+        dbAdmin(`
+          UPDATE public.company_members SET status = 'active'
+          WHERE company_id = ${companyId} AND user_id = ${employeeId};
         `);
         const permissionCount = Number((rows[0] && rows[0].count) || 0);
         const passed = response.status === 400 &&
@@ -1250,7 +1249,11 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(`Concurrency suite failed: ${error.message}`);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(`Concurrency suite failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { PsqlSession, errorCode, results, runLockedRace, sqlLiteral, waitForBlockers };

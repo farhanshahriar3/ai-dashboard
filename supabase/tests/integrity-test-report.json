@@ -1,0 +1,1875 @@
+{
+  "runId": "astro_rls_test_3c9d7f2824c34ea29063028d521f5415",
+  "generatedAt": "2026-12-23T17:58:42.630Z",
+  "totals": {
+    "pass": 310,
+    "fail": 0
+  },
+  "error": null,
+  "cleanup": {
+    "success": true,
+    "remaining": []
+  },
+  "results": [
+    {
+      "area": "Location scope",
+      "name": "Scoped employee reads orders at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"b36acf10-2b9e-4cf0-8574-ff19e6d30d63\"}]"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read orders with another location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read orders with no location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee reads order_items at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"3f03de48-8cff-44f2-a815-be1c01216220\"}]"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read order_items with another location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read order_items with no location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee reads shipments at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"2b0cb1a6-f778-4d80-89a8-357d8893700d\"}]"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read shipments with another location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read shipments with no location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee reads payments at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"8e994595-ae69-41cf-ac91-083a3b9cad62\"}]"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read payments with another location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot read payments with no location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee adds shipments at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot add shipments at another location",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"shipments\\\"\"}"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee adds payments at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot add payments at another location",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"payments\\\"\"}"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot update shipments at another location",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee sees stock only at assigned location",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"location_id\":\"1c67b60a-3794-4e2a-8e14-fa4c1197c910\"}]"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot create an order with another location",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Access to this location scope is denied\"}"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot adjust stock with another location",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Access to this location scope is denied\"}"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot create an order with no location",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Access to this location scope is denied\"}"
+    },
+    {
+      "area": "Location scope",
+      "name": "Scoped employee cannot adjust stock with no location",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Access to this location scope is denied\"}"
+    },
+    {
+      "area": "Location scope",
+      "name": "Deactivated location hides orders from its employee",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Deactivated location hides order_items from its employee",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Location scope",
+      "name": "Deactivated location blocks new orders by its employee",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Access to this location scope is denied\"}"
+    },
+    {
+      "area": "Projects",
+      "name": "Company-wide manager reads the located project they created",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"1cf5c026-6251-4a93-a6f1-33ff56b2421e\"}]"
+    },
+    {
+      "area": "Projects",
+      "name": "Company-wide manager edits the located project they created",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"1cf5c026-6251-4a93-a6f1-33ff56b2421e\"}]"
+    },
+    {
+      "area": "Projects",
+      "name": "Company-wide manager still needs project membership",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Projects",
+      "name": "Company-wide manager assigns a company-wide employee",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Projects",
+      "name": "Scoped employee without the location still cannot be assigned",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"project_members\\\"\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from categories",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from company_member_permissions",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from company_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from customers",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from expenses",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from integration_audit_logs",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from integration_connections",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from integration_sync_runs",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from integration_webhook_events",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from inventory_balances",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from inventory_movements",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from location_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from locations",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from order_items",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from orders",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from payments",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from product_variants",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from products",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from project_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from projects",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from sales_channels",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from shipments",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner reads no company data from sync_conflicts",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by adjust_inventory_stock",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Inventory write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by create_order_with_items",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by import_external_orders",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Integrations write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by get_company_bi_summary",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by get_bi_channel_performance",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by get_bi_product_performance",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by get_company_settings",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active company owner access is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by create_project_with_membership",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active company membership is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Company B owner is refused by transfer_company_ownership",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an active company owner can transfer ownership\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from categories",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from company_member_permissions",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from company_members",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"company_id\":\"ae04b880-f297-431d-9e5b-743c925a91aa\"}]"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from customers",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from expenses",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from integration_audit_logs",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from integration_connections",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from integration_sync_runs",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from integration_webhook_events",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from inventory_balances",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from inventory_movements",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from location_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from locations",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from order_items",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from orders",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from payments",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from product_variants",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from products",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from project_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from projects",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from sales_channels",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from shipments",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member reads no company data from sync_conflicts",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by adjust_inventory_stock",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Inventory write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by create_order_with_items",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by import_external_orders",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Integrations write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by get_company_bi_summary",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by get_bi_channel_performance",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by get_bi_product_performance",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by get_company_settings",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active company owner access is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by create_project_with_membership",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active company membership is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Suspended member is refused by transfer_company_ownership",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an active company owner can transfer ownership\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from categories",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from company_member_permissions",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from company_members",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"company_id\":\"ae04b880-f297-431d-9e5b-743c925a91aa\"}]"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from customers",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from expenses",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from integration_audit_logs",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from integration_connections",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from integration_sync_runs",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from integration_webhook_events",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from inventory_balances",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from inventory_movements",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from location_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from locations",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from order_items",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from orders",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from payments",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from product_variants",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from products",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from project_members",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from projects",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from sales_channels",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from shipments",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member reads no company data from sync_conflicts",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by adjust_inventory_stock",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Inventory write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by create_order_with_items",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by import_external_orders",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Integrations write permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by get_company_bi_summary",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by get_bi_channel_performance",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by get_bi_product_performance",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Analytics read permission is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by get_company_settings",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active company owner access is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by create_project_with_membership",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Active company membership is required\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Pending member is refused by transfer_company_ownership",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Only an active company owner can transfer ownership\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read profiles",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read companies",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read categories",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read company_member_permissions",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read company_members",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read customers",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read expenses",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read integration_audit_logs",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read integration_connections",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read integration_sync_runs",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read integration_webhook_events",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read inventory_balances",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read inventory_movements",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read location_members",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read locations",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read order_items",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read orders",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read payments",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read product_variants",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read products",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read project_members",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read projects",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read sales_channels",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read shipments",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Signed-out visitor cannot read sync_conflicts",
+      "result": "PASS",
+      "actual": "401"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a product in another company's category",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is not present in table \\\"categories\\\".\",\"hint\":null,\"message\":\"insert or update on table \\\"products\\\" violates foreign key const"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a variant of another company's product",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is not present in table \\\"products\\\".\",\"hint\":null,\"message\":\"insert or update on table \\\"product_variants\\\" violates foreign key"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a channel at another company's location",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is not present in table \\\"locations\\\".\",\"hint\":null,\"message\":\"insert or update on table \\\"sales_channels\\\" violates foreign key"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a expense on another company's channel",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is not present in table \\\"sales_channels\\\".\",\"hint\":null,\"message\":\"insert or update on table \\\"expenses\\\" violates foreign key c"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a expense at another company's location",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is not present in table \\\"locations\\\".\",\"hint\":null,\"message\":\"insert or update on table \\\"expenses\\\" violates foreign key constr"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a shipment for another company's order",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"shipments\\\"\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a payment for another company's order",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"payments\\\"\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a integration on another company's channel",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is not present in table \\\"sales_channels\\\".\",\"hint\":null,\"message\":\"insert or update on table \\\"integration_connections\\\" violate"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Rejects a permission for another company's member",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Module permissions require an active company membership\"}"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Order cannot use another company's customer",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, customer_id)=(ae04b880-f297-431d-9e5b-743c925a91aa, 78117141-b6d3-45db-9e08-f8fb2a39ccc6) is not present in table \\\""
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Order cannot use another company's channel",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, sales_channel_id)=(ae04b880-f297-431d-9e5b-743c925a91aa, c068478b-4465-4e8b-afe4-42107e540ba6) is not present in tab"
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Order cannot use another company's location",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key (company_id, location_id)=(ae04b880-f297-431d-9e5b-743c925a91aa, 1e3084e9-a390-4f36-99e4-046765a75b0e) is not present in table \\\""
+    },
+    {
+      "area": "Tenant isolation",
+      "name": "Order cannot use another company's variant",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":null,\"hint\":null,\"message\":\"Product variant not found in company\"}"
+    },
+    {
+      "area": "Roles",
+      "name": "Employee cannot promote themselves",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.company_members TO authenticated;\",\"messag"
+    },
+    {
+      "area": "Roles",
+      "name": "Employee cannot widen their own scope",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.company_members TO authenticated;\",\"messag"
+    },
+    {
+      "area": "Roles",
+      "name": "Outsider cannot join a company",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.company_members TO authenticated;\",\"messag"
+    },
+    {
+      "area": "Roles",
+      "name": "Employee cannot raise their own permissions",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no sales permission: read denied",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no sales permission: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"sales_channels\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no sales permission: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"b643b5d9-b2d4-43d9-8a09-5c0cdde7a715\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"935e20f5-a034-4073-9fd2-91951189c5b4\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"sales_channels\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"935e20f5-a034-4073-9fd2-91951189c5b4\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+write: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"8efdc948-aba4-42c3-88b5-e6557994400d\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+write: write allowed",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+write: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"8efdc948-aba4-42c3-88b5-e6557994400d\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+delete: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"c770c749-3f25-4c81-9fce-d7e75476cda5\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+delete: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"sales_channels\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+delete: delete allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+approve: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"3e415ce9-531c-4ab8-a3fe-6a18ad8248c8\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+approve: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"sales_channels\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "sales read+approve: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"3e415ce9-531c-4ab8-a3fe-6a18ad8248c8\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no inventory permission: read denied",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no inventory permission: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"categories\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no inventory permission: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"39f64fee-0b88-4d7b-aff5-ef9c7d7eb41b\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d0daa149-aefc-43cb-9f88-a53a63bf2fce\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"categories\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d0daa149-aefc-43cb-9f88-a53a63bf2fce\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+write: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"548a1870-14c9-4463-b6d9-ddce8c2c4d2c\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+write: write allowed",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+write: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"548a1870-14c9-4463-b6d9-ddce8c2c4d2c\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+delete: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"90694807-c64d-42bd-abd8-a0448073b29e\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+delete: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"categories\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+delete: delete allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+approve: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"6820cdd1-8fda-4977-a931-44802d811eb3\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+approve: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"categories\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "inventory read+approve: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"6820cdd1-8fda-4977-a931-44802d811eb3\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no customers permission: read denied",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no customers permission: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"customers\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no customers permission: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d54a1291-ddfb-4348-a5ab-e54ec2318330\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"a9981dce-caf5-41f8-96f3-fe133418eff9\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"customers\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"a9981dce-caf5-41f8-96f3-fe133418eff9\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+write: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"ebc9371a-6076-45cd-ba08-ba93b8e2ce86\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+write: write allowed",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+write: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"ebc9371a-6076-45cd-ba08-ba93b8e2ce86\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+delete: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"ad08e4bd-7a3e-4e9f-b4d7-45d46edf90ca\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+delete: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"customers\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+delete: delete allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+approve: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d826cf3c-f9f5-48d3-9e9e-c2e4c52f6505\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+approve: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"customers\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "customers read+approve: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d826cf3c-f9f5-48d3-9e9e-c2e4c52f6505\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no finance permission: read denied",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no finance permission: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"expenses\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no finance permission: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"7db83f4e-a5e5-43b0-b35a-30a3cd8c76c4\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"a524ea32-875a-4f26-9a29-9cf8b252d132\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"expenses\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"a524ea32-875a-4f26-9a29-9cf8b252d132\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+write: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d66f326d-5e3b-41cb-8b1e-414295207865\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+write: write allowed",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+write: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d66f326d-5e3b-41cb-8b1e-414295207865\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+delete: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"02faf137-b054-460e-abdd-5336e805b4f7\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+delete: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"expenses\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+delete: delete allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+approve: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"5eac198a-6a3f-4d12-854b-c97b8cfb2668\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+approve: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"expenses\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "finance read+approve: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"5eac198a-6a3f-4d12-854b-c97b8cfb2668\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no integrations permission: read denied",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no integrations permission: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"integration_connections\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no integrations permission: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"d1784bd9-b117-45ec-8b2d-c4dcce90fe1e\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"45d725a2-6a5e-49ea-b126-866d8251ab4e\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"integration_connections\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"45d725a2-6a5e-49ea-b126-866d8251ab4e\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+write: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"43f304a1-8cfb-4d2d-b427-ebef5a9546e3\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+write: write allowed",
+      "result": "PASS",
+      "actual": "HTTP 201"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+write: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"43f304a1-8cfb-4d2d-b427-ebef5a9546e3\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+delete: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"c2577659-bb7d-47ea-814f-7e0eec8d673a\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+delete: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"integration_connections\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+delete: delete allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+approve: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"eaedb976-2e60-4417-94e2-dfb2c60cdc2f\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+approve: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"integration_connections\\\"\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "integrations read+approve: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"eaedb976-2e60-4417-94e2-dfb2c60cdc2f\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no orders permission: read denied",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no orders permission: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "no orders permission: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"abb265dd-e6a2-4956-9acc-73ba0bf902e5\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"96880332-4fe6-4065-8390-2b8b0e978c6c\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"96880332-4fe6-4065-8390-2b8b0e978c6c\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+write: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"ae4c5b6f-b171-44a8-af2c-5aeb60596364\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+write: write allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  \"c4f0fcdd-554f-4a53-8e03-4e1b735469f9\""
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+write: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"ae4c5b6f-b171-44a8-af2c-5aeb60596364\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+delete: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"7c54999b-194e-43ea-9efb-1ec90c43d318\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+delete: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+delete: delete allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  []"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+approve: read allowed",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"537d994d-675f-43b6-8443-7de9ee11d780\"}]"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+approve: write denied",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Orders write permission is required\"}"
+    },
+    {
+      "area": "Permission matrix",
+      "name": "orders read+approve: delete denied",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"537d994d-675f-43b6-8443-7de9ee11d780\"}]"
+    },
+    {
+      "area": "Provenance",
+      "name": "Imported customers cannot be edited",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Imported external records cannot be modified directly\"}"
+    },
+    {
+      "area": "Provenance",
+      "name": "Imported customers cannot be deleted",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Imported external records cannot be deleted directly\"}"
+    },
+    {
+      "area": "Provenance",
+      "name": "Imported expenses cannot be edited",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Imported external records cannot be modified directly\"}"
+    },
+    {
+      "area": "Provenance",
+      "name": "Imported expenses cannot be deleted",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Imported external records cannot be deleted directly\"}"
+    },
+    {
+      "area": "Provenance",
+      "name": "Imported orders cannot be edited",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Imported external records cannot be modified directly\"}"
+    },
+    {
+      "area": "Provenance",
+      "name": "Imported orders cannot be deleted",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Imported external records cannot be deleted directly\"}"
+    },
+    {
+      "area": "Provenance",
+      "name": "Users cannot label their own record as imported",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.customers TO authenticated;\",\"message\":\"pe"
+    },
+    {
+      "area": "Provenance",
+      "name": "Native record can be edited by an authorized user",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"30dc6b15-df86-40e9-9080-d5bc1a2c37a6\"}]"
+    },
+    {
+      "area": "Stock",
+      "name": "New order reserves stock",
+      "result": "PASS",
+      "actual": "10/3"
+    },
+    {
+      "area": "Stock",
+      "name": "Stock cannot be adjusted below the reserved quantity",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Stock cannot drop below the 3 units reserved for open orders\"}"
+    },
+    {
+      "area": "Stock",
+      "name": "Cancelling releases the reservation",
+      "result": "PASS",
+      "actual": "10/0"
+    },
+    {
+      "area": "Stock",
+      "name": "Cancelling twice releases once",
+      "result": "PASS",
+      "actual": "10/0"
+    },
+    {
+      "area": "Stock",
+      "name": "A cancelled order cannot be reopened",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"An order cannot change from cancelled to confirmed\"}"
+    },
+    {
+      "area": "Stock",
+      "name": "Shipping deducts stock and clears the reservation",
+      "result": "PASS",
+      "actual": "8/0"
+    },
+    {
+      "area": "Stock",
+      "name": "Delivering after shipping does not deduct again",
+      "result": "PASS",
+      "actual": "8/0"
+    },
+    {
+      "area": "Stock",
+      "name": "A delivered order cannot be cancelled",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"An order cannot change from delivered to cancelled\"}"
+    },
+    {
+      "area": "Stock",
+      "name": "A delivered order cannot be deleted",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"An order that has left stock cannot be deleted\"}"
+    },
+    {
+      "area": "Stock",
+      "name": "A delivered order can be returned without automatic restocking",
+      "result": "PASS",
+      "actual": "8/0"
+    },
+    {
+      "area": "Stock",
+      "name": "Delivering directly deducts stock once",
+      "result": "PASS",
+      "actual": "7/0"
+    },
+    {
+      "area": "Stock",
+      "name": "Deleting an open order releases its reservation",
+      "result": "PASS",
+      "actual": "7/0"
+    },
+    {
+      "area": "Stock",
+      "name": "A failed order leaves no order and no reservation",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Insufficient available stock for SKU astro_rls_test_3c9d7f2824c34ea29063028d521f5415-scarce\"}"
+    },
+    {
+      "area": "Stock",
+      "name": "Users cannot post reservation movements by hand",
+      "result": "PASS",
+      "actual": "HTTP 400 22023 {\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"This movement type is recorded only by orders\"}"
+    },
+    {
+      "area": "Stock",
+      "name": "Every balance equals the sum of its movements",
+      "result": "PASS",
+      "actual": "[{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1},{\"held\":0,\"moved\":1,\"on_hand\":1,\"reserved\":0},{\"held\":0,\"moved\":7,\"on_hand\":7,\"reserved\":0},{\"held\":1,\"moved\":100,\"on_hand\":100,\"reserved\":1}]"
+    },
+    {
+      "area": "Stock",
+      "name": "Changing the discount recalculates the order total",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"total_amount\":22}]"
+    },
+    {
+      "area": "History",
+      "name": "Cannot delete an order with payments",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is still referenced from table \\\"shipments\\\".\",\"hint\":null,\"message\":\"update or delete on table \\\"orders\\\" violates foreign key c"
+    },
+    {
+      "area": "History",
+      "name": "Cannot delete a product with stock history",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is still referenced from table \\\"inventory_balances\\\".\",\"hint\":null,\"message\":\"update or delete on table \\\"product_variants\\\" vio"
+    },
+    {
+      "area": "History",
+      "name": "Cannot delete a variant with stock history",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is still referenced from table \\\"inventory_balances\\\".\",\"hint\":null,\"message\":\"update or delete on table \\\"product_variants\\\" vio"
+    },
+    {
+      "area": "History",
+      "name": "Cannot delete a location with stock history",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is still referenced from table \\\"inventory_balances\\\".\",\"hint\":null,\"message\":\"update or delete on table \\\"locations\\\" violates f"
+    },
+    {
+      "area": "Imports",
+      "name": "Bad rows fail alone and good rows are kept",
+      "result": "PASS",
+      "actual": "HTTP 200  {\"errors\": [\"Row 2: invalid input value for enum public.order_status: \\\"nonsense\\\"\", \"Row 3: invalid input syntax for type numeric: \\\"abc\\\"\", \"Row 4: total_amou"
+    },
+    {
+      "area": "Imports",
+      "name": "A partly failed import is recorded with its reasons",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"status\":\"partial\",\"records_failed\":5,\"error_summary\":\"Row 2: invalid input value for enum public.order_status: \\\"nonsense\\\"\\nRow 3: invalid input syntax for"
+    },
+    {
+      "area": "Imports",
+      "name": "Missing status is not assumed delivered and paid",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"status\":\"pending\",\"payment_status\":\"unpaid\"}]"
+    },
+    {
+      "area": "Imports",
+      "name": "Importing the same rows again adds nothing",
+      "result": "PASS",
+      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"ec0c532c-989b-47d4-9901-07bb7262ad50\", \"skipped\": 2, \"imported\": 0, \"received\": 2}"
+    },
+    {
+      "area": "Imports",
+      "name": "The same external ID from another source is a separate order",
+      "result": "PASS",
+      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"6a9c1aff-2597-46a8-a079-8de46aea26d0\", \"skipped\": 0, \"imported\": 1, \"received\": 1}"
+    },
+    {
+      "area": "Imports",
+      "name": "The same external ID in another company is a separate order",
+      "result": "PASS",
+      "actual": "HTTP 200  {\"errors\": [], \"failed\": 0, \"run_id\": \"4341e018-2b45-45eb-95d0-c29ea2e8f7fb\", \"skipped\": 0, \"imported\": 1, \"received\": 1}"
+    },
+    {
+      "area": "Imports",
+      "name": "Another company's connection cannot be used",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":null,\"hint\":null,\"message\":\"Integration connection not found in company\"}"
+    },
+    {
+      "area": "Imports",
+      "name": "An order number collision is stored as a conflict",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"id\":\"65ecb0cb-f3cc-4231-b979-ce6a5594cfff\"}]"
+    },
+    {
+      "area": "Imports",
+      "name": "Conflict resolution records the real user",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"resolved_by\":\"c777c01a-a751-425e-9347-c4e132505c6b\"}]"
+    },
+    {
+      "area": "Imports",
+      "name": "Scoped employee cannot import company-wide orders",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Importing orders requires company-wide access\"}"
+    },
+    {
+      "area": "Imports",
+      "name": "A paused connection cannot import",
+      "result": "PASS",
+      "actual": "HTTP 400 23514 {\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"This integration is paused; reactivate it before importing\"}"
+    },
+    {
+      "area": "Imports",
+      "name": "A connection with imported orders cannot be deleted",
+      "result": "PASS",
+      "actual": "HTTP 409 23503 {\"code\":\"23503\",\"details\":\"Key is still referenced from table \\\"orders\\\".\",\"hint\":null,\"message\":\"update or delete on table \\\"integration_connections\\\" violates"
+    },
+    {
+      "area": "Imports",
+      "name": "Credential reference is unreadable (select=vault_secret_id)",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.integration_connections TO authenticated;\""
+    },
+    {
+      "area": "Imports",
+      "name": "Credential reference is unreadable (vault_secret_id=is.null)",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.integration_connections TO authenticated;\""
+    },
+    {
+      "area": "Imports",
+      "name": "Credential reference is unreadable (order=vault_secret_id)",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.integration_connections TO authenticated;\""
+    },
+    {
+      "area": "Imports",
+      "name": "Users cannot insert webhook events",
+      "result": "PASS",
+      "actual": "HTTP 403 42501 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.integration_webhook_events TO authenticate"
+    },
+    {
+      "area": "Reporting",
+      "name": "Scoped analytics counts only the assigned location",
+      "result": "PASS",
+      "actual": "HTTP 200  [{\"total_orders\":1,\"delivered_orders\":0,\"returned_orders\":0,\"gross_revenue\":10,\"total_cogs\":4,\"gross_profit\":6,\"total_expenses\":0,\"net_profit\":6,\"outstanding_co"
+    },
+    {
+      "area": "Reporting",
+      "name": "Materialized sales view is not readable by app users",
+      "result": "PASS",
+      "actual": "{\"a\":false,\"b\":false}"
+    },
+    {
+      "area": "Schema",
+      "name": "anon_functions is zero",
+      "result": "PASS",
+      "actual": "0"
+    },
+    {
+      "area": "Schema",
+      "name": "anon_table_grants is zero",
+      "result": "PASS",
+      "actual": "0"
+    },
+    {
+      "area": "Schema",
+      "name": "tables_without_rls is zero",
+      "result": "PASS",
+      "actual": "0"
+    },
+    {
+      "area": "Schema",
+      "name": "unindexed_foreign_keys is zero",
+      "result": "PASS",
+      "actual": "0"
+    },
+    {
+      "area": "Schema",
+      "name": "unsafe_functions is zero",
+      "result": "PASS",
+      "actual": "0"
+    },
+    {
+      "area": "Schema",
+      "name": "unvalidated_constraints is zero",
+      "result": "PASS",
+      "actual": "0"
+    }
+  ]
+}

@@ -1,10 +1,25 @@
 const { randomUUID, randomBytes } = require("node:crypto");
 const { spawnSync } = require("node:child_process");
+const fs = require("node:fs");
 const path = require("node:path");
 
 const repoRoot = path.resolve(__dirname, "..", "..");
-const cli = process.env.SUPABASE_CLI ||
-  "C:\\Users\\farha\\AppData\\Local\\npm-cache\\_npx\\aa8e5c70f9d8d161\\node_modules\\@supabase\\cli-windows-x64\\bin\\supabase.exe";
+// Order: SUPABASE_CLI, then any copy npx has already downloaded, then PATH.
+function findCli() {
+  if (process.env.SUPABASE_CLI) return process.env.SUPABASE_CLI;
+  const npxCache = path.join(process.env.LOCALAPPDATA || "", "npm-cache", "_npx");
+  if (process.platform === "win32" && fs.existsSync(npxCache)) {
+    for (const entry of fs.readdirSync(npxCache)) {
+      const candidate = path.join(
+        npxCache, entry, "node_modules", "@supabase", "cli-windows-x64", "bin", "supabase.exe"
+      );
+      if (fs.existsSync(candidate)) return candidate;
+    }
+  }
+  return "supabase";
+}
+
+const cli = findCli();
 
 function runCli(args, input) {
   const result = spawnSync(cli, args, {
@@ -67,6 +82,18 @@ function dbAdmin(sql) {
   } catch {
     return [];
   }
+}
+
+// Several statements in one transaction, for setup and cleanup that the
+// single-statement CLI query cannot run.
+function dbScript(sql) {
+  getStatus();
+  const result = spawnSync("docker", [
+    "exec", "-i", "supabase_db_ai_dashboard",
+    "psql", "-X", "-q", "-1", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", "postgres",
+  ], { encoding: "utf8", input: sql });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`Local psql failed: ${result.stderr}`);
 }
 
 function makeRunId() {
@@ -174,6 +201,7 @@ module.exports = {
   createAuthUser,
   dbAdmin,
   dbQuery,
+  dbScript,
   getStatus,
   makePassword,
   makeRunId,

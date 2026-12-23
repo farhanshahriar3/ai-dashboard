@@ -1,4 +1,4 @@
-const { dbAdmin, dbQuery } = require("./lib");
+const { dbQuery, dbScript } = require("./lib");
 
 async function cleanupFixtures(state) {
   if (!state || !state.runId) {
@@ -8,12 +8,7 @@ async function cleanupFixtures(state) {
   const s = state.runId.replace(/'/g, "''");
   const slugPrefix = s.replace(/_/g, "-");
   const emailPrefix = s.replace(/_/g, "\\_");
-  dbAdmin(`
-    DO $cleanup$
-    BEGIN
-      ALTER TABLE public.company_members
-        DISABLE TRIGGER company_members_protect_last_owner;
-
+  dbScript(`
       DELETE FROM public.project_members
       WHERE company_id IN (
         SELECT id FROM public.companies
@@ -32,12 +27,6 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
-      DELETE FROM public.locations
-      WHERE company_id IN (
-        SELECT id FROM public.companies
-        WHERE slug LIKE '${slugPrefix}-%'
-      );
-
       DELETE FROM public.integration_audit_logs
       WHERE company_id IN (
         SELECT id FROM public.companies
@@ -51,18 +40,6 @@ async function cleanupFixtures(state) {
       );
 
       DELETE FROM public.integration_webhook_events
-      WHERE company_id IN (
-        SELECT id FROM public.companies
-        WHERE slug LIKE '${slugPrefix}-%'
-      );
-
-      DELETE FROM public.integration_sync_runs
-      WHERE company_id IN (
-        SELECT id FROM public.companies
-        WHERE slug LIKE '${slugPrefix}-%'
-      );
-
-      DELETE FROM public.integration_connections
       WHERE company_id IN (
         SELECT id FROM public.companies
         WHERE slug LIKE '${slugPrefix}-%'
@@ -134,7 +111,25 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
+      DELETE FROM public.integration_sync_runs
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.integration_connections
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
       DELETE FROM public.sales_channels
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
+      DELETE FROM public.locations
       WHERE company_id IN (
         SELECT id FROM public.companies
         WHERE slug LIKE '${slugPrefix}-%'
@@ -146,26 +141,21 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
+      -- Skip the last-owner trigger for this transaction only. ALTER TABLE would
+      -- lock the table and disturb other suites running at the same time.
+      SET LOCAL session_replication_role = 'replica';
       DELETE FROM public.company_members
       WHERE company_id IN (
         SELECT id FROM public.companies
         WHERE slug LIKE '${slugPrefix}-%'
       );
+      SET LOCAL session_replication_role = 'origin';
 
       DELETE FROM public.companies
       WHERE slug LIKE '${slugPrefix}-%';
 
       DELETE FROM auth.users
       WHERE email LIKE '${emailPrefix}\\_%@local.test' ESCAPE '\\';
-
-      ALTER TABLE public.company_members
-        ENABLE TRIGGER company_members_protect_last_owner;
-    EXCEPTION WHEN OTHERS THEN
-      ALTER TABLE public.company_members
-        ENABLE TRIGGER company_members_protect_last_owner;
-      RAISE;
-    END
-    $cleanup$;
   `);
 
   const remaining = dbQuery(`
