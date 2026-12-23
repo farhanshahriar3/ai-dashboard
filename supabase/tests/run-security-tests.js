@@ -98,14 +98,14 @@ async function main() {
       JOIN pg_namespace n ON n.oid = c.relnamespace
       WHERE n.nspname = 'public'
         AND c.relname IN (
-          'profiles','companies','company_members','locations',
-          'location_members','projects','project_members'
+          'profiles','companies','company_members','company_member_permissions',
+          'locations','location_members','projects','project_members'
         )
       ORDER BY c.relname;
     `);
     staticChecks.push({
-      name: "RLS enabled on seven tables",
-      passed: rls.length === 7 && rls.every((row) => row.rls_enabled),
+      name: "RLS enabled on eight tables",
+      passed: rls.length === 8 && rls.every((row) => row.rls_enabled),
       detail: rls.map((row) => `${row.table_name}:${row.rls_enabled}`).join(", "),
     });
 
@@ -1069,6 +1069,168 @@ async function main() {
         && deletePostState[0].role === "owner"
         && deletePostState[0].status === "active",
       JSON.stringify(deletePostState));
+
+    // Stage 3: Phase 1 Universal Company Access & Module Permissions
+    const memberScopes = dbQuery(`
+      SELECT user_id, role, access_scope
+      FROM public.company_members
+      WHERE company_id = ${escapeSql(state.company.a)};
+    `);
+    const scopeByUserId = Object.fromEntries(
+      memberScopes.map((row) => [row.user_id, row.access_scope])
+    );
+    add("Stage 3", "Owner, admin, accountant default to company_wide access_scope", "company_wide",
+      `${scopeByUserId[state.users.a_owner.id]}/${scopeByUserId[state.users.a_admin.id]}/${scopeByUserId[state.users.a_accountant.id]}`,
+      scopeByUserId[state.users.a_owner.id] === "company_wide"
+        && scopeByUserId[state.users.a_admin.id] === "company_wide"
+        && scopeByUserId[state.users.a_accountant.id] === "company_wide",
+      JSON.stringify(memberScopes));
+    add("Stage 3", "Manager and employee default to location_scoped access_scope", "location_scoped",
+      `${scopeByUserId[state.users.a_manager.id]}/${scopeByUserId[state.users.a_employee.id]}`,
+      scopeByUserId[state.users.a_manager.id] === "location_scoped"
+        && scopeByUserId[state.users.a_employee.id] === "location_scoped",
+      "");
+
+    dbAdmin(`
+      UPDATE public.company_members
+      SET access_scope = 'company_wide'
+      WHERE company_id = ${escapeSql(state.company.a)}
+        AND user_id = ${escapeSql(state.users.a_manager2.id)};
+    `);
+
+    const cwManagerUnlocatedProject = await restRequest(
+      status, apiKey, state.users.a_manager2.token, "POST",
+      "/rest/v1/rpc/create_project_with_membership",
+      {
+        p_company_id: state.company.a,
+        p_name: `${runId} Company-Wide Manager Unlocated Project`,
+        p_status: "Planning",
+        p_priority: "Medium",
+        p_location_id: null,
+      }
+    );
+    add("Stage 3", "Company-wide manager creates unlocated project", "Success",
+      describeHttp(cwManagerUnlocatedProject), isSuccess(cwManagerUnlocatedProject),
+      cwManagerUnlocatedProject.text);
+
+    const cwManagerLocations = await restRequest(
+      status, apiKey, state.users.a_manager2.token, "GET",
+      `/rest/v1/locations?company_id=eq.${state.company.a}&select=id,name`
+    );
+    add("Stage 3", "Company-wide manager reads all company locations", "A1 and A2+",
+      describeHttp(cwManagerLocations),
+      isSuccess(cwManagerLocations)
+        && Array.isArray(cwManagerLocations.json)
+        && cwManagerLocations.json.some((l) => l.id === state.location.a1)
+        && cwManagerLocations.json.some((l) => l.id === state.location.a2),
+      cwManagerLocations.text);
+
+    const ownerGrantsOrders = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_employee.id,
+        module: "orders",
+        can_read: true,
+        can_write: true,
+      },
+      "return=representation"
+    );
+    add("Stage 3", "Owner grants orders module permission to employee", "Success",
+      describeHttp(ownerGrantsOrders), isSuccess(ownerGrantsOrders), ownerGrantsOrders.text);
+
+    const adminGrantsSales = await restRequest(
+      status, apiKey, state.users.a_admin.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_employee.id,
+        module: "sales",
+        can_read: true,
+      },
+      "return=representation"
+    );
+    add("Stage 3", "Admin grants sales module permission to employee", "Success",
+      describeHttp(adminGrantsSales), isSuccess(adminGrantsSales), adminGrantsSales.text);
+
+    const adminGrantsOwner = await restRequest(
+      status, apiKey, state.users.a_admin.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_owner.id,
+        module: "finance",
+        can_read: true,
+      }
+    );
+    add("Stage 3", "Admin cannot grant permissions to owner", "Explicit denial",
+      describeHttp(adminGrantsOwner), isDenied(adminGrantsOwner), adminGrantsOwner.text);
+
+    const employeeSelfGrant = await restRequest(
+      status, apiKey, state.users.a_employee.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_employee.id,
+        module: "finance",
+        can_read: true,
+      }
+    );
+    add("Stage 3", "Employee cannot self-grant module permissions", "Explicit denial",
+      describeHttp(employeeSelfGrant), isDenied(employeeSelfGrant), employeeSelfGrant.text);
+
+    const managerGrantsEmployee = await restRequest(
+      status, apiKey, state.users.a_manager.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_employee.id,
+        module: "inventory",
+        can_read: true,
+      }
+    );
+    add("Stage 3", "Manager cannot grant module permissions", "Explicit denial",
+      describeHttp(managerGrantsEmployee), isDenied(managerGrantsEmployee), managerGrantsEmployee.text);
+
+    const employeeReadsOwnPermissions = await restRequest(
+      status, apiKey, state.users.a_employee.token, "GET",
+      `/rest/v1/company_member_permissions?company_id=eq.${state.company.a}&select=module,can_read,can_write`
+    );
+    add("Stage 3", "Employee reads own module permissions", "orders and sales",
+      describeHttp(employeeReadsOwnPermissions),
+      isSuccess(employeeReadsOwnPermissions)
+        && Array.isArray(employeeReadsOwnPermissions.json)
+        && employeeReadsOwnPermissions.json.length === 2,
+      employeeReadsOwnPermissions.text);
+
+    const invalidWriteWithoutRead = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_employee_ungranted.id,
+        module: "inventory",
+        can_read: false,
+        can_write: true,
+      }
+    );
+    add("Stage 3", "Write permission without read permission is rejected", "Explicit denial",
+      describeHttp(invalidWriteWithoutRead), isDenied(invalidWriteWithoutRead),
+      invalidWriteWithoutRead.text);
+
+    const pendingMemberGrant = await restRequest(
+      status, apiKey, state.users.a_owner.token, "POST",
+      "/rest/v1/company_member_permissions",
+      {
+        company_id: state.company.a,
+        user_id: state.users.a_pending.id,
+        module: "orders",
+        can_read: true,
+      }
+    );
+    add("Stage 3", "Owner cannot grant module permission to pending member", "Trigger denial",
+      describeHttp(pendingMemberGrant), isDenied(pendingMemberGrant), pendingMemberGrant.text);
 
   } catch (error) {
     setupError = error instanceof Error ? error.message : String(error);

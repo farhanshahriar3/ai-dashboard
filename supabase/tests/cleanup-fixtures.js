@@ -38,6 +38,12 @@ async function cleanupFixtures(state) {
         WHERE slug LIKE '${slugPrefix}-%'
       );
 
+      DELETE FROM public.company_member_permissions
+      WHERE company_id IN (
+        SELECT id FROM public.companies
+        WHERE slug LIKE '${slugPrefix}-%'
+      );
+
       DELETE FROM public.company_members
       WHERE company_id IN (
         SELECT id FROM public.companies
@@ -69,6 +75,9 @@ async function cleanupFixtures(state) {
       (SELECT count(*) FROM public.company_members WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS company_members,
+      (SELECT count(*) FROM public.company_member_permissions WHERE company_id IN (
+        SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
+      )) AS company_member_permissions,
       (SELECT count(*) FROM public.location_members WHERE company_id IN (
         SELECT id FROM public.companies WHERE slug LIKE '${slugPrefix}-%'
       )) AS location_members,
@@ -87,6 +96,7 @@ async function cleanupFixtures(state) {
     Number(row.locations || 0) === 0 &&
     Number(row.projects || 0) === 0 &&
     Number(row.company_members || 0) === 0 &&
+    Number(row.company_member_permissions || 0) === 0 &&
     Number(row.location_members || 0) === 0 &&
     Number(row.project_members || 0) === 0 &&
     Number(row.owner_trigger_enabled || 0) === 1;

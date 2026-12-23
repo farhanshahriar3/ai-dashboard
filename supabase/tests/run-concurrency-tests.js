@@ -1077,6 +1077,56 @@ async function main() {
     });
 
     await runOwnershipRace({ state, status, apiKey });
+
+    await runLockedRace({
+      name: "Module permission grant overlaps target member suspension",
+      queryPattern: "company_member_permissions",
+      lockSql: `
+        UPDATE public.company_members
+        SET status = 'suspended'
+        WHERE company_id = ${companyId}
+          AND user_id = ${concurrentEmployeeId};
+      `,
+      resolutionSql: `
+        UPDATE public.company_members
+        SET status = 'active'
+        WHERE company_id = ${companyId}
+          AND user_id = ${concurrentEmployeeId};
+      `,
+      request: () => restRequest(
+        status,
+        apiKey,
+        state.users.a_owner.token,
+        "POST",
+        "/rest/v1/company_member_permissions",
+        {
+          company_id: state.company.a,
+          user_id: state.users.a_concurrent_employee.id,
+          module: "orders",
+          can_read: true,
+        },
+        "return=representation"
+      ),
+      verify: (response) => {
+        const rows = dbQuery(`
+          SELECT count(*) AS count
+          FROM public.company_member_permissions
+          WHERE company_id = ${companyId}
+            AND user_id = ${concurrentEmployeeId};
+        `);
+        const permissionCount = Number((rows[0] && rows[0].count) || 0);
+        const passed = response.status === 400 &&
+          response.json &&
+          response.json.code === "23514" &&
+          permissionCount === 0;
+        return {
+          passed,
+          expected: "suspension denies module permission grant and leaves no permission row",
+          actual: `HTTP ${response.status}; permission_count=${permissionCount}`,
+          sqlstate: response.json && response.json.code,
+        };
+      },
+    });
   } catch (error) {
     console.error(`Concurrency suite setup/execution error: ${error.message}`);
     results.push({
